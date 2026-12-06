@@ -1,0 +1,878 @@
+{
+  "schema": 1,
+  "slug": "2026-11-19",
+  "date_label": "Thursday, November 19, 2026",
+  "started_utc": "2026-11-20T02:24:40Z",
+  "started_local": "2026-11-19T21:24:40-05:00",
+  "time_label": "9:24 PM EST",
+  "timezone": "America/New_York",
+  "server": "elsinore.mxsimulator.com:19805",
+  "track": "CJ: Adams Acres Revamped",
+  "track_dir": "cj_adams_acres_revamped",
+  "laps": 6,
+  "riders": 10,
+  "motos": [
+    {
+      "label": "Moto 1",
+      "race_id": 35811,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35811.html",
+      "started_utc": "2026-11-20T02:24:40Z",
+      "laps": 6,
+      "entry": 7,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "30797",
+          "number": "467",
+          "name": "BIG R. | Privateer",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 627289,
+          "penalty_ms": 9656,
+          "best_lap": 6,
+          "best_ms": 110804,
+          "lap_times": [
+            [
+              2,
+              135531
+            ],
+            [
+              6,
+              110804
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 6,
+          "total_ms": 629429,
+          "penalty_ms": 6539,
+          "best_lap": 6,
+          "best_ms": 119445,
+          "lap_times": [
+            [
+              4,
+              120039
+            ],
+            [
+              6,
+              119445
+            ]
+          ],
+          "gap_ms": 2140
+        },
+        {
+          "pos": 3,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 672789,
+          "penalty_ms": 2578,
+          "best_lap": 2,
+          "best_ms": 115875,
+          "lap_times": [
+            [
+              2,
+              115875
+            ]
+          ],
+          "gap_ms": 45500
+        },
+        {
+          "pos": 4,
+          "uid": "53705",
+          "number": "118",
+          "name": "sully",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 696757,
+          "penalty_ms": 1445,
+          "best_lap": 5,
+          "best_ms": 112375,
+          "lap_times": [
+            [
+              4,
+              134648
+            ],
+            [
+              5,
+              112375
+            ],
+            [
+              6,
+              124250
+            ]
+          ],
+          "gap_ms": 69468
+        },
+        {
+          "pos": 5,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "450sxf(2018)",
+          "laps": 6,
+          "total_ms": 706992,
+          "penalty_ms": 2781,
+          "best_lap": 6,
+          "best_ms": 126101,
+          "lap_times": [
+            [
+              2,
+              147734
+            ],
+            [
+              4,
+              126757
+            ],
+            [
+              5,
+              126750
+            ],
+            [
+              6,
+              126101
+            ]
+          ],
+          "gap_ms": 79703
+        },
+        {
+          "pos": 6,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 736664,
+          "penalty_ms": 1375,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 7,
+          "uid": "43770",
+          "number": "28",
+          "name": "Cooper Mullins",
+          "bike": "fc450(2018)",
+          "laps": 2,
+          "total_ms": 241164,
+          "penalty_ms": 4312,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 4
+        }
+      ]
+    },
+    {
+      "label": "Moto 2",
+      "race_id": 35812,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35812.html",
+      "started_utc": "2026-11-20T02:39:20Z",
+      "laps": 6,
+      "entry": 7,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "30797",
+          "number": "467",
+          "name": "BIG R. | Privateer",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 602992,
+          "penalty_ms": 6179,
+          "best_lap": 5,
+          "best_ms": 106648,
+          "lap_times": [
+            [
+              5,
+              106648
+            ],
+            [
+              6,
+              121398
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "15483",
+          "number": "919",
+          "name": "Doug Bauer | GWR",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 616828,
+          "penalty_ms": 5984,
+          "best_lap": 2,
+          "best_ms": 107476,
+          "lap_times": [
+            [
+              2,
+              107476
+            ],
+            [
+              6,
+              108367
+            ]
+          ],
+          "gap_ms": 13836
+        },
+        {
+          "pos": 3,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 6,
+          "total_ms": 618804,
+          "penalty_ms": 0,
+          "best_lap": 6,
+          "best_ms": 109023,
+          "lap_times": [
+            [
+              2,
+              109125
+            ],
+            [
+              3,
+              112820
+            ],
+            [
+              4,
+              112664
+            ],
+            [
+              5,
+              139875
+            ],
+            [
+              6,
+              109023
+            ]
+          ],
+          "gap_ms": 15812
+        },
+        {
+          "pos": 4,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 685617,
+          "penalty_ms": 3382,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": 82625
+        },
+        {
+          "pos": 5,
+          "uid": "53705",
+          "number": "118",
+          "name": "sully",
+          "bike": "rm250(2008)",
+          "laps": 6,
+          "total_ms": 697835,
+          "penalty_ms": 1593,
+          "best_lap": 6,
+          "best_ms": 114984,
+          "lap_times": [
+            [
+              3,
+              150507
+            ],
+            [
+              6,
+              114984
+            ]
+          ],
+          "gap_ms": 94843
+        },
+        {
+          "pos": 6,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "450sxf(2018)",
+          "laps": 5,
+          "total_ms": 651578,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 126406,
+          "lap_times": [
+            [
+              2,
+              126406
+            ],
+            [
+              3,
+              127257
+            ],
+            [
+              4,
+              127750
+            ],
+            [
+              5,
+              210835
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 7,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 629500,
+          "penalty_ms": 5218,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 2
+        }
+      ]
+    },
+    {
+      "label": "Moto 3",
+      "race_id": 35813,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35813.html",
+      "started_utc": "2026-11-20T02:53:42Z",
+      "laps": 6,
+      "entry": 8,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "15483",
+          "number": "919",
+          "name": "Doug Bauer | GWR",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 623460,
+          "penalty_ms": 8976,
+          "best_lap": 4,
+          "best_ms": 99828,
+          "lap_times": [
+            [
+              4,
+              99828
+            ],
+            [
+              5,
+              122593
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "53705",
+          "number": "118",
+          "name": "sully",
+          "bike": "fc450(2017)",
+          "laps": 6,
+          "total_ms": 623898,
+          "penalty_ms": 5171,
+          "best_lap": 2,
+          "best_ms": 110648,
+          "lap_times": [
+            [
+              2,
+              110648
+            ],
+            [
+              3,
+              122593
+            ]
+          ],
+          "gap_ms": 438
+        },
+        {
+          "pos": 3,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 6,
+          "total_ms": 627039,
+          "penalty_ms": 10421,
+          "best_lap": 3,
+          "best_ms": 112023,
+          "lap_times": [
+            [
+              3,
+              112023
+            ]
+          ],
+          "gap_ms": 3579
+        },
+        {
+          "pos": 4,
+          "uid": "61607",
+          "number": "47",
+          "name": "Zinc",
+          "bike": "rm250(2008)",
+          "laps": 6,
+          "total_ms": 675468,
+          "penalty_ms": 8453,
+          "best_lap": 3,
+          "best_ms": 114515,
+          "lap_times": [
+            [
+              3,
+              114515
+            ]
+          ],
+          "gap_ms": 52008
+        },
+        {
+          "pos": 5,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 679671,
+          "penalty_ms": 1078,
+          "best_lap": 3,
+          "best_ms": 106929,
+          "lap_times": [
+            [
+              3,
+              106929
+            ],
+            [
+              5,
+              151687
+            ]
+          ],
+          "gap_ms": 56211
+        },
+        {
+          "pos": 6,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "450sxf(2018)",
+          "laps": 6,
+          "total_ms": 719632,
+          "penalty_ms": 187,
+          "best_lap": 4,
+          "best_ms": 125921,
+          "lap_times": [
+            [
+              2,
+              170515
+            ],
+            [
+              4,
+              125921
+            ],
+            [
+              5,
+              126328
+            ],
+            [
+              6,
+              130046
+            ]
+          ],
+          "gap_ms": 96172
+        },
+        {
+          "pos": 7,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 877570,
+          "penalty_ms": 6054,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 8,
+          "uid": "54217",
+          "number": "149",
+          "name": "CP 18 I CBK RACING",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 685046,
+          "penalty_ms": 5867,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 2
+        }
+      ]
+    }
+  ],
+  "overall": [
+    {
+      "uid": "2759",
+      "number": "463",
+      "name": "Zach N x SpitFire",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        2,
+        3,
+        3
+      ],
+      "total": 8,
+      "best": 2,
+      "last": 3,
+      "pos": 1
+    },
+    {
+      "uid": "15483",
+      "number": "919",
+      "name": "Doug Bauer | GWR",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        8,
+        2,
+        1
+      ],
+      "total": 11,
+      "best": 1,
+      "last": 1,
+      "pos": 2
+    },
+    {
+      "uid": "53705",
+      "number": "118",
+      "name": "sully",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        4,
+        5,
+        2
+      ],
+      "total": 11,
+      "best": 2,
+      "last": 2,
+      "pos": 3
+    },
+    {
+      "uid": "30797",
+      "number": "467",
+      "name": "BIG R. | Privateer",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        1,
+        1,
+        9
+      ],
+      "total": 11,
+      "best": 1,
+      "last": 9,
+      "pos": 4
+    },
+    {
+      "uid": "6529",
+      "number": "51",
+      "name": "Daisy Baker | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        3,
+        4,
+        5
+      ],
+      "total": 12,
+      "best": 3,
+      "last": 5,
+      "pos": 5
+    },
+    {
+      "uid": "1",
+      "number": "148",
+      "name": "Josh Vanderhoof",
+      "bike": "450sxf(2018)",
+      "moto_positions": [
+        5,
+        6,
+        6
+      ],
+      "total": 17,
+      "best": 5,
+      "last": 6,
+      "pos": 6
+    },
+    {
+      "uid": "61607",
+      "number": "47",
+      "name": "Zinc",
+      "bike": "rm250(2008)",
+      "moto_positions": [
+        8,
+        8,
+        4
+      ],
+      "total": 20,
+      "best": 4,
+      "last": 4,
+      "pos": 7
+    },
+    {
+      "uid": "1129",
+      "number": "719",
+      "name": "PizzaChet | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        6,
+        7,
+        7
+      ],
+      "total": 20,
+      "best": 6,
+      "last": 7,
+      "pos": 8
+    },
+    {
+      "uid": "54217",
+      "number": "149",
+      "name": "CP 18 I CBK RACING",
+      "bike": "rm125",
+      "moto_positions": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "best": 8,
+      "last": 8,
+      "pos": 9
+    },
+    {
+      "uid": "43770",
+      "number": "28",
+      "name": "Cooper Mullins",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        7,
+        8,
+        9
+      ],
+      "total": 24,
+      "best": 7,
+      "last": 9,
+      "pos": 10
+    }
+  ],
+  "fun_race": {
+    "label": "All-125 race",
+    "race_id": 35814,
+    "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35814.html",
+    "started_utc": "2026-11-20T03:10:52Z",
+    "laps": 6,
+    "entry": 9,
+    "results": [
+      {
+        "pos": 1,
+        "uid": "15483",
+        "number": "919",
+        "name": "Doug Bauer | GWR",
+        "bike": "rm125",
+        "laps": 6,
+        "total_ms": 644835,
+        "penalty_ms": 4945,
+        "best_lap": 4,
+        "best_ms": 111406,
+        "lap_times": [
+          [
+            3,
+            140031
+          ],
+          [
+            4,
+            111406
+          ]
+        ],
+        "gap_ms": 0
+      },
+      {
+        "pos": 2,
+        "uid": "54217",
+        "number": "149",
+        "name": "CP 18 I CBK RACING",
+        "bike": "rm125",
+        "laps": 6,
+        "total_ms": 669328,
+        "penalty_ms": 6046,
+        "best_lap": 6,
+        "best_ms": 126531,
+        "lap_times": [
+          [
+            5,
+            127531
+          ],
+          [
+            6,
+            126531
+          ]
+        ],
+        "gap_ms": 24493
+      },
+      {
+        "pos": 3,
+        "uid": "2759",
+        "number": "463",
+        "name": "Zach N x SpitFire",
+        "bike": "rm125",
+        "laps": 6,
+        "total_ms": 702515,
+        "penalty_ms": 13468,
+        "best_lap": 2,
+        "best_ms": 122000,
+        "lap_times": [
+          [
+            2,
+            122000
+          ]
+        ],
+        "gap_ms": 57680
+      },
+      {
+        "pos": 4,
+        "uid": "1",
+        "number": "148",
+        "name": "Josh Vanderhoof",
+        "bike": "rm125",
+        "laps": 6,
+        "total_ms": 766843,
+        "penalty_ms": 1562,
+        "best_lap": 5,
+        "best_ms": 137421,
+        "lap_times": [
+          [
+            2,
+            146804
+          ],
+          [
+            3,
+            150734
+          ],
+          [
+            4,
+            143851
+          ],
+          [
+            5,
+            137421
+          ]
+        ],
+        "gap_ms": 122008
+      },
+      {
+        "pos": 5,
+        "uid": "1129",
+        "number": "719",
+        "name": "PizzaChet | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 766921,
+        "penalty_ms": 3140,
+        "best_lap": 3,
+        "best_ms": 163000,
+        "lap_times": [
+          [
+            3,
+            163000
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 6,
+        "uid": "53705",
+        "number": "118",
+        "name": "sully 118",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 508195,
+        "penalty_ms": 0,
+        "best_lap": 4,
+        "best_ms": 125421,
+        "lap_times": [
+          [
+            2,
+            144992
+          ],
+          [
+            4,
+            125421
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 2
+      },
+      {
+        "pos": 7,
+        "uid": "61607",
+        "number": "47",
+        "name": "Zinc",
+        "bike": "rm125",
+        "laps": 1,
+        "total_ms": 57437,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null,
+        "laps_down": 5
+      },
+      {
+        "pos": 8,
+        "uid": "50339",
+        "number": "318",
+        "name": "BC318 I CBK RACING",
+        "bike": "rm125",
+        "laps": 1,
+        "total_ms": 776218,
+        "penalty_ms": 4921,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null,
+        "laps_down": 5
+      },
+      {
+        "pos": 9,
+        "uid": "6529",
+        "number": "51",
+        "name": "Daisy Baker | Spitfire",
+        "bike": "rm125",
+        "laps": 0,
+        "total_ms": 0,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null
+      }
+    ]
+  }
+}

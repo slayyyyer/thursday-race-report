@@ -1,0 +1,106 @@
+name: Weekly race results
+
+# The Track of the Week race runs Thursday 9pm ET on elsinore.mxsimulator.com:19805.
+# Scrape it the next morning, refresh the archive, and publish the site to GitHub Pages.
+
+on:
+  schedule:
+    # Fridays 14:00 UTC = 9am EST / 10am EDT.
+    # Cron is always UTC; change the hour if you want a different morning.
+    - cron: "0 14 * * 5"
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: "How many recent events to scrape and rebuild (use 4+ to backfill)"
+        required: false
+        default: "2"
+      race_id:
+        description: "Optional: force a specific race id as the all-125 race"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # commit the scraped JSON back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-race-results
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Scrape and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # One key powers both model passes; either secret name works.
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.CENSOR_LLM_API_KEY }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      # Older names still work, and the switches turn a pass off when set to 0.
+      CENSOR_LLM_MODEL: ${{ vars.CENSOR_LLM_MODEL }}
+      CENSOR_LLM_BASE_URL: ${{ vars.CENSOR_LLM_BASE_URL }}
+      CENSOR_LLM: ${{ vars.CENSOR_LLM }}
+      REPORT_LLM_MODEL: ${{ vars.REPORT_LLM_MODEL }}
+      REPORT_LLM: ${{ vars.REPORT_LLM }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Scrape results
+        env:
+          WEEKS: ${{ inputs.weeks || '2' }}
+          RACE_ID: ${{ inputs.race_id }}
+        run: |
+          args=(--weeks "$WEEKS")
+          if [ -n "$RACE_ID" ]; then
+            args+=(--race-id "$RACE_ID")
+          fi
+          python scraper/scrape.py "${args[@]}"
+
+      - name: Write race reports
+        # A report is optional: never let a slow provider cost the deploy, and
+        # spend at most four requests so a long backfill catches up over runs.
+        continue-on-error: true
+        run: python scraper/report.py --limit 4
+
+      - name: Build site
+        run: python scraper/build.py
+
+      - name: Commit refreshed data and pages
+        continue-on-error: true
+        run: |
+          if [ -z "$(git status --porcelain -- data docs scraper/censor_memo.json)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs scraper/censor_memo.json
+          git commit -m "Update race results ($(date -u +%Y-%m-%d))"
+          if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            echo "::warning::Could not push the refreshed data. The site still deploys, but the archive stops growing."
+          fi
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,227 @@
+# Thursday Race Report
+
+Automatically published results for the Thursday night **Track of the Week** races on
+`elsinore.mxsimulator.com:19805` (MX Simulator).
+
+A GitHub Actions workflow runs every Friday morning, scrapes the week's races from
+<https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/>, and publishes a
+static site to GitHub Pages: a written race report, overall standings, each moto, fastest
+laps, every lap time and the all-125 race.
+
+## How the event is found
+
+The night ends with a just-for-fun race where the whole gate is on a 125. That race is the
+marker:
+
+- the newest race in which **every** rider is on a 125 (at least 6 riders) is the marker;
+- the **three races before it**, on the same track with the same lap count and at least 4
+  riders, are Moto 1, 2 and 3;
+- the motos run back to back; up to two stray races (a practice race with two riders, say) are
+  stepped over, and so are red-flagged races.
+
+So for 3 December 2026 the motos are `races/35875`, `35876`, `35877` and `35878` is the 125
+race. Practice races earlier in the evening are ignored automatically because they run a
+different number of laps.
+
+## Setup (once)
+
+1. Push this folder to a new GitHub repository.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.** This one step has to
+   be done by hand: the workflow's token can publish deployments but cannot create the Pages
+   site itself. Do it before the first run. It is already set in this repository; repeat it
+   only if you copy the project to a new one.
+3. **Actions → Weekly race results → Run workflow** to scrape and publish immediately.
+4. Optional: add a repository secret `LLM_API_KEY` so a model writes the race reports and
+   double-checks the censoring. Without it the site still builds, just without reports.
+
+The site appears at `https://<user>.github.io/<repo>/`.
+
+## Schedule
+
+```yaml
+on:
+  schedule:
+    - cron: "0 14 * * 5" # Fridays 14:00 UTC = 9am EST / 10am EDT
+```
+
+Cron is always UTC. The race starts Thursday 9pm ET, so Friday morning works all year; change
+the hour in `.github/workflows/weekly-race-results.yml` if you want a different morning.
+GitHub may start scheduled runs a few minutes late.
+
+Each run rebuilds the newest **two** events (`weeks: "2"`), so a missed or failed week heals
+itself on the next run. Older weeks stay in `data/` and are rebuilt from there.
+
+## Run it locally
+
+No third-party Python packages, Python 3.9 or newer.
+
+```bash
+py -3 scraper/scrape.py --weeks 4      # Windows
+python3 scraper/scrape.py --weeks 4    # macOS / Linux
+
+py -3 scraper/report.py               # needs LLM_API_KEY; skip it without a key
+py -3 scraper/build.py
+py -3 -m http.server 8099 --bind 127.0.0.1 --directory docs
+```
+
+Then open <http://127.0.0.1:8099/>.
+
+| option | what it does |
+| --- | --- |
+| `--weeks 4` | build the four most recent events |
+| `--race-id 35878` | treat that race as the all-125 marker (when detection misses) |
+| `--min-125-riders 6` | riders the all-125 race needs before it counts as the marker |
+| `--server host:port` | scrape a different server |
+| `--timezone America/New_York` | timezone used for event dates (the default) |
+| `--stale-days 7` | warn when the newest event found is older than this |
+| `--dry-run` | scrape without writing `data/` or asking the model (only cached verdicts apply) |
+
+## Layout
+
+```
+.github/workflows/weekly-race-results.yml   schedule, scrape, report, commit, deploy
+scraper/mxsim.py          fetch and decode race pages, standings arithmetic
+scraper/scrape.py         find events, write data/<date>.json
+scraper/report.py         ask a model for the week's race report
+scraper/censor.py         mask profanity in rider names and track titles
+scraper/llm_censor.py     optional model check on top of the word list
+scraper/llm.py            shared model settings, HTTP call and retries
+scraper/censor_memo.json  cached verdicts (character offsets only)
+scraper/build.py          render docs/ (index plus one page per week)
+scraper/style.css         site styles
+data/<date>.json          scraped results, committed so the archive survives
+data/reports/<date>.json  the written race reports, one per week
+docs/                     the published site (uploaded as the Pages artifact)
+```
+
+## Where the numbers come from
+
+Each race page embeds a `resultslines` array that the site's own `racestats.js` decodes in the
+browser. Checkpoint timings are integers at 128 ticks per second. `mxsim.py` implements the
+same lap, cut-penalty and ordering rules, so positions, totals and gaps agree with the
+server's results page — including the multi-second cutting penalties that reshuffle the
+finishing order.
+
+Checked against the server's own decoder: `racestats.js` was run over all 16 race pages behind
+the archived events, and its positions, total times, laps completed and best laps match this
+scraper for every rider in every race. The overall standings also reproduce the official forum
+post for 3 December 2026 row for row, apart from the masked names described below.
+
+Overall standings use the series' own convention: lowest combined finish, ties broken by the
+last moto, and a rider who missed a moto scores one place behind that moto's field.
+
+## Race reports
+
+Each week gets a short written report at the top of its page, built from that week's tables:
+who won the overall and how it was decided, one race worth noticing, and the result. The
+prompt lives in `scraper/report.py`, and the text is stored in `data/reports/<date>.json` so
+a week is written once and then served with the archive.
+
+It uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want a stronger
+model for the prose than for the filtering, and `REPORT_LLM=0` to turn reports off.
+
+```bash
+py -3 scraper/report.py                      # every week that needs one
+py -3 scraper/report.py --slug 2026-12-03 --force
+py -3 scraper/report.py --dry-run            # print it, write nothing
+```
+
+A report is rewritten only when its week's results change (the file stores a hash of the
+event), so a normal run makes no requests. Without a key, or if the model fails, that week
+simply has no report card and the run stays green. The report is labelled on the page as
+written by the model, and the tables beside it are the source of truth. The index shows the
+latest report's opening paragraph, each week page carries the full text, and the workflow
+writes at most four reports per run so a long archive catches up over a few runs.
+
+The digest sent to the provider is the same public results the site already shows — track,
+names, positions, gaps and lap times — and nothing else.
+
+## Censorship
+
+Rider tags are free text, so crude words arrive from the server untouched. Flagged words are
+masked everywhere: every string in `data/` and every page built from it passes through
+`scraper/censor.py`, which keeps the first letter of a flagged word and stars the rest. That
+covers rider names, team names and track titles, and because it runs when the JSON is written
+the committed data is clean too. It is lossy by design — a word removed by mistake cannot be
+recovered from the archive, though re-scraping the week restores the raw tag.
+
+The matcher handles the ways people obscure a word: digits and symbols swapped for letters,
+dots or asterisks between the letters, letters spelled out one at a time, and Cyrillic or
+Greek characters that look like Latin ones. It also covers plurals, suffixes and compounds,
+and catches unambiguous words anywhere in a tag, so padding a tag with x's or wrapping a team
+name around the word does not hide it. An allow list protects ordinary words that happen to
+contain one of those letter sequences, so `Classic`, `Grass Valley`, `Dickinson`, `Hitchcock`,
+`Peacock`, `Cocktail`, `Scunthorpe`, `Karassy` and `Assassin Racing` come through untouched,
+and pure numbers like `455` are never considered. That list also guards the model pass: a
+verdict that points inside one of those words is dropped.
+
+One limit worth knowing: a zero typed in place of a vowel is left alone, because decoding it
+would turn ordinary words into slurs. The optional model pass below can still catch those.
+
+To change the word list, edit `BASE_WORDS` or `ALLOW` in `scraper/censor.py`. The pages pick
+up a newer list on the next `python scraper/build.py`; the stored JSON keeps whatever was
+written when it was scraped.
+
+### Optional: a model as a second pair of eyes
+
+A word list can only hold the words somebody thought of. If you add an API key, the scraper
+also asks a language model about every rider tag, team name, bike name and track name it has
+not seen before, and masks whatever that model flags on top of the list.
+
+1. **Settings → Secrets and variables → Actions → New repository secret:** `LLM_API_KEY`.
+   Any OpenAI-compatible key works, and the same key also writes the race reports above. The
+   older `CENSOR_LLM_API_KEY` name is still read if you already set it.
+2. Optional repository *variables*: `LLM_MODEL` (default `gpt-4o-mini`) and `LLM_BASE_URL`
+   (default `https://api.openai.com/v1`). For any other OpenAI-compatible provider, set both
+   to its values — Z.ai, for instance, serves its `glm` models from `https://api.z.ai/v1`.
+   `CENSOR_LLM_MODEL` overrides the model for this pass only.
+
+The other way to use a model is to have it propose words for `BASE_WORDS` and `ALLOW` once,
+review the list yourself, and leave the weekly run offline and deterministic. This project
+judges tags at runtime instead, so a new spelling is caught the first week it appears rather
+than after someone updates a list.
+
+That is normally one small request per event (names are batched 120 at a time), and only for
+names the cache has never seen; only a tag over 2,000 characters is left to the word list.
+When the pass is on, those names are sent to the provider you configure, so read its terms.
+How it stays safe:
+
+- the model returns only *which characters* to hide; the masking is done locally, and any
+  answer that is not copied verbatim out of the tag is thrown away, so the model can never
+  put text on the page;
+- its verdicts are added to the word list's masks and never subtracted from them;
+- each answer is cached in `scraper/censor_memo.json` by SHA-256, storing character offsets
+  rather than the offending words, so the repository stays clean and a repeat run makes no
+  requests and writes the same JSON byte for byte;
+- a missing key, a timeout or a nonsense answer prints a `::warning::`; the strings it could
+  not ask about are published with the word list alone, and the job never fails because of
+  the model;
+- rider tags are attacker-controlled text, so treat the model as an unreliable helper: a tag
+  that tries to give it instructions can at worst cause too much masking, which is the safe
+  direction;
+- a wrong verdict can hide an innocent name. To fix one, add the word to `ALLOW` in
+  `scraper/censor.py` (it applies to the model too) and clear that tag's cache entry with
+  `python scraper/llm_censor.py --forget "the whole tag"`.
+
+`CENSOR_LLM=0` turns the pass off. `python scraper/llm_censor.py --stats` shows the cache,
+`--explain "some tag"` shows what the model would hide, and `--forget "some tag"` drops a
+cached verdict so the next scrape asks again. Turning the key on does not rewrite old weeks:
+re-scrape them (`--weeks 4`) to run them past the model too.
+
+## Caveats
+
+- If no event can be found at all, scraping exits non-zero and the job fails; the site that is
+  already published is left untouched. Re-run the workflow with a `race_id` to force a week.
+- If the newest event is more than seven days old the run prints a `::warning::` annotation
+  (`--stale-days` changes the limit). A Friday run that only sees last week's race leaves the
+  event 7.5 days old, so the first missed week shows up in the Actions UI; a week with no race
+  at all (a holiday) triggers it too, which is expected.
+- The archive is the committed `data/` folder. If the workflow cannot push (protected branch,
+  read-only token) the site still deploys, but history stops growing and the run warns.
+- Without `LLM_API_KEY` there are no race reports, and the censor uses the word list alone.
+  Both model passes are optional and neither can fail the run.
+- The optional LLM passes have been exercised against a stand-in endpoint, not a live
+  provider. Their plumbing is tested; how a particular model writes or classifies is not.
+- If the site's markup changes, scraping fails loudly rather than publishing a half-empty page.
+- Only public pages are read, well under thirty requests per run, plus one request to the
+  model when the optional LLM pass is enabled.

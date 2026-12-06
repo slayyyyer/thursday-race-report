@@ -1,0 +1,1419 @@
+{
+  "schema": 1,
+  "slug": "2026-11-05",
+  "date_label": "Thursday, November 5, 2026",
+  "started_utc": "2026-11-06T02:10:22Z",
+  "started_local": "2026-11-05T21:10:22-05:00",
+  "time_label": "9:10 PM EST",
+  "timezone": "America/New_York",
+  "server": "elsinore.mxsimulator.com:19805",
+  "track": "OutBack MX",
+  "track_dir": "OutBackMX",
+  "laps": 5,
+  "riders": 12,
+  "motos": [
+    {
+      "label": "Moto 1",
+      "race_id": 35783,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35783.html",
+      "started_utc": "2026-11-06T02:10:22Z",
+      "laps": 5,
+      "entry": 12,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 550375,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 104140,
+          "lap_times": [
+            [
+              2,
+              112875
+            ],
+            [
+              3,
+              104140
+            ],
+            [
+              4,
+              105093
+            ],
+            [
+              5,
+              113250
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "19791",
+          "number": "95",
+          "name": "Noah Karassy | NCK",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 571093,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 106632,
+          "lap_times": [
+            [
+              2,
+              128976
+            ],
+            [
+              3,
+              109843
+            ],
+            [
+              4,
+              117164
+            ],
+            [
+              5,
+              106632
+            ]
+          ],
+          "gap_ms": 20718
+        },
+        {
+          "pos": 3,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "350sxf(2017)",
+          "laps": 5,
+          "total_ms": 578289,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 110828,
+          "lap_times": [
+            [
+              2,
+              116039
+            ],
+            [
+              3,
+              121218
+            ],
+            [
+              4,
+              115632
+            ],
+            [
+              5,
+              110828
+            ]
+          ],
+          "gap_ms": 27914
+        },
+        {
+          "pos": 4,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 586593,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 110726,
+          "lap_times": [
+            [
+              2,
+              112507
+            ],
+            [
+              3,
+              110726
+            ],
+            [
+              4,
+              121929
+            ],
+            [
+              5,
+              129468
+            ]
+          ],
+          "gap_ms": 36218
+        },
+        {
+          "pos": 5,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 5,
+          "total_ms": 623234,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 117062,
+          "lap_times": [
+            [
+              2,
+              129179
+            ],
+            [
+              3,
+              117062
+            ],
+            [
+              4,
+              124820
+            ],
+            [
+              5,
+              120914
+            ]
+          ],
+          "gap_ms": 72859
+        },
+        {
+          "pos": 6,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 635656,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 114929,
+          "lap_times": [
+            [
+              2,
+              114929
+            ],
+            [
+              3,
+              134039
+            ],
+            [
+              4,
+              134101
+            ],
+            [
+              5,
+              121570
+            ]
+          ],
+          "gap_ms": 85281
+        },
+        {
+          "pos": 7,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 641289,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 126351,
+          "lap_times": [
+            [
+              2,
+              126351
+            ],
+            [
+              3,
+              128828
+            ],
+            [
+              4,
+              131929
+            ],
+            [
+              5,
+              144320
+            ]
+          ],
+          "gap_ms": 90914
+        },
+        {
+          "pos": 8,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 570562,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 128554,
+          "lap_times": [
+            [
+              2,
+              138359
+            ],
+            [
+              3,
+              128554
+            ],
+            [
+              4,
+              160093
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "68143",
+          "number": "27",
+          "name": "Shack",
+          "bike": "250sxf(2018)",
+          "laps": 4,
+          "total_ms": 643601,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 152171,
+          "lap_times": [
+            [
+              2,
+              154648
+            ],
+            [
+              3,
+              191640
+            ],
+            [
+              4,
+              152171
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 10,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 557851,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 151062,
+          "lap_times": [
+            [
+              2,
+              237484
+            ],
+            [
+              3,
+              151062
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 11,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "450sxf(2016)",
+          "laps": 3,
+          "total_ms": 745187,
+          "penalty_ms": 1296,
+          "best_lap": 3,
+          "best_ms": 203195,
+          "lap_times": [
+            [
+              3,
+              203195
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 12,
+          "uid": "45019",
+          "number": "48",
+          "name": "Redyr",
+          "bike": "fc450(2018)",
+          "laps": 0,
+          "total_ms": 0,
+          "penalty_ms": 0,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null
+        }
+      ]
+    },
+    {
+      "label": "Moto 2",
+      "race_id": 35784,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35784.html",
+      "started_utc": "2026-11-06T02:24:02Z",
+      "laps": 5,
+      "entry": 11,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 526757,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 99960,
+          "lap_times": [
+            [
+              2,
+              101554
+            ],
+            [
+              3,
+              108109
+            ],
+            [
+              4,
+              99960
+            ],
+            [
+              5,
+              112554
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "19791",
+          "number": "95",
+          "name": "Noah Karassy | NCK",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 544093,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 102539,
+          "lap_times": [
+            [
+              2,
+              114843
+            ],
+            [
+              3,
+              102539
+            ],
+            [
+              4,
+              104195
+            ],
+            [
+              5,
+              106742
+            ]
+          ],
+          "gap_ms": 17336
+        },
+        {
+          "pos": 3,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 573265,
+          "penalty_ms": 2828,
+          "best_lap": 2,
+          "best_ms": 109101,
+          "lap_times": [
+            [
+              2,
+              109101
+            ],
+            [
+              3,
+              109398
+            ],
+            [
+              4,
+              120867
+            ],
+            [
+              5,
+              118398
+            ]
+          ],
+          "gap_ms": 46508
+        },
+        {
+          "pos": 4,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 582062,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 107125,
+          "lap_times": [
+            [
+              2,
+              107125
+            ],
+            [
+              3,
+              114554
+            ],
+            [
+              4,
+              113953
+            ]
+          ],
+          "gap_ms": 55305
+        },
+        {
+          "pos": 5,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 5,
+          "total_ms": 604625,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 113226,
+          "lap_times": [
+            [
+              2,
+              113226
+            ],
+            [
+              3,
+              122406
+            ],
+            [
+              4,
+              120898
+            ],
+            [
+              5,
+              129585
+            ]
+          ],
+          "gap_ms": 77868
+        },
+        {
+          "pos": 6,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 622101,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 110375,
+          "lap_times": [
+            [
+              2,
+              131757
+            ],
+            [
+              3,
+              131945
+            ],
+            [
+              4,
+              113359
+            ],
+            [
+              5,
+              110375
+            ]
+          ],
+          "gap_ms": 95344
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 5,
+          "total_ms": 636789,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 121921,
+          "lap_times": [
+            [
+              2,
+              121921
+            ],
+            [
+              3,
+              122531
+            ],
+            [
+              4,
+              124414
+            ],
+            [
+              5,
+              124648
+            ]
+          ],
+          "gap_ms": 110032
+        },
+        {
+          "pos": 8,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 530570,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 123281,
+          "lap_times": [
+            [
+              2,
+              126539
+            ],
+            [
+              3,
+              123281
+            ],
+            [
+              4,
+              142187
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "68143",
+          "number": "27",
+          "name": "Shack",
+          "bike": "250sxf(2018)",
+          "laps": 4,
+          "total_ms": 649210,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 168117,
+          "lap_times": [
+            [
+              4,
+              168117
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 10,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "450sxf(2016)",
+          "laps": 3,
+          "total_ms": 584742,
+          "penalty_ms": 109,
+          "best_lap": 3,
+          "best_ms": 164562,
+          "lap_times": [
+            [
+              3,
+              164562
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 11,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 592398,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 194218,
+          "lap_times": [
+            [
+              2,
+              194218
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        }
+      ]
+    },
+    {
+      "label": "Moto 3",
+      "race_id": 35785,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35785.html",
+      "started_utc": "2026-11-06T02:37:12Z",
+      "laps": 5,
+      "entry": 11,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "19791",
+          "number": "95",
+          "name": "Noah Karassy | NCK",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 503960,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 97820,
+          "lap_times": [
+            [
+              2,
+              97820
+            ],
+            [
+              3,
+              101960
+            ],
+            [
+              4,
+              99484
+            ],
+            [
+              5,
+              101812
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 509312,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 99296,
+          "lap_times": [
+            [
+              2,
+              99296
+            ],
+            [
+              3,
+              102632
+            ],
+            [
+              4,
+              105414
+            ],
+            [
+              5,
+              99882
+            ]
+          ],
+          "gap_ms": 5352
+        },
+        {
+          "pos": 3,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 561804,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 108828,
+          "lap_times": [
+            [
+              2,
+              108828
+            ],
+            [
+              3,
+              111750
+            ],
+            [
+              4,
+              109984
+            ],
+            [
+              5,
+              111531
+            ]
+          ],
+          "gap_ms": 57844
+        },
+        {
+          "pos": 4,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 565054,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 103343,
+          "lap_times": [
+            [
+              2,
+              104523
+            ],
+            [
+              3,
+              118640
+            ],
+            [
+              4,
+              104351
+            ],
+            [
+              5,
+              103343
+            ]
+          ],
+          "gap_ms": 61094
+        },
+        {
+          "pos": 5,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 580187,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 108781,
+          "lap_times": [
+            [
+              2,
+              115554
+            ],
+            [
+              4,
+              108781
+            ],
+            [
+              5,
+              117015
+            ]
+          ],
+          "gap_ms": 76227
+        },
+        {
+          "pos": 6,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 5,
+          "total_ms": 582226,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 109390,
+          "lap_times": [
+            [
+              2,
+              118265
+            ],
+            [
+              3,
+              111585
+            ],
+            [
+              4,
+              127539
+            ],
+            [
+              5,
+              109390
+            ]
+          ],
+          "gap_ms": 78266
+        },
+        {
+          "pos": 7,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 599289,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 108210,
+          "lap_times": [
+            [
+              2,
+              108210
+            ],
+            [
+              3,
+              114804
+            ],
+            [
+              4,
+              118351
+            ],
+            [
+              5,
+              129445
+            ]
+          ],
+          "gap_ms": 95329
+        },
+        {
+          "pos": 8,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 529664,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 123648,
+          "lap_times": [
+            [
+              2,
+              142726
+            ],
+            [
+              3,
+              123648
+            ],
+            [
+              4,
+              135312
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "68143",
+          "number": "27",
+          "name": "Shack",
+          "bike": "250sxf(2018)",
+          "laps": 3,
+          "total_ms": 515562,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 184968,
+          "lap_times": [
+            [
+              2,
+              186335
+            ],
+            [
+              3,
+              184968
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 10,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "450sxf(2016)",
+          "laps": 3,
+          "total_ms": 524843,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 162859,
+          "lap_times": [
+            [
+              2,
+              162859
+            ],
+            [
+              3,
+              188109
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 11,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 0,
+          "total_ms": 0,
+          "penalty_ms": 0,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null
+        }
+      ]
+    }
+  ],
+  "overall": [
+    {
+      "uid": "20231",
+      "number": "19",
+      "name": "Tyler Mcguire",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        1,
+        1,
+        2
+      ],
+      "total": 4,
+      "best": 1,
+      "last": 2,
+      "pos": 1
+    },
+    {
+      "uid": "19791",
+      "number": "95",
+      "name": "Noah Karassy | NCK",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        2,
+        2,
+        1
+      ],
+      "total": 5,
+      "best": 1,
+      "last": 1,
+      "pos": 2
+    },
+    {
+      "uid": "2759",
+      "number": "463",
+      "name": "Zach N x SpitFire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        4,
+        3,
+        3
+      ],
+      "total": 10,
+      "best": 3,
+      "last": 3,
+      "pos": 3
+    },
+    {
+      "uid": "20949",
+      "number": "417",
+      "name": "Alice Petersen | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        3,
+        6,
+        4
+      ],
+      "total": 13,
+      "best": 3,
+      "last": 4,
+      "pos": 4
+    },
+    {
+      "uid": "59950",
+      "number": "518",
+      "name": "Peyton Echols",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        6,
+        4,
+        5
+      ],
+      "total": 15,
+      "best": 4,
+      "last": 5,
+      "pos": 5
+    },
+    {
+      "uid": "53391",
+      "number": "162",
+      "name": "n8n8 | spitfire!",
+      "bike": "350sxf(2017)",
+      "moto_positions": [
+        5,
+        5,
+        6
+      ],
+      "total": 16,
+      "best": 5,
+      "last": 6,
+      "pos": 6
+    },
+    {
+      "uid": "6529",
+      "number": "51",
+      "name": "Daisy Baker | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        7,
+        8,
+        7
+      ],
+      "total": 22,
+      "best": 7,
+      "last": 7,
+      "pos": 7
+    },
+    {
+      "uid": "1",
+      "number": "148",
+      "name": "Josh Vanderhoof",
+      "bike": "rm125",
+      "moto_positions": [
+        8,
+        7,
+        8
+      ],
+      "total": 23,
+      "best": 7,
+      "last": 8,
+      "pos": 8
+    },
+    {
+      "uid": "68143",
+      "number": "27",
+      "name": "Shack",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        9,
+        9,
+        9
+      ],
+      "total": 27,
+      "best": 9,
+      "last": 9,
+      "pos": 9
+    },
+    {
+      "uid": "1129",
+      "number": "719",
+      "name": "PizzaChet | Team HAVOC Racing",
+      "bike": "450sxf(2016)",
+      "moto_positions": [
+        11,
+        10,
+        10
+      ],
+      "total": 31,
+      "best": 10,
+      "last": 10,
+      "pos": 10
+    },
+    {
+      "uid": "2079",
+      "number": "634",
+      "name": "JAMMER | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        10,
+        11,
+        11
+      ],
+      "total": 32,
+      "best": 10,
+      "last": 11,
+      "pos": 11
+    },
+    {
+      "uid": "45019",
+      "number": "48",
+      "name": "Redyr",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        12,
+        12,
+        12
+      ],
+      "total": 36,
+      "best": 12,
+      "last": 12,
+      "pos": 12
+    }
+  ],
+  "fun_race": {
+    "label": "All-125 race",
+    "race_id": 35786,
+    "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35786.html",
+    "started_utc": "2026-11-06T02:50:28Z",
+    "laps": 5,
+    "entry": 10,
+    "results": [
+      {
+        "pos": 1,
+        "uid": "20231",
+        "number": "19",
+        "name": "Tyler Mcguire",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 551039,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 104515,
+        "lap_times": [
+          [
+            2,
+            104914
+          ],
+          [
+            3,
+            104515
+          ],
+          [
+            4,
+            114265
+          ],
+          [
+            5,
+            120328
+          ]
+        ],
+        "gap_ms": 0
+      },
+      {
+        "pos": 2,
+        "uid": "20949",
+        "number": "417",
+        "name": "Alice Petersen | Spitfire",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 579812,
+        "penalty_ms": 0,
+        "best_lap": 2,
+        "best_ms": 108843,
+        "lap_times": [
+          [
+            2,
+            108843
+          ],
+          [
+            3,
+            110187
+          ],
+          [
+            4,
+            122320
+          ],
+          [
+            5,
+            110109
+          ]
+        ],
+        "gap_ms": 28773
+      },
+      {
+        "pos": 3,
+        "uid": "2759",
+        "number": "463",
+        "name": "Zach N x SpitFire",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 597640,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 112218,
+        "lap_times": [
+          [
+            2,
+            116835
+          ],
+          [
+            3,
+            112218
+          ],
+          [
+            4,
+            128437
+          ],
+          [
+            5,
+            120695
+          ]
+        ],
+        "gap_ms": 46601
+      },
+      {
+        "pos": 4,
+        "uid": "32988",
+        "number": "694",
+        "name": "Kyle Jensen",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 605195,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 112273,
+        "lap_times": [
+          [
+            2,
+            119453
+          ],
+          [
+            3,
+            127351
+          ],
+          [
+            4,
+            116054
+          ],
+          [
+            5,
+            112273
+          ]
+        ],
+        "gap_ms": 54156
+      },
+      {
+        "pos": 5,
+        "uid": "59950",
+        "number": "518",
+        "name": "Peyton Echols",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 631328,
+        "penalty_ms": 265,
+        "best_lap": 4,
+        "best_ms": 117070,
+        "lap_times": [
+          [
+            2,
+            123132
+          ],
+          [
+            4,
+            117070
+          ]
+        ],
+        "gap_ms": 80289
+      },
+      {
+        "pos": 6,
+        "uid": "1",
+        "number": "148",
+        "name": "Josh Vanderhoof",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 635335,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 121835,
+        "lap_times": [
+          [
+            2,
+            127226
+          ],
+          [
+            3,
+            125250
+          ],
+          [
+            4,
+            125742
+          ],
+          [
+            5,
+            121835
+          ]
+        ],
+        "gap_ms": 84296
+      },
+      {
+        "pos": 7,
+        "uid": "1129",
+        "number": "719",
+        "name": "PizzaChet | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 613796,
+        "penalty_ms": 0,
+        "best_lap": 2,
+        "best_ms": 149453,
+        "lap_times": [
+          [
+            2,
+            149453
+          ],
+          [
+            4,
+            150273
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 8,
+        "uid": "53391",
+        "number": "162",
+        "name": "n8n8 | spitfire!",
+        "bike": "rm125",
+        "laps": 1,
+        "total_ms": 130585,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null,
+        "laps_down": 4
+      },
+      {
+        "pos": 9,
+        "uid": "19791",
+        "number": "95",
+        "name": "Noah Karassy | NCK",
+        "bike": "rm125",
+        "laps": 1,
+        "total_ms": 133226,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null,
+        "laps_down": 4
+      },
+      {
+        "pos": 10,
+        "uid": "6529",
+        "number": "51",
+        "name": "Daisy Baker | Spitfire",
+        "bike": "rm125",
+        "laps": 0,
+        "total_ms": 0,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null
+      }
+    ]
+  }
+}

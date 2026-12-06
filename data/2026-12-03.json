@@ -1,0 +1,1958 @@
+{
+  "schema": 1,
+  "slug": "2026-12-03",
+  "date_label": "Thursday, December 3, 2026",
+  "started_utc": "2026-12-04T02:22:02Z",
+  "started_local": "2026-12-03T21:22:02-05:00",
+  "time_label": "9:22 PM EST",
+  "timezone": "America/New_York",
+  "server": "elsinore.mxsimulator.com:19805",
+  "track": "StarryPinesMx",
+  "track_dir": "StarryPinesMx",
+  "laps": 5,
+  "riders": 18,
+  "motos": [
+    {
+      "label": "Moto 1",
+      "race_id": 35875,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35875.html",
+      "started_utc": "2026-12-04T02:22:02Z",
+      "laps": 5,
+      "entry": 12,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 635843,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 123015,
+          "lap_times": [
+            [
+              2,
+              123906
+            ],
+            [
+              3,
+              123015
+            ],
+            [
+              4,
+              123640
+            ],
+            [
+              5,
+              138062
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "55339",
+          "number": "242",
+          "name": "EthanW",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 673007,
+          "penalty_ms": 4953,
+          "best_lap": 4,
+          "best_ms": 124015,
+          "lap_times": [
+            [
+              2,
+              148953
+            ],
+            [
+              4,
+              124015
+            ],
+            [
+              5,
+              129953
+            ]
+          ],
+          "gap_ms": 37164
+        },
+        {
+          "pos": 3,
+          "uid": "32988",
+          "number": "94",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 692375,
+          "penalty_ms": 7,
+          "best_lap": 5,
+          "best_ms": 127015,
+          "lap_times": [
+            [
+              4,
+              134187
+            ],
+            [
+              5,
+              127015
+            ]
+          ],
+          "gap_ms": 56532
+        },
+        {
+          "pos": 4,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 700640,
+          "penalty_ms": 1960,
+          "best_lap": 2,
+          "best_ms": 132914,
+          "lap_times": [
+            [
+              2,
+              132914
+            ],
+            [
+              4,
+              144414
+            ]
+          ],
+          "gap_ms": 64797
+        },
+        {
+          "pos": 5,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 732656,
+          "penalty_ms": 1914,
+          "best_lap": 3,
+          "best_ms": 135398,
+          "lap_times": [
+            [
+              3,
+              135398
+            ],
+            [
+              4,
+              141882
+            ],
+            [
+              5,
+              157257
+            ]
+          ],
+          "gap_ms": 96813
+        },
+        {
+          "pos": 6,
+          "uid": "5998",
+          "number": "310",
+          "name": "Andy Hack",
+          "bike": "250sxf(2016)",
+          "laps": 5,
+          "total_ms": 733015,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 141492,
+          "lap_times": [
+            [
+              2,
+              145117
+            ],
+            [
+              3,
+              147640
+            ],
+            [
+              4,
+              141492
+            ],
+            [
+              5,
+              142671
+            ]
+          ],
+          "gap_ms": 97172
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 739039,
+          "penalty_ms": 125,
+          "best_lap": 2,
+          "best_ms": 140265,
+          "lap_times": [
+            [
+              2,
+              140265
+            ],
+            [
+              3,
+              140429
+            ],
+            [
+              4,
+              147328
+            ],
+            [
+              5,
+              152539
+            ]
+          ],
+          "gap_ms": 103196
+        },
+        {
+          "pos": 8,
+          "uid": "56223",
+          "number": "25",
+          "name": "Jet | ball so hard university",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 739078,
+          "penalty_ms": 23070,
+          "best_lap": 3,
+          "best_ms": 130554,
+          "lap_times": [
+            [
+              2,
+              166007
+            ],
+            [
+              3,
+              130554
+            ]
+          ],
+          "gap_ms": 103235
+        },
+        {
+          "pos": 9,
+          "uid": "57418",
+          "number": "95",
+          "name": "ThisGuy95",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 648632,
+          "penalty_ms": 2742,
+          "best_lap": 4,
+          "best_ms": 149242,
+          "lap_times": [
+            [
+              2,
+              167117
+            ],
+            [
+              3,
+              177382
+            ],
+            [
+              4,
+              149242
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 10,
+          "uid": "35824",
+          "number": "417",
+          "name": "Saucy417",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 658531,
+          "penalty_ms": 3054,
+          "best_lap": 2,
+          "best_ms": 149695,
+          "lap_times": [
+            [
+              2,
+              149695
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 11,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 785578,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 367382,
+          "lap_times": [
+            [
+              3,
+              367382
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 12,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 2,
+          "total_ms": 719242,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 373609,
+          "lap_times": [
+            [
+              2,
+              373609
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 3
+        }
+      ]
+    },
+    {
+      "label": "Moto 2",
+      "race_id": 35876,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35876.html",
+      "started_utc": "2026-12-04T02:37:37Z",
+      "laps": 5,
+      "entry": 16,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 649125,
+          "penalty_ms": 2031,
+          "best_lap": 3,
+          "best_ms": 130734,
+          "lap_times": [
+            [
+              2,
+              134812
+            ],
+            [
+              3,
+              130734
+            ],
+            [
+              5,
+              132968
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "55339",
+          "number": "242",
+          "name": "EthanW",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 686171,
+          "penalty_ms": 5390,
+          "best_lap": 5,
+          "best_ms": 141390,
+          "lap_times": [
+            [
+              5,
+              141390
+            ]
+          ],
+          "gap_ms": 37046
+        },
+        {
+          "pos": 3,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 687468,
+          "penalty_ms": 1968,
+          "best_lap": 4,
+          "best_ms": 130070,
+          "lap_times": [
+            [
+              2,
+              135460
+            ],
+            [
+              4,
+              130070
+            ],
+            [
+              5,
+              141359
+            ]
+          ],
+          "gap_ms": 38343
+        },
+        {
+          "pos": 4,
+          "uid": "5998",
+          "number": "310",
+          "name": "Andy Hack",
+          "bike": "250sxf(2016)",
+          "laps": 5,
+          "total_ms": 690500,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 134742,
+          "lap_times": [
+            [
+              2,
+              137164
+            ],
+            [
+              3,
+              134742
+            ],
+            [
+              4,
+              134945
+            ],
+            [
+              5,
+              145062
+            ]
+          ],
+          "gap_ms": 41375
+        },
+        {
+          "pos": 5,
+          "uid": "32988",
+          "number": "94",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 703117,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 124046,
+          "lap_times": [
+            [
+              2,
+              137570
+            ],
+            [
+              3,
+              150851
+            ],
+            [
+              4,
+              124046
+            ],
+            [
+              5,
+              131062
+            ]
+          ],
+          "gap_ms": 53992
+        },
+        {
+          "pos": 6,
+          "uid": "56223",
+          "number": "25",
+          "name": "Jet | ball so hard university",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 717867,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 130664,
+          "lap_times": [
+            [
+              2,
+              150679
+            ],
+            [
+              3,
+              130664
+            ],
+            [
+              4,
+              142359
+            ],
+            [
+              5,
+              132585
+            ]
+          ],
+          "gap_ms": 68742
+        },
+        {
+          "pos": 7,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 726312,
+          "penalty_ms": 4304,
+          "best_lap": 3,
+          "best_ms": 139453,
+          "lap_times": [
+            [
+              2,
+              149046
+            ],
+            [
+              3,
+              139453
+            ],
+            [
+              5,
+              150304
+            ]
+          ],
+          "gap_ms": 77187
+        },
+        {
+          "pos": 8,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 727625,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 141046,
+          "lap_times": [
+            [
+              2,
+              143765
+            ],
+            [
+              3,
+              142859
+            ],
+            [
+              4,
+              141046
+            ],
+            [
+              5,
+              143820
+            ]
+          ],
+          "gap_ms": 78500
+        },
+        {
+          "pos": 9,
+          "uid": "1860",
+          "number": "38",
+          "name": "Jcraig",
+          "bike": "rm125",
+          "laps": 5,
+          "total_ms": 742812,
+          "penalty_ms": 2039,
+          "best_lap": 4,
+          "best_ms": 139328,
+          "lap_times": [
+            [
+              2,
+              149328
+            ],
+            [
+              3,
+              139500
+            ],
+            [
+              4,
+              139328
+            ]
+          ],
+          "gap_ms": 93687
+        },
+        {
+          "pos": 10,
+          "uid": "14556",
+          "number": "678",
+          "name": "Tallons tight little p****",
+          "bike": "rm125",
+          "laps": 5,
+          "total_ms": 766867,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 140046,
+          "lap_times": [
+            [
+              2,
+              140046
+            ],
+            [
+              3,
+              147945
+            ]
+          ],
+          "gap_ms": 117742
+        },
+        {
+          "pos": 11,
+          "uid": "57418",
+          "number": "95",
+          "name": "ThisGuy95",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 768187,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 133375,
+          "lap_times": [
+            [
+              2,
+              165218
+            ],
+            [
+              3,
+              133375
+            ],
+            [
+              4,
+              153734
+            ],
+            [
+              5,
+              162898
+            ]
+          ],
+          "gap_ms": 119062
+        },
+        {
+          "pos": 12,
+          "uid": "35824",
+          "number": "417",
+          "name": "Saucy417",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 649171,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 140140,
+          "lap_times": [
+            [
+              2,
+              140140
+            ],
+            [
+              4,
+              171414
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 13,
+          "uid": "14355",
+          "number": "212",
+          "name": "tallon",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 703726,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 160039,
+          "lap_times": [
+            [
+              2,
+              168976
+            ],
+            [
+              3,
+              160039
+            ],
+            [
+              4,
+              188242
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 14,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 799460,
+          "penalty_ms": 3210,
+          "best_lap": 4,
+          "best_ms": 201726,
+          "lap_times": [
+            [
+              2,
+              206671
+            ],
+            [
+              4,
+              201726
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 15,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 688921,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 265804,
+          "lap_times": [
+            [
+              2,
+              265804
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 16,
+          "uid": "48687",
+          "number": "982",
+          "name": "plug.co",
+          "bike": "fc450(2017)",
+          "laps": 2,
+          "total_ms": 283523,
+          "penalty_ms": 0,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "gap_ms": null,
+          "laps_down": 3
+        }
+      ]
+    },
+    {
+      "label": "Moto 3",
+      "race_id": 35877,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35877.html",
+      "started_utc": "2026-12-04T02:53:12Z",
+      "laps": 5,
+      "entry": 17,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 628562,
+          "penalty_ms": 5773,
+          "best_lap": 4,
+          "best_ms": 119898,
+          "lap_times": [
+            [
+              3,
+              120921
+            ],
+            [
+              4,
+              119898
+            ],
+            [
+              5,
+              125523
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "55339",
+          "number": "242",
+          "name": "EthanW",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 642789,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 121523,
+          "lap_times": [
+            [
+              2,
+              137593
+            ],
+            [
+              3,
+              135031
+            ],
+            [
+              4,
+              123382
+            ],
+            [
+              5,
+              121523
+            ]
+          ],
+          "gap_ms": 14227
+        },
+        {
+          "pos": 3,
+          "uid": "32988",
+          "number": "94",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 5,
+          "total_ms": 661093,
+          "penalty_ms": 4390,
+          "best_lap": 2,
+          "best_ms": 123968,
+          "lap_times": [
+            [
+              2,
+              123968
+            ],
+            [
+              3,
+              124546
+            ]
+          ],
+          "gap_ms": 32531
+        },
+        {
+          "pos": 4,
+          "uid": "1860",
+          "number": "38",
+          "name": "Jcraig",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 674007,
+          "penalty_ms": 953,
+          "best_lap": 5,
+          "best_ms": 128625,
+          "lap_times": [
+            [
+              2,
+              140007
+            ],
+            [
+              3,
+              129718
+            ],
+            [
+              4,
+              139085
+            ],
+            [
+              5,
+              128625
+            ]
+          ],
+          "gap_ms": 45445
+        },
+        {
+          "pos": 5,
+          "uid": "56223",
+          "number": "25",
+          "name": "Jet | ball so hard university",
+          "bike": "fc450(2018)",
+          "laps": 5,
+          "total_ms": 678937,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 128765,
+          "lap_times": [
+            [
+              2,
+              140445
+            ],
+            [
+              3,
+              128765
+            ],
+            [
+              4,
+              132429
+            ]
+          ],
+          "gap_ms": 50375
+        },
+        {
+          "pos": 6,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 714664,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 140257,
+          "lap_times": [
+            [
+              2,
+              140257
+            ],
+            [
+              3,
+              143656
+            ],
+            [
+              4,
+              141421
+            ],
+            [
+              5,
+              144054
+            ]
+          ],
+          "gap_ms": 86102
+        },
+        {
+          "pos": 7,
+          "uid": "5998",
+          "number": "310",
+          "name": "Andy Hack",
+          "bike": "250sxf(2016)",
+          "laps": 5,
+          "total_ms": 724406,
+          "penalty_ms": 257,
+          "best_lap": 4,
+          "best_ms": 129960,
+          "lap_times": [
+            [
+              2,
+              132992
+            ],
+            [
+              4,
+              129960
+            ],
+            [
+              5,
+              141890
+            ]
+          ],
+          "gap_ms": 95844
+        },
+        {
+          "pos": 8,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 744984,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 131960,
+          "lap_times": [
+            [
+              2,
+              151578
+            ],
+            [
+              4,
+              131960
+            ],
+            [
+              5,
+              145859
+            ]
+          ],
+          "gap_ms": 116422
+        },
+        {
+          "pos": 9,
+          "uid": "14556",
+          "number": "678",
+          "name": "Tallons tight little p****",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 756703,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 138500,
+          "lap_times": [
+            [
+              2,
+              162132
+            ],
+            [
+              3,
+              138500
+            ],
+            [
+              4,
+              156445
+            ],
+            [
+              5,
+              146710
+            ]
+          ],
+          "gap_ms": 128141
+        },
+        {
+          "pos": 10,
+          "uid": "14355",
+          "number": "212",
+          "name": "tallon",
+          "bike": "rm250(2008)",
+          "laps": 5,
+          "total_ms": 757039,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 137578,
+          "lap_times": [
+            [
+              2,
+              160445
+            ],
+            [
+              4,
+              145671
+            ],
+            [
+              5,
+              137578
+            ]
+          ],
+          "gap_ms": 128477
+        },
+        {
+          "pos": 11,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 780101,
+          "penalty_ms": 7265,
+          "best_lap": 3,
+          "best_ms": 146429,
+          "lap_times": [
+            [
+              3,
+              146429
+            ],
+            [
+              5,
+              159828
+            ]
+          ],
+          "gap_ms": 151539
+        },
+        {
+          "pos": 12,
+          "uid": "56222",
+          "number": "551",
+          "name": "Wallo Fausto",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 630187,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 147781,
+          "lap_times": [
+            [
+              2,
+              151093
+            ],
+            [
+              3,
+              147781
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 13,
+          "uid": "57418",
+          "number": "95",
+          "name": "ThisGuy95",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 636062,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 152234,
+          "lap_times": [
+            [
+              2,
+              159171
+            ],
+            [
+              3,
+              152234
+            ],
+            [
+              4,
+              156953
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 14,
+          "uid": "35824",
+          "number": "417",
+          "name": "Saucy417",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 643578,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 146867,
+          "lap_times": [
+            [
+              2,
+              154484
+            ],
+            [
+              3,
+              164906
+            ],
+            [
+              4,
+              146867
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 15,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 693921,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 147984,
+          "lap_times": [
+            [
+              2,
+              198078
+            ],
+            [
+              4,
+              147984
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 16,
+          "uid": "40451",
+          "number": "738",
+          "name": "Michael Hauserman",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 845632,
+          "penalty_ms": 515,
+          "best_lap": 2,
+          "best_ms": 187515,
+          "lap_times": [
+            [
+              2,
+              187515
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 17,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 882429,
+          "penalty_ms": 734,
+          "best_lap": 2,
+          "best_ms": 188335,
+          "lap_times": [
+            [
+              2,
+              188335
+            ],
+            [
+              3,
+              218523
+            ],
+            [
+              4,
+              275476
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        }
+      ]
+    }
+  ],
+  "overall": [
+    {
+      "uid": "20231",
+      "number": "19",
+      "name": "Tyler Mcguire | MF DOOM University",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        1,
+        1,
+        1
+      ],
+      "total": 3,
+      "best": 1,
+      "last": 1,
+      "pos": 1
+    },
+    {
+      "uid": "55339",
+      "number": "242",
+      "name": "EthanW",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "best": 2,
+      "last": 2,
+      "pos": 2
+    },
+    {
+      "uid": "32988",
+      "number": "94",
+      "name": "Kyle Jensen",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        3,
+        5,
+        3
+      ],
+      "total": 11,
+      "best": 3,
+      "last": 3,
+      "pos": 3
+    },
+    {
+      "uid": "5998",
+      "number": "310",
+      "name": "Andy Hack",
+      "bike": "250sxf(2016)",
+      "moto_positions": [
+        6,
+        4,
+        7
+      ],
+      "total": 17,
+      "best": 4,
+      "last": 7,
+      "pos": 4
+    },
+    {
+      "uid": "6529",
+      "number": "51",
+      "name": "Daisy Baker | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        4,
+        3,
+        11
+      ],
+      "total": 18,
+      "best": 3,
+      "last": 11,
+      "pos": 5
+    },
+    {
+      "uid": "56223",
+      "number": "25",
+      "name": "Jet | ball so hard university",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        8,
+        6,
+        5
+      ],
+      "total": 19,
+      "best": 5,
+      "last": 5,
+      "pos": 6
+    },
+    {
+      "uid": "2759",
+      "number": "463",
+      "name": "Zach N x SpitFire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        5,
+        7,
+        8
+      ],
+      "total": 20,
+      "best": 5,
+      "last": 8,
+      "pos": 7
+    },
+    {
+      "uid": "1",
+      "number": "148",
+      "name": "Josh Vanderhoof",
+      "bike": "rm250(2008)",
+      "moto_positions": [
+        7,
+        8,
+        6
+      ],
+      "total": 21,
+      "best": 6,
+      "last": 6,
+      "pos": 8
+    },
+    {
+      "uid": "1860",
+      "number": "38",
+      "name": "Jcraig",
+      "bike": "rm250(2008)",
+      "moto_positions": [
+        13,
+        9,
+        4
+      ],
+      "total": 26,
+      "best": 4,
+      "last": 4,
+      "pos": 9
+    },
+    {
+      "uid": "14556",
+      "number": "678",
+      "name": "Tallons tight little p****",
+      "bike": "rm250(2008)",
+      "moto_positions": [
+        13,
+        10,
+        9
+      ],
+      "total": 32,
+      "best": 9,
+      "last": 9,
+      "pos": 10
+    },
+    {
+      "uid": "57418",
+      "number": "95",
+      "name": "ThisGuy95",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        9,
+        11,
+        13
+      ],
+      "total": 33,
+      "best": 9,
+      "last": 13,
+      "pos": 11
+    },
+    {
+      "uid": "14355",
+      "number": "212",
+      "name": "tallon",
+      "bike": "rm250(2008)",
+      "moto_positions": [
+        13,
+        13,
+        10
+      ],
+      "total": 36,
+      "best": 10,
+      "last": 10,
+      "pos": 12
+    },
+    {
+      "uid": "35824",
+      "number": "417",
+      "name": "Saucy417",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        10,
+        12,
+        14
+      ],
+      "total": 36,
+      "best": 10,
+      "last": 14,
+      "pos": 13
+    },
+    {
+      "uid": "56222",
+      "number": "551",
+      "name": "Wallo Fausto",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        13,
+        17,
+        12
+      ],
+      "total": 42,
+      "best": 12,
+      "last": 12,
+      "pos": 14
+    },
+    {
+      "uid": "1129",
+      "number": "719",
+      "name": "PizzaChet | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        12,
+        15,
+        15
+      ],
+      "total": 42,
+      "best": 12,
+      "last": 15,
+      "pos": 15
+    },
+    {
+      "uid": "2079",
+      "number": "634",
+      "name": "JAMMER | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        11,
+        14,
+        17
+      ],
+      "total": 42,
+      "best": 11,
+      "last": 17,
+      "pos": 16
+    },
+    {
+      "uid": "40451",
+      "number": "738",
+      "name": "Michael Hauserman",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        13,
+        17,
+        16
+      ],
+      "total": 46,
+      "best": 13,
+      "last": 16,
+      "pos": 17
+    },
+    {
+      "uid": "48687",
+      "number": "982",
+      "name": "plug.co",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        13,
+        16,
+        18
+      ],
+      "total": 47,
+      "best": 13,
+      "last": 18,
+      "pos": 18
+    }
+  ],
+  "fun_race": {
+    "label": "All-125 race",
+    "race_id": 35878,
+    "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35878.html",
+    "started_utc": "2026-12-04T03:09:52Z",
+    "laps": 5,
+    "entry": 17,
+    "results": [
+      {
+        "pos": 1,
+        "uid": "1860",
+        "number": "38",
+        "name": "Jcraig",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 701304,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 132875,
+        "lap_times": [
+          [
+            3,
+            145648
+          ],
+          [
+            4,
+            134570
+          ],
+          [
+            5,
+            132875
+          ]
+        ],
+        "gap_ms": 0
+      },
+      {
+        "pos": 2,
+        "uid": "20231",
+        "number": "19",
+        "name": "Tyler Mcguire | MF DOOM University",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 704968,
+        "penalty_ms": 7093,
+        "best_lap": 2,
+        "best_ms": 134710,
+        "lap_times": [
+          [
+            2,
+            134710
+          ],
+          [
+            4,
+            139234
+          ],
+          [
+            5,
+            146937
+          ]
+        ],
+        "gap_ms": 3664
+      },
+      {
+        "pos": 3,
+        "uid": "14556",
+        "number": "678",
+        "name": "jflock",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 706429,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 134890,
+        "lap_times": [
+          [
+            3,
+            136929
+          ],
+          [
+            4,
+            139898
+          ],
+          [
+            5,
+            134890
+          ]
+        ],
+        "gap_ms": 5125
+      },
+      {
+        "pos": 4,
+        "uid": "12946",
+        "number": "167",
+        "name": "Bryan Hedge | Moto Mods",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 717695,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 138398,
+        "lap_times": [
+          [
+            2,
+            141218
+          ],
+          [
+            3,
+            138398
+          ],
+          [
+            4,
+            139164
+          ],
+          [
+            5,
+            140046
+          ]
+        ],
+        "gap_ms": 16391
+      },
+      {
+        "pos": 5,
+        "uid": "48751",
+        "number": "192",
+        "name": "n********",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 727859,
+        "penalty_ms": 0,
+        "best_lap": 4,
+        "best_ms": 138257,
+        "lap_times": [
+          [
+            3,
+            139273
+          ],
+          [
+            4,
+            138257
+          ],
+          [
+            5,
+            149445
+          ]
+        ],
+        "gap_ms": 26555
+      },
+      {
+        "pos": 6,
+        "uid": "34741",
+        "number": "38",
+        "name": "deegs on 4fatty",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 734578,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 139796,
+        "lap_times": [
+          [
+            2,
+            145671
+          ],
+          [
+            3,
+            151632
+          ],
+          [
+            4,
+            140351
+          ],
+          [
+            5,
+            139796
+          ]
+        ],
+        "gap_ms": 33274
+      },
+      {
+        "pos": 7,
+        "uid": "2759",
+        "number": "463",
+        "name": "Zach N x SpitFire",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 765023,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 145921,
+        "lap_times": [
+          [
+            2,
+            148664
+          ],
+          [
+            3,
+            145921
+          ],
+          [
+            4,
+            148101
+          ],
+          [
+            5,
+            172960
+          ]
+        ],
+        "gap_ms": 63719
+      },
+      {
+        "pos": 8,
+        "uid": "1",
+        "number": "148",
+        "name": "Josh Vanderhoof",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 770437,
+        "penalty_ms": 0,
+        "best_lap": 2,
+        "best_ms": 150890,
+        "lap_times": [
+          [
+            2,
+            150890
+          ],
+          [
+            3,
+            159414
+          ],
+          [
+            4,
+            151203
+          ],
+          [
+            5,
+            152640
+          ]
+        ],
+        "gap_ms": 69133
+      },
+      {
+        "pos": 9,
+        "uid": "51418",
+        "number": "174",
+        "name": "johnny zyns",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 773273,
+        "penalty_ms": 1781,
+        "best_lap": 3,
+        "best_ms": 142140,
+        "lap_times": [
+          [
+            2,
+            155203
+          ],
+          [
+            3,
+            142140
+          ],
+          [
+            4,
+            143632
+          ]
+        ],
+        "gap_ms": 71969
+      },
+      {
+        "pos": 10,
+        "uid": "14355",
+        "number": "212",
+        "name": "tallon",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 809148,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 146507,
+        "lap_times": [
+          [
+            2,
+            146820
+          ],
+          [
+            3,
+            146507
+          ],
+          [
+            4,
+            152882
+          ]
+        ],
+        "gap_ms": 107844
+      },
+      {
+        "pos": 11,
+        "uid": "35824",
+        "number": "417",
+        "name": "Saucy417",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 856929,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 164523,
+        "lap_times": [
+          [
+            2,
+            177578
+          ],
+          [
+            4,
+            169695
+          ],
+          [
+            5,
+            164523
+          ]
+        ],
+        "gap_ms": 155625
+      },
+      {
+        "pos": 12,
+        "uid": "57418",
+        "number": "95",
+        "name": "ThisGuy95",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 861968,
+        "penalty_ms": 0,
+        "best_lap": 5,
+        "best_ms": 164406,
+        "lap_times": [
+          [
+            2,
+            174281
+          ],
+          [
+            3,
+            173726
+          ],
+          [
+            4,
+            174679
+          ],
+          [
+            5,
+            164406
+          ]
+        ],
+        "gap_ms": 160664
+      },
+      {
+        "pos": 13,
+        "uid": "1129",
+        "number": "719",
+        "name": "PizzaChet | Team HAVOC Racing",
+        "bike": "125sx",
+        "laps": 4,
+        "total_ms": 765062,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 175000,
+        "lap_times": [
+          [
+            2,
+            177718
+          ],
+          [
+            3,
+            175000
+          ],
+          [
+            4,
+            222054
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 14,
+        "uid": "2079",
+        "number": "634",
+        "name": "JAMMER | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 778406,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 181914,
+        "lap_times": [
+          [
+            2,
+            184968
+          ],
+          [
+            3,
+            181914
+          ],
+          [
+            4,
+            204320
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 15,
+        "uid": "40451",
+        "number": "738",
+        "name": "Michael Hauserman",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 848281,
+        "penalty_ms": 0,
+        "best_lap": 4,
+        "best_ms": 188218,
+        "lap_times": [
+          [
+            3,
+            202335
+          ],
+          [
+            4,
+            188218
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 16,
+        "uid": "32988",
+        "number": "94",
+        "name": "Kyle Jensen",
+        "bike": "rm125",
+        "laps": 1,
+        "total_ms": 167859,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null,
+        "laps_down": 4
+      },
+      {
+        "pos": 17,
+        "uid": "6529",
+        "number": "51",
+        "name": "Daisy Baker | Spitfire",
+        "bike": "rm125",
+        "laps": 0,
+        "total_ms": 0,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "gap_ms": null
+      }
+    ]
+  }
+}

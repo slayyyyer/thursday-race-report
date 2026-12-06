@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# local tooling and working notes, not part of the published project
+.freebuff/
+.cloud-attachments/
