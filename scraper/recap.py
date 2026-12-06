@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""A written recap built from the results alone.
+
+The week page always carries prose. When a model report exists it is used
+instead; without a key this module supplies a factual summary in the same
+place, so a week never reads as bare tables. No network, no key, no state:
+the same event always produces the same words.
+"""
+
+from __future__ import annotations
+
+_NUMBERS = {
+    1: "one",
+    2: "two",
+    3: "three",
+    4: "four",
+    5: "five",
+    6: "six",
+    7: "seven",
+    8: "eight",
+    9: "nine",
+    10: "ten",
+}
+
+
+def _count(value: int) -> str:
+    return _NUMBERS.get(value, str(value))
+
+
+def _ordinal(value: int) -> str:
+    if 10 <= value % 100 <= 20:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(value % 10, "th")
+    return f"{value}{suffix}"
+
+
+_PLACES = {
+    1: "first",
+    2: "second",
+    3: "third",
+    4: "fourth",
+    5: "fifth",
+    6: "sixth",
+    7: "seventh",
+    8: "eighth",
+    9: "ninth",
+    10: "tenth",
+}
+
+
+def _place(value: int) -> str:
+    return _PLACES.get(value, _ordinal(value))
+
+
+def _and_list(names: list[str]) -> str:
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return f"{', '.join(names[:-1])} and {names[-1]}"
+
+
+def _time(ms: int | None) -> str:
+    if ms is None:
+        return "—"
+    minutes, rest = divmod(int(ms), 60_000)
+    seconds, millis = divmod(rest, 1000)
+    if minutes:
+        return f"{minutes}:{seconds:02d}.{millis:03d}"
+    return f"{seconds}.{millis:03d}"
+
+
+def _scores(entry: dict, count: int) -> str:
+    return "/".join(str(position) for position in entry["moto_positions"][:count])
+
+
+def _moto_places(places: list[int]) -> str:
+    numbers = [str(place) for place in places]
+    if len(numbers) == 1:
+        return f"moto {numbers[0]}"
+    if len(numbers) == 2:
+        return f"motos {numbers[0]} and {numbers[1]}"
+    return f"motos {', '.join(numbers[:-1])} and {numbers[-1]}"
+
+
+def _motos(event: dict) -> list[dict]:
+    return [moto for moto in (event.get("motos") or []) if moto.get("results")]
+
+
+def _winner_penalty(winner: dict, motos: list[dict]) -> str:
+    for moto in motos:
+        top = moto["results"][0]
+        if top["name"] == winner["name"] and top.get("penalty_ms"):
+            seconds = top["penalty_ms"] / 1000
+            return f"He won {moto['label'].lower()} with a {seconds:.1f}s cut penalty."
+    return ""
+
+
+def _outside_winner(overall: list[dict], motos: list[dict]) -> str:
+    podium = {entry["name"] for entry in overall[:3]}
+    won: dict[str, list[int]] = {}
+    for index, moto in enumerate(motos, 1):
+        name = moto["results"][0]["name"]
+        if name not in podium:
+            won.setdefault(name, []).append(index)
+    if not won:
+        return ""
+    name, places = next(iter(won.items()))
+    position = next((entry["pos"] for entry in overall if entry["name"] == name), None)
+    if position is None:
+        return ""
+    return f"{name} won {_moto_places(places)} but finished {_place(position)} overall."
+
+
+def _fastest(motos: list[dict]) -> dict | None:
+    best = None
+    for moto in motos:
+        for row in moto["results"]:
+            if row.get("best_ms") and (best is None or row["best_ms"] < best["ms"]):
+                best = {
+                    "ms": row["best_ms"],
+                    "name": row["name"],
+                    "lap": row.get("best_lap"),
+                    "moto": moto["label"].lower(),
+                }
+    return best
+
+
+def _closest(motos: list[dict]) -> dict | None:
+    best = None
+    for moto in motos:
+        rows = moto["results"]
+        for row in rows[1:]:
+            if not row.get("gap_ms") or not row.get("laps", 0):
+                continue
+            if best is None or row["gap_ms"] < best["ms"]:
+                best = {
+                    "ms": row["gap_ms"],
+                    "name": row["name"],
+                    "winner": rows[0]["name"],
+                    "moto": moto["label"].lower(),
+                }
+    return best
+
+
+def paragraphs(event: dict) -> list[str]:
+    """The recap as a list of paragraphs, or an empty list without results."""
+    overall = event.get("overall") or []
+    motos = _motos(event)
+    if not overall or not motos:
+        return []
+
+    winner = overall[0]
+    count = len(motos)
+    track = event.get("track") or "the track"
+    scores = _scores(winner, count)
+
+    if count == 1:
+        lead = f"{winner['name']} took the overall at {track}, winning the only moto."
+    elif all(position == 1 for position in winner["moto_positions"][:count]):
+        combined = "both motos" if count == 2 else f"all {_count(count)} motos"
+        lead = f"{winner['name']} swept {combined} for the overall at {track}."
+    else:
+        across = "both motos" if count == 2 else f"{_count(count)} motos"
+        lead = (
+            f"{winner['name']} took the overall at {track} with {scores} "
+            f"across {across}."
+        )
+
+    penalty = _winner_penalty(winner, motos)
+    if penalty:
+        lead += " " + penalty
+
+    second = None
+    if len(overall) > 1:
+        second = overall[1]
+        margin = second["total"] - winner["total"]
+        if margin == 0:
+            lead += (
+                f" {second['name']} finished level on {second['total']} and lost "
+                "the last-moto tiebreak."
+            )
+        elif margin == 1:
+            lead += f" {second['name']} was second by a single position."
+        else:
+            lead += f" {second['name']} was second, {margin} positions back."
+
+    if second is not None and len(overall) > 2:
+        tied = [entry for entry in overall[1:] if entry["total"] == second["total"]]
+        if len(tied) > 2:
+            names = [entry["name"] for entry in tied]
+            names[0] = "He"
+            lead += (
+                f" {_and_list(names)} all finished on {second['total']}, "
+                "and the last moto sorted them."
+            )
+        elif len(tied) == 2:
+            lead += (
+                f" He and {tied[1]['name']} both finished on "
+                f"{second['total']}, and the last moto split them."
+            )
+        else:
+            third = overall[2]
+            lead += f" {third['name']} took third on {_scores(third, count)}."
+
+    upset = _outside_winner(overall, motos)
+    if upset:
+        lead += " " + upset
+
+    parts = [lead]
+
+    pace = []
+    fastest = _fastest(motos)
+    if fastest:
+        lap = f" on lap {fastest['lap']}" if fastest["lap"] else ""
+        pace.append(
+            f"The quickest lap of the night was {_time(fastest['ms'])}{lap} "
+            f"of {fastest['moto']}, set by {fastest['name']}."
+        )
+    closest = _closest(motos)
+    if closest:
+        pace.append(
+            f"The closest finish of the night was {closest['moto']}, where {closest['name']} "
+            f"came home {_time(closest['ms'])}s behind {closest['winner']}."
+        )
+    if pace:
+        parts.append(" ".join(pace))
+
+    fun = event.get("fun_race") or {}
+    rows = fun.get("results") or []
+    close = ""
+    if rows:
+        names = [row["name"] for row in rows[:3]]
+        label = fun.get("label") or "all-125 race"
+        if len(names) == 3:
+            close = f"The {label} went to {names[0]}, ahead of {names[1]} and {names[2]}."
+        elif len(names) == 2:
+            close = f"The {label} went to {names[0]}, ahead of {names[1]}."
+        else:
+            close = f"The {label} went to {names[0]}."
+    parts.append((close + " Thanks for racing.").strip())
+
+    return parts
+
+
+def text(event: dict) -> str:
+    """The recap as stored-page prose: paragraphs separated by blank lines."""
+    return "\n\n".join(paragraphs(event))

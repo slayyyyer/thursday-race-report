@@ -22,6 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 import build  # noqa: E402
 import censor  # noqa: E402
 import llm  # noqa: E402
+import recap  # noqa: E402
 import report  # noqa: E402
 
 PASS = 0
@@ -233,14 +234,92 @@ check("index shows a report teaser", "Race report" in index and "Kyle Jensen too
 check("index links to the week", 'href="weeks/2026-12-03.html"' in index)
 check("index escapes the script", "<script>alert(1)" not in index)
 
-# 13. A week without a report has no card.
+# 13. A week without a model report still gets the written recap.
 os.unlink(path)
 build.main()
 page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
-check("no report, no card", 'class="card report"' not in page)
+check("recap card rendered", 'class="card report recap"' in page)
+check("recap names the real winner", "Tyler Mcguire" in page)
+check("recap is not model-labelled", "Written by" not in page)
+check("recap note", "Summarised from the tables" in page)
+check("recap before overall", page.index('class="card report recap"') < page.index(">Overall<"))
 check("no report, page still built", "Overall" in page)
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
-check("no report, no teaser", "Race report" not in index)
+check("index shows the recap teaser", 'class="card report teaser"' in index and "Tyler Mcguire" in index)
+
+# 13a. The recap writer itself, on synthetic events.
+def sample_row(pos, name, best=None, gap=0, penalty=0):
+    return {
+        "pos": pos, "name": name, "number": str(pos), "bike": "fc450(2018)",
+        "laps": 5, "total_ms": 300000 + pos * 1000, "gap_ms": gap,
+        "best_ms": best, "best_lap": 1, "penalty_ms": penalty, "lap_times": [],
+    }
+
+
+def sample_moto(label, rows):
+    return {"label": label, "entry": len(rows), "laps": 5, "results": rows}
+
+
+def sample_event(overall, motos, fun=None, track="TestTrack"):
+    return {
+        "slug": "2026-01-01", "track": track, "overall": overall,
+        "motos": motos, "riders": 4, "fun_race": fun,
+    }
+
+
+sweep = sample_event(
+    [
+        {"pos": 1, "name": "Ace Rider", "moto_positions": [1, 1, 1], "total": 3},
+        {"pos": 2, "name": "Bo Racer", "moto_positions": [2, 2, 2], "total": 6},
+        {"pos": 3, "name": "Cy Young", "moto_positions": [3, 3, 3], "total": 9},
+    ],
+    [
+        sample_moto("Moto 1", [sample_row(1, "Ace Rider", best=60000), sample_row(2, "Bo Racer", gap=1500)]),
+        sample_moto("Moto 2", [sample_row(1, "Ace Rider", best=61000), sample_row(2, "Bo Racer", gap=800)]),
+        sample_moto("Moto 3", [sample_row(1, "Ace Rider", best=62000), sample_row(2, "Bo Racer", gap=1200)]),
+    ],
+    fun={"label": "All-125 race", "results": [sample_row(1, "Dee"), sample_row(2, "Eve")]},
+)
+sweep_text = recap.text(sweep)
+check("recap sweeps", "Ace Rider swept all three motos" in sweep_text, sweep_text)
+check("recap runner-up", "Bo Racer was second, 3 positions back" in sweep_text, sweep_text)
+check("recap quickest lap", "The quickest lap of the night was 1:00.000 on lap 1 of moto 1" in sweep_text, sweep_text)
+check("recap closest finish", "The closest finish of the night was moto 2" in sweep_text, sweep_text)
+check("recap 125", "The All-125 race went to Dee, ahead of Eve" in sweep_text, sweep_text)
+check("recap closes like the forum", sweep_text.rstrip().endswith("Thanks for racing."), sweep_text[-40:])
+
+tie = sample_event(
+    [
+        {"pos": 1, "name": "Ace", "moto_positions": [2, 1], "total": 3},
+        {"pos": 2, "name": "Bo", "moto_positions": [1, 2], "total": 3},
+    ],
+    [sample_moto("Moto 1", [sample_row(1, "Bo")]), sample_moto("Moto 2", [sample_row(1, "Ace")])],
+)
+check("recap tiebreak", "Bo finished level on 3 and lost the last-moto tiebreak" in recap.text(tie), recap.text(tie))
+
+upset = sample_event(
+    [
+        {"pos": 1, "name": "Ace", "moto_positions": [2, 2, 3], "total": 7},
+        {"pos": 2, "name": "Cy", "moto_positions": [3, 3, 1], "total": 7},
+        {"pos": 3, "name": "Dee", "moto_positions": [4, 4, 2], "total": 10},
+        {"pos": 4, "name": "Bo", "moto_positions": [1, 1, 9], "total": 11},
+    ],
+    [
+        sample_moto("Moto 1", [sample_row(1, "Bo"), sample_row(2, "Ace")]),
+        sample_moto("Moto 2", [sample_row(1, "Bo"), sample_row(2, "Ace")]),
+        sample_moto("Moto 3", [sample_row(1, "Cy"), sample_row(2, "Dee")]),
+    ],
+)
+check("recap upset", "Bo won motos 1 and 2 but finished fourth overall" in recap.text(upset), recap.text(upset))
+check("recap needs results", recap.paragraphs({"overall": []}) == [])
+
+hostile = sample_event(
+    [{"pos": 1, "name": "<script>alert(1)</script>", "moto_positions": [1], "total": 1}],
+    [sample_moto("Moto 1", [sample_row(1, "<script>alert(1)</script>")])],
+)
+hostile_html = build.recap_block(hostile)
+check("recap escapes names", "<script>" not in hostile_html and "&lt;script&gt;" in hostile_html)
+check("recap of the fixture", "Tyler Mcguire" in recap.text(event()) and "swept all three motos" in recap.text(event()))
 
 # 13b. --limit spends its budget on the weeks that need a report.
 tmp3 = tempfile.mkdtemp(prefix="report-two-")

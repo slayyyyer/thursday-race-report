@@ -32,7 +32,8 @@ different number of laps.
    only if you copy the project to a new one.
 3. **Actions → Weekly race results → Run workflow** to scrape and publish immediately.
 4. Optional: add a repository secret `LLM_API_KEY` so a model writes the race reports and
-   double-checks the censoring. Without it the site still builds, just without reports.
+   double-checks the censoring. Without it the site still builds, with the report written
+   from the results themselves.
 
 The site appears at `https://<user>.github.io/<repo>/`.
 
@@ -83,6 +84,7 @@ Then open <http://127.0.0.1:8099/>.
 scraper/mxsim.py          fetch and decode race pages, standings arithmetic
 scraper/scrape.py         find events, write data/<date>.json
 scraper/report.py         ask a model for the week's race report
+scraper/recap.py          write the report from the results when no model does
 scraper/censor.py         mask profanity in rider names and track titles
 scraper/llm_censor.py     optional model check on top of the word list
 scraper/llm.py            shared model settings, HTTP call and retries
@@ -128,13 +130,15 @@ last moto, and a rider who missed a moto scores one place behind that moto's fie
 
 ## Race reports
 
-Each week gets a short written report at the top of its page, built from that week's tables:
-who won the overall and how it was decided, one race worth noticing, and the result. The
-prompt lives in `scraper/report.py`, and the text is stored in `data/reports/<date>.json` so
-a week is written once and then served with the archive.
+Every week page opens with a short written report: who won the overall and how it was
+decided, the motos and the quickest lap, and the 125 race. Without a key it is written by
+`scraper/recap.py` from the same numbers the tables show. With `LLM_API_KEY` set, a model
+writes it instead (`scraper/report.py`), and the text is stored in `data/reports/<date>.json`
+so a week is written once and then served with the archive.
 
-It uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want a stronger
-model for the prose than for the filtering, and `REPORT_LLM=0` to turn reports off.
+The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
+a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to keep the
+built-in summary.
 
 ```bash
 py -3 scraper/report.py                      # every week that needs one
@@ -142,12 +146,13 @@ py -3 scraper/report.py --slug 2026-12-03 --force
 py -3 scraper/report.py --dry-run            # print it, write nothing
 ```
 
-A report is rewritten only when its week's results change (the file stores a hash of the
-event), so a normal run makes no requests. Without a key, or if the model fails, that week
-simply has no report card and the run stays green. The report is labelled on the page as
-written by the model, and the tables beside it are the source of truth. The index shows the
-latest report's opening paragraph, each week page carries the full text, and the workflow
-writes at most four reports per run so a long archive catches up over a few runs.
+A model report is rewritten only when its week's results change (the file stores a hash of
+the event), so a normal run makes no requests. Without a key, or if the model fails, the week
+keeps the summary written from the results and the run stays green. A model report is
+labelled with the model's name, and the tables beside it are the source of truth. The index
+shows the latest report's opening paragraph, each week page carries the full text, and the
+workflow writes at most four model reports per run so a long archive catches up over a few
+runs.
 
 The digest sent to the provider is the same public results the site already shows — track,
 names, positions, gaps and lap times — and nothing else.
@@ -234,8 +239,9 @@ re-scrape them (`--weeks 4`) to run them past the model too.
   at all (a holiday) triggers it too, which is expected.
 - The archive is the committed `data/` folder. If the workflow cannot push (protected branch,
   read-only token) the site still deploys, but history stops growing and the run warns.
-- Without `LLM_API_KEY` there are no race reports, and the censor uses the word list alone.
-  Both model passes are optional and neither can fail the run.
+- Without `LLM_API_KEY` the race report is the summary written from the results, and the
+  censor uses the word list alone. Both model passes are optional and neither can fail the
+  run.
 - The optional LLM passes have been exercised against a stand-in endpoint, not a live
   provider. Their plumbing is tested; how a particular model writes or classifies is not.
 - If the site's markup changes, scraping fails loudly rather than publishing a half-empty page.

@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import censor
+import recap
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -304,6 +305,21 @@ def moto_section(moto: dict) -> str:
     </section>"""
 
 
+def recap_block(event: dict) -> str:
+    parts = recap.paragraphs(event)
+    if not parts:
+        return ""
+    body = "".join(f"<p>{esc(part)}</p>" for part in parts)
+    return f"""<section class="card report recap">
+      <div class="card-head">
+        <h2>Race report</h2>
+        <span class="hint">summarised from the results</span>
+      </div>
+      <div class="prose">{body}</div>
+      <p class="note">Summarised from the tables on this page; they are the source of truth.</p>
+    </section>"""
+
+
 def report_block(report: dict) -> str:
     paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
     body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
@@ -322,7 +338,7 @@ def report_block(report: dict) -> str:
 def render_event(event: dict, report: dict | None = None) -> str:
     motos = event["motos"]
     overall = event["overall"]
-    report_section = report_block(report) if report else ""
+    report_section = report_block(report) if report else recap_block(event)
     links = " · ".join(
         f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in motos
     )
@@ -377,18 +393,17 @@ def render_event(event: dict, report: dict | None = None) -> str:
     )
 
 
-def report_teaser(report: dict, event: dict) -> str:
-    paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
+def report_teaser(text: str, hint: str, event: dict) -> str:
+    paragraphs = [part for part in re.split(r"\n\s*\n", text) if part.strip()]
     if not paragraphs:
         return ""
     lead = " ".join(paragraphs[0].split())
     if len(lead) > 320:
         lead = lead[:317].rsplit(" ", 1)[0] + "…"
-    model = report.get("model") or "a language model"
     return f"""<div class="card report teaser">
       <div class="card-head">
         <h3>Race report</h3>
-        <span class="hint">written by {esc(model)}</span>
+        <span class="hint">{esc(hint)}</span>
       </div>
       <div class="prose"><p>{esc(lead)}</p></div>
       <p class="note"><a href="weeks/{esc(event['slug'])}.html">Read it in full</a></p>
@@ -411,7 +426,11 @@ def render_index(events: list[dict], reports: dict[str, dict] | None = None) -> 
 
     latest = events[0]
     report = (reports or {}).get(latest["slug"])
-    teaser = report_teaser(report, latest) if report else ""
+    if report:
+        hint = f"written by {report.get('model') or 'a language model'}"
+        teaser = report_teaser(report.get("text", ""), hint, latest)
+    else:
+        teaser = report_teaser(recap.text(latest), "summarised from the results", latest)
     archive = []
     for event in events:
         winner = event["overall"][0] if event["overall"] else None
