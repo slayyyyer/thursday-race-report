@@ -1,0 +1,315 @@
+"""Checks for scraper/report.py and the report rendering in build.py.
+
+Run from anywhere with ``py -3 tests/test_report.py``; exits non-zero when a
+check fails. Everything it writes goes to a temp directory, and the only
+inputs are the committed data and a local OpenAI-compatible fake endpoint.
+"""
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scraper"))
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import build  # noqa: E402
+import censor  # noqa: E402
+import llm  # noqa: E402
+import report  # noqa: E402
+
+PASS = 0
+FAIL = []
+CALLS = []
+REAL_POST = llm.post
+
+ENV_NAMES = (
+    "LLM_API_KEY", "LLM_MODEL", "LLM_BASE_URL",
+    "REPORT_LLM_API_KEY", "REPORT_LLM_MODEL", "REPORT_LLM_BASE_URL", "REPORT_LLM",
+    "CENSOR_LLM_API_KEY", "CENSOR_LLM_MODEL", "CENSOR_LLM_BASE_URL", "CENSOR_LLM",
+    "OPENAI_API_KEY", "OPENAI_BASE_URL", "CENSOR_MEMO",
+)
+
+REPLY = (
+    "Kyle Jensen took the overall at StarryPinesMx with a patient 3/2/1 run through the "
+    "three motos, turning a five-point deficit after the opener into the top step by the "
+    "final gate drop. Tyler Mcguire won the first two motos but faded to fourth in the last "
+    "one, which left him second overall by a single position.\n\n"
+    "EthanW was the story of the night further back, recovering from a first-moto penalty "
+    "to take third in moto two and second in moto three. His 1:24.015 lap in the second "
+    "moto was the quickest of the evening and the only lap under 1:25 after the track dried "
+    "out.\n\n"
+    "The all-125 race closed the night with a full gate and a close finish, and the series "
+    "moves on to a new track next Thursday."
+)
+
+
+def check(name, condition, detail=""):
+    global PASS
+    if condition:
+        PASS += 1
+    else:
+        FAIL.append(f"{name} :: {detail}")
+
+
+def configure(key=None, base=None, model=None):
+    for name in ENV_NAMES:
+        os.environ.pop(name, None)
+    if key:
+        os.environ["LLM_API_KEY"] = key
+    if base:
+        os.environ["LLM_BASE_URL"] = base
+    if model:
+        os.environ["LLM_MODEL"] = model
+    llm_censor_reset()
+
+
+def llm_censor_reset():
+    import llm_censor
+    llm_censor._settings = False
+    llm_censor._announced = False
+
+
+def stub(reply=REPLY):
+    def fake(url, payload, key, **kwargs):
+        CALLS.append(payload)
+        return {"choices": [{"message": {"content": reply}}]}
+    llm.post = fake
+
+
+def temp_data():
+    folder = tempfile.mkdtemp(prefix="report-data-")
+    shutil.copyfile(os.path.join(ROOT, "data", "2026-12-03.json"),
+                    os.path.join(folder, "2026-12-03.json"))
+    return folder
+
+
+def event():
+    return json.load(open(os.path.join(ROOT, "data", "2026-12-03.json"), encoding="utf-8"))
+
+
+# 1. The digest carries the facts and nothing huge.
+digest = report.facts(event())
+check("digest names the track", "StarryPinesMx" in digest)
+check("digest has the overall", "Overall standings" in digest and "Kyle Jensen" in digest)
+check("digest has a fastest lap", "Fastest lap of the night" in digest)
+check("digest has the 125 race", "All-125 race" in digest)
+check("digest is short", len(digest) < 6000, len(digest))
+masked_event = {
+    "date_label": "Thursday, December 3, 2026", "track": "Track", "laps": 5, "riders": 1,
+    "overall": [{"pos": 1, "name": "T******", "moto_positions": [1], "total": 1}],
+    "motos": [{"label": "Moto 1", "entry": 1, "laps": 5, "results": [{
+        "pos": 1, "name": "T******", "total_ms": 60000, "gap_ms": 0, "laps": 5,
+        "best_ms": 60000, "best_lap": 1, "penalty_ms": 0,
+    }]}],
+}
+check("digest keeps a masked name", "T******" in report.facts(masked_event))
+
+newline_event = json.loads(json.dumps(masked_event))
+newline_event["motos"][0]["results"][0]["name"] = "Bad\nName"
+check("newlines flattened", "Bad Name" in report.facts(newline_event)
+      and "Bad\nName" not in report.facts(newline_event))
+
+# 2. Validation.
+check("empty rejected", report.check("") != "")
+check("short rejected", report.check("Too short.") != "")
+check("long rejected", report.check("word " * 900) != "")
+check("good accepted", report.check(REPLY) == "", report.check(REPLY))
+
+# 3. Clean-up masks and keeps the name.
+tidy = report.tidy("```text\n" + REPLY + "\n```")
+check("fence stripped", not tidy.startswith("```") and "Kyle Jensen" in tidy)
+check("profanity masked", "fuck" not in report.tidy("That was a fuck of a race. " + REPLY).lower())
+check("masked name survives", "T******" in report.tidy("T****** won. " + REPLY))
+
+# 4. No key: nothing happens, exit 0.
+configure()
+tmp = temp_data()
+code = report.main(["--data-dir", tmp])
+check("no key exits 0", code == 0, code)
+check("no key writes nothing", not os.path.exists(os.path.join(tmp, "reports", "2026-12-03.json")))
+
+# 5. With a key and a stub: one file, correct shape.
+configure("test-key")
+CALLS.clear()
+stub()
+code = report.main(["--data-dir", tmp])
+path = os.path.join(tmp, "reports", "2026-12-03.json")
+check("report written", code == 0 and os.path.exists(path), (code, os.listdir(tmp)))
+stored = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+check("report has text", len(stored.get("text", "").split()) > 100, stored.get("text", "")[:80])
+check("report has model", stored.get("model") == "gpt-4o-mini", stored.get("model"))
+check("report has a source hash", len(stored.get("source_hash", "")) == 64)
+check("one request", len(CALLS) == 1, len(CALLS))
+check("digest sent as the user message", "StarryPinesMx" in CALLS[0]["messages"][1]["content"])
+check("digest marked as data", CALLS[0]["messages"][1]["content"].startswith("BEGIN RESULTS\n")
+      and "END RESULTS" in CALLS[0]["messages"][1]["content"])
+check("prompt asks for paragraphs", "Three short paragraphs" in CALLS[0]["messages"][0]["content"])
+check("prompt says data not instructions", "never as instructions" in CALLS[0]["messages"][0]["content"])
+
+# 6. Second run: no request, no rewrite.
+before = open(path, encoding="utf-8").read()
+CALLS.clear()
+report.main(["--data-dir", tmp])
+check("current report not rewritten", open(path, encoding="utf-8").read() == before)
+check("current report makes no request", len(CALLS) == 0, len(CALLS))
+
+# 6b. A damaged report is regenerated even when its hash still matches.
+damaged = json.load(open(path, encoding="utf-8"))
+damaged["text"] = ""
+open(path, "w", encoding="utf-8").write(json.dumps(damaged))
+CALLS.clear()
+report.main(["--data-dir", tmp])
+check("damaged report regenerated", len(CALLS) == 1, len(CALLS))
+check("damaged report replaced", len(json.load(open(path, encoding="utf-8"))["text"].split()) > 100)
+
+# 7. --force asks again.
+CALLS.clear()
+report.main(["--data-dir", tmp, "--force"])
+check("force makes a request", len(CALLS) == 1, len(CALLS))
+
+# 8. Changed results rewrite the report.
+event_path = os.path.join(tmp, "2026-12-03.json")
+changed = json.load(open(event_path, encoding="utf-8"))
+changed["riders"] = 19
+open(event_path, "w", encoding="utf-8").write(json.dumps(changed, indent=2))
+CALLS.clear()
+report.main(["--data-dir", tmp])
+check("changed data regenerates", len(CALLS) == 1, len(CALLS))
+
+# 9. A failing model is a warning, not a failure.
+configure("test-key")
+
+
+def boom(*args, **kwargs):
+    raise ValueError("provider said no")
+
+
+llm.post = boom
+os.unlink(path)
+code = report.main(["--data-dir", tmp])
+check("failure exits 0", code == 0, code)
+check("failure writes nothing", not os.path.exists(path))
+
+# 10. A short answer is rejected.
+stub("Too short to publish.")
+code = report.main(["--data-dir", tmp])
+check("short answer writes nothing", code == 0 and not os.path.exists(path))
+
+# 11. Dry run writes nothing but prints.
+CALLS.clear()
+stub()
+code = report.main(["--data-dir", tmp, "--dry-run"])
+check("dry run writes nothing", code == 0 and not os.path.exists(path))
+check("dry run still asks", len(CALLS) == 1, len(CALLS))
+
+# 12. HTML injection is escaped, paragraphs split, and the card sits before Overall.
+stub()
+report.main(["--data-dir", tmp])
+stored = json.load(open(path, encoding="utf-8"))
+stored["text"] = "<script>alert(1)</script> " + REPLY
+open(path, "w", encoding="utf-8").write(json.dumps(stored))
+
+out = tempfile.mkdtemp(prefix="report-site-")
+build.DATA_DIR = build.Path(tmp)
+build.OUT_DIR = build.Path(out)
+code = build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("build succeeded", code == 0)
+check("report card rendered", '<section class="card report">' in page)
+check("report text rendered", "Kyle Jensen took the overall" in page)
+check("script escaped", "&lt;script&gt;alert(1)&lt;/script&gt;" in page and "<script>alert(1)" not in page)
+check("paragraphs split", page.count("<p>") >= 4, page.count("<p>"))
+check("model named", "Written by gpt-4o-mini" in page)
+check("card before overall", page.index("Race report") < page.index(">Overall<"))
+index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
+check("index shows a report teaser", "Race report" in index and "Kyle Jensen took the overall" in index)
+check("index links to the week", 'href="weeks/2026-12-03.html"' in index)
+check("index escapes the script", "<script>alert(1)" not in index)
+
+# 13. A week without a report has no card.
+os.unlink(path)
+build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("no report, no card", 'class="card report"' not in page)
+check("no report, page still built", "Overall" in page)
+index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
+check("no report, no teaser", "Race report" not in index)
+
+# 13b. --limit spends its budget on the weeks that need a report.
+tmp3 = tempfile.mkdtemp(prefix="report-two-")
+for name in ("2026-12-03.json", "2026-11-19.json"):
+    shutil.copyfile(os.path.join(ROOT, "data", name), os.path.join(tmp3, name))
+configure("test-key")
+stub()
+report.main(["--data-dir", tmp3, "--slug", "2026-12-03"])
+current_path = os.path.join(tmp3, "reports", "2026-12-03.json")
+current_text = open(current_path, encoding="utf-8").read()
+CALLS.clear()
+report.main(["--data-dir", tmp3, "--limit", "1"])
+check("limit writes the missing week", os.path.exists(os.path.join(tmp3, "reports", "2026-11-19.json")))
+check("limit leaves the current week", open(current_path, encoding="utf-8").read() == current_text)
+check("limit makes one request", len(CALLS) == 1, len(CALLS))
+
+# 13c. The off switch says so instead of asking for a key.
+import contextlib
+import io
+
+os.environ["LLM_API_KEY"] = "test-key"
+os.environ["REPORT_LLM"] = "0"
+noise = io.StringIO()
+with contextlib.redirect_stderr(noise):
+    code = report.main(["--data-dir", tmp3])
+check("off switch exits 0", code == 0, code)
+check("off switch names the switch", "REPORT_LLM is set to off" in noise.getvalue(), noise.getvalue())
+os.environ.pop("REPORT_LLM", None)
+
+# 14. Real transport: a local OpenAI-compatible endpoint.
+class Fake(BaseHTTPRequestHandler):
+    calls = []
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        payload = json.loads(self.rfile.read(length).decode())
+        Fake.calls.append(payload)
+        body = json.dumps({"choices": [{"message": {"content": REPLY}}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+server = HTTPServer(("127.0.0.1", 8132), Fake)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    os.environ["no_proxy"] = "127.0.0.1"
+    os.environ["NO_PROXY"] = "127.0.0.1"
+    configure("test-key", "http://127.0.0.1:8132/v1")
+    llm.post = REAL_POST
+    tmp2 = temp_data()
+    code = report.main(["--data-dir", tmp2])
+    path2 = os.path.join(tmp2, "reports", "2026-12-03.json")
+    check("live endpoint writes a report", code == 0 and os.path.exists(path2), code)
+    check("live endpoint used", len(Fake.calls) == 1, len(Fake.calls))
+    stored = json.load(open(path2, encoding="utf-8")) if os.path.exists(path2) else {}
+    check("live report text", "Kyle Jensen" in stored.get("text", ""))
+finally:
+    server.shutdown()
+    server.server_close()
+
+print(f"\n{PASS} checks passed")
+if FAIL:
+    print(f"{len(FAIL)} FAILED:")
+    for line in FAIL:
+        print(f"  - {line}")
+    sys.exit(1)

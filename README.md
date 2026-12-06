@@ -92,7 +92,23 @@ scraper/style.css         site styles
 data/<date>.json          scraped results, committed so the archive survives
 data/reports/<date>.json  the written race reports, one per week
 docs/                     the published site (uploaded as the Pages artifact)
+tests/test_report.py      checks for the reports, their storage and rendering
+tests/test_censor.py      checks for the model censor and its cache
+tests/test_rules.py       the word list: spellings to catch, names to keep
 ```
+
+## Tests
+
+```bash
+py -3 tests/test_report.py    # digest, validation, skip/force, rendering, a local fake endpoint
+py -3 tests/test_censor.py    # model verdicts, cache, masking, and one live scrape
+py -3 tests/test_rules.py     # the word list against spellings to catch and names to keep
+```
+
+Each script exits non-zero when a check fails, resolves the project from its own path, and
+writes only to temp directories. Nothing outside the repo is needed except the network for
+the live scrape at the end of `test_censor.py`; that part is skipped when the host cannot be
+reached, or always with `LIVE_SCRAPE=0` (`61` checks instead of `69`).
 
 ## Where the numbers come from
 
