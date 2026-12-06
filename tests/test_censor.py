@@ -317,11 +317,11 @@ os.environ["CENSOR_LLM"] = "0"
 check("CENSOR_LLM=0 disables", llm_censor.enabled() is False)
 
 def _online() -> bool:
-    """True when the live server is reachable."""
+    """True when the game server the live scrape reads is reachable."""
     import socket
 
     try:
-        socket.create_connection(("mxsimulator.com", 443), timeout=5).close()
+        socket.create_connection(("elsinore.mxsimulator.com", 19805), timeout=5).close()
         return True
     except OSError:
         return False
