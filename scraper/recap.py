@@ -75,6 +75,12 @@ def _scores(entry: dict, count: int) -> str:
     return "/".join(str(position) for position in entry["moto_positions"][:count])
 
 
+def _key(row: dict) -> tuple[str, str]:
+    """Rider identity: the uid when the data has one, else the tag."""
+    uid = row.get("uid")
+    return ("uid", str(uid)) if uid else ("name", row["name"])
+
+
 def _moto_places(places: list[int]) -> str:
     numbers = [str(place) for place in places]
     if len(numbers) == 1:
@@ -91,26 +97,32 @@ def _motos(event: dict) -> list[dict]:
 def _winner_penalty(winner: dict, motos: list[dict]) -> str:
     for moto in motos:
         top = moto["results"][0]
-        if top["name"] == winner["name"] and top.get("penalty_ms"):
+        if _key(top) == _key(winner) and top.get("penalty_ms"):
             seconds = top["penalty_ms"] / 1000
-            return f"He won {moto['label'].lower()} with a {seconds:.1f}s cut penalty."
+            return (
+                f"The {moto['label'].lower()} win came with a "
+                f"{seconds:.1f}s cut penalty."
+            )
     return ""
 
 
 def _outside_winner(overall: list[dict], motos: list[dict]) -> str:
-    podium = {entry["name"] for entry in overall[:3]}
-    won: dict[str, list[int]] = {}
+    podium = {_key(entry) for entry in overall[:3]}
+    won: dict[tuple[str, str], list[int]] = {}
+    names: dict[tuple[str, str], str] = {}
     for index, moto in enumerate(motos, 1):
-        name = moto["results"][0]["name"]
-        if name not in podium:
-            won.setdefault(name, []).append(index)
+        top = moto["results"][0]
+        key = _key(top)
+        if key not in podium:
+            won.setdefault(key, []).append(index)
+            names[key] = top["name"]
     if not won:
         return ""
-    name, places = next(iter(won.items()))
-    position = next((entry["pos"] for entry in overall if entry["name"] == name), None)
+    key, places = next(iter(won.items()))
+    position = next((entry["pos"] for entry in overall if _key(entry) == key), None)
     if position is None:
         return ""
-    return f"{name} won {_moto_places(places)} but finished {_place(position)} overall."
+    return f"{names[key]} won {_moto_places(places)} but finished {_place(position)} overall."
 
 
 def _fastest(motos: list[dict]) -> dict | None:
@@ -138,7 +150,9 @@ def _closest(motos: list[dict]) -> dict | None:
                 best = {
                     "ms": row["gap_ms"],
                     "name": row["name"],
+                    "number": row.get("number"),
                     "winner": rows[0]["name"],
+                    "winner_number": rows[0].get("number"),
                     "moto": moto["label"].lower(),
                 }
     return best
@@ -190,14 +204,13 @@ def paragraphs(event: dict) -> list[str]:
         tied = [entry for entry in overall[1:] if entry["total"] == second["total"]]
         if len(tied) > 2:
             names = [entry["name"] for entry in tied]
-            names[0] = "He"
             lead += (
                 f" {_and_list(names)} all finished on {second['total']}, "
                 "and the last moto sorted them."
             )
         elif len(tied) == 2:
             lead += (
-                f" He and {tied[1]['name']} both finished on "
+                f" {tied[0]['name']} and {tied[1]['name']} both finished on "
                 f"{second['total']}, and the last moto split them."
             )
         else:
@@ -220,9 +233,14 @@ def paragraphs(event: dict) -> list[str]:
         )
     closest = _closest(motos)
     if closest:
+        name = closest["name"]
+        winner_name = closest["winner"]
+        if name == winner_name and closest.get("number") and closest.get("winner_number"):
+            name = f"{name} (#{closest['number']})"
+            winner_name = f"{winner_name} (#{closest['winner_number']})"
         pace.append(
-            f"The closest finish of the night was {closest['moto']}, where {closest['name']} "
-            f"came home {_time(closest['ms'])}s behind {closest['winner']}."
+            f"The smallest margin at the line was {closest['moto']}, where {name} "
+            f"came home {_time(closest['ms'])}s behind {winner_name}."
         )
     if pace:
         parts.append(" ".join(pace))

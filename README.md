@@ -137,8 +137,8 @@ writes it instead (`scraper/report.py`), and the text is stored in `data/reports
 so a week is written once and then served with the archive.
 
 The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
-a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to keep the
-built-in summary.
+a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to stop the model
+pass; a week that already has a stored report keeps it.
 
 ```bash
 py -3 scraper/report.py                      # every week that needs one
@@ -147,8 +147,8 @@ py -3 scraper/report.py --dry-run            # print it, write nothing
 ```
 
 A model report is rewritten only when its week's results change (the file stores a hash of
-the event), so a normal run makes no requests. Without a key, or if the model fails, the week
-keeps the summary written from the results and the run stays green. A model report is
+the event), so a normal run makes no requests. Without a key, or if the model fails, a week
+with no stored report keeps the summary written from the results and the run stays green. A model report is
 labelled with the model's name, and the tables beside it are the source of truth. The index
 shows the latest report's opening paragraph, each week page carries the full text, and the
 workflow writes at most four model reports per run so a long archive catches up over a few
@@ -239,9 +239,9 @@ re-scrape them (`--weeks 4`) to run them past the model too.
   at all (a holiday) triggers it too, which is expected.
 - The archive is the committed `data/` folder. If the workflow cannot push (protected branch,
   read-only token) the site still deploys, but history stops growing and the run warns.
-- Without `LLM_API_KEY` the race report is the summary written from the results, and the
-  censor uses the word list alone. Both model passes are optional and neither can fail the
-  run.
+- Without `LLM_API_KEY` a new week gets the summary written from the results, and the censor
+  uses the word list alone. Any stored model report still shows. Both model passes are
+  optional and neither can fail the run.
 - The optional LLM passes have been exercised against a stand-in endpoint, not a live
   provider. Their plumbing is tested; how a particular model writes or classifies is not.
 - If the site's markup changes, scraping fails loudly rather than publishing a half-empty page.

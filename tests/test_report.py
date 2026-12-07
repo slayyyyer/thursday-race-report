@@ -248,11 +248,12 @@ index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows the recap teaser", 'class="card report teaser"' in index and "Tyler Mcguire" in index)
 
 # 13a. The recap writer itself, on synthetic events.
-def sample_row(pos, name, best=None, gap=0, penalty=0):
+def sample_row(pos, name, best=None, gap=0, penalty=0, uid=None):
     return {
-        "pos": pos, "name": name, "number": str(pos), "bike": "fc450(2018)",
-        "laps": 5, "total_ms": 300000 + pos * 1000, "gap_ms": gap,
-        "best_ms": best, "best_lap": 1, "penalty_ms": penalty, "lap_times": [],
+        "pos": pos, "name": name, "uid": uid or f"u:{name}", "number": str(pos),
+        "bike": "fc450(2018)", "laps": 5, "total_ms": 300000 + pos * 1000,
+        "gap_ms": gap, "best_ms": best, "best_lap": 1, "penalty_ms": penalty,
+        "lap_times": [],
     }
 
 
@@ -261,6 +262,8 @@ def sample_moto(label, rows):
 
 
 def sample_event(overall, motos, fun=None, track="TestTrack"):
+    for entry in overall:
+        entry.setdefault("uid", f"u:{entry['name']}")
     return {
         "slug": "2026-01-01", "track": track, "overall": overall,
         "motos": motos, "riders": 4, "fun_race": fun,
@@ -284,9 +287,37 @@ sweep_text = recap.text(sweep)
 check("recap sweeps", "Ace Rider swept all three motos" in sweep_text, sweep_text)
 check("recap runner-up", "Bo Racer was second, 3 positions back" in sweep_text, sweep_text)
 check("recap quickest lap", "The quickest lap of the night was 1:00.000 on lap 1 of moto 1" in sweep_text, sweep_text)
-check("recap closest finish", "The closest finish of the night was moto 2" in sweep_text, sweep_text)
+check("recap smallest margin", "The smallest margin at the line was moto 2" in sweep_text, sweep_text)
 check("recap 125", "The All-125 race went to Dee, ahead of Eve" in sweep_text, sweep_text)
 check("recap closes like the forum", sweep_text.rstrip().endswith("Thanks for racing."), sweep_text[-40:])
+
+alice = sample_event(
+    [
+        {"pos": 1, "name": "Alice Petersen", "moto_positions": [1, 1], "total": 2},
+        {"pos": 2, "name": "Bo Racer", "moto_positions": [2, 2], "total": 4},
+    ],
+    [
+        sample_moto("Moto 1", [sample_row(1, "Alice Petersen", penalty=3600), sample_row(2, "Bo Racer", gap=900)]),
+        sample_moto("Moto 2", [sample_row(1, "Alice Petersen"), sample_row(2, "Bo Racer", gap=800)]),
+    ],
+)
+alice_text = recap.text(alice)
+check("recap avoids pronouns", " He " not in f" {alice_text} " and " He," not in f" {alice_text} ", alice_text)
+check("recap penalty without a pronoun", "The moto 1 win came with a 3.6s cut penalty" in alice_text, alice_text)
+
+duplicate = sample_event(
+    [
+        {"pos": 1, "name": "Same", "uid": "a", "moto_positions": [1, 2], "total": 3},
+        {"pos": 2, "name": "Same", "uid": "b", "moto_positions": [2, 1], "total": 3},
+    ],
+    [
+        sample_moto("Moto 1", [sample_row(1, "Same", uid="a"), sample_row(2, "Same", uid="b", gap=10)]),
+        sample_moto("Moto 2", [sample_row(1, "Same", uid="b"), sample_row(2, "Same", uid="a", gap=20)]),
+    ],
+)
+duplicate_text = recap.text(duplicate)
+check("recap disambiguates duplicate tags",
+      "Same (#1)" in duplicate_text and "Same (#2)" in duplicate_text, duplicate_text)
 
 tie = sample_event(
     [
