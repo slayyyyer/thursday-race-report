@@ -238,11 +238,18 @@ check("index escapes the script", "<script>alert(1)" not in index)
 os.unlink(path)
 build.main()
 page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
-check("recap card rendered", 'class="card report recap"' in page)
+check("recap card rendered", '<section class="card report">' in page and 'class="forum-listing"' in page)
 check("recap names the real winner", "Tyler Mcguire" in page)
+check("recap prose still there", "swept all three motos" in page)
 check("recap is not model-labelled", "Written by" not in page)
 check("recap note", "Summarised from the tables" in page)
-check("recap before overall", page.index('class="card report recap"') < page.index(">Overall<"))
+check("recap before overall", page.index('class="card report"') < page.index(">Overall<"))
+check("forum listing has the overall", "1. (1,1,1) 20231 Tyler Mcguire | MF DOOM University" in page)
+check("forum listing has every moto", all(
+    f"{label}:\n1. 20231 Tyler Mcguire | MF DOOM University" in page
+    for label in ("Moto 1", "Moto 2", "Moto 3")
+))
+check("forum results links", 'class="forum-results"' in page and page.count('class="forum-results"') == 1)
 check("no report, page still built", "Overall" in page)
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows the recap teaser", 'class="card report teaser"' in index and "Tyler Mcguire" in index)
@@ -258,7 +265,10 @@ def sample_row(pos, name, best=None, gap=0, penalty=0, uid=None):
 
 
 def sample_moto(label, rows):
-    return {"label": label, "entry": len(rows), "laps": 5, "results": rows}
+    return {
+        "label": label, "entry": len(rows), "laps": 5,
+        "url": f"https://example.test/{label.replace(' ', '-')}", "results": rows,
+    }
 
 
 def sample_event(overall, motos, fun=None, track="TestTrack"):
@@ -268,6 +278,18 @@ def sample_event(overall, motos, fun=None, track="TestTrack"):
         "slug": "2026-01-01", "track": track, "overall": overall,
         "motos": motos, "riders": 4, "fun_race": fun,
     }
+
+
+dnf_row = dict(sample_row(2, "Out Rider", uid="999"))
+dnf_row["laps"] = 0
+dnf_event = sample_event(
+    [{"pos": 1, "name": "Ace Rider", "moto_positions": [1], "total": 1}],
+    [sample_moto("Moto 1", [sample_row(1, "Ace Rider"), dnf_row])],
+)
+dnf_listing = build.forum_listing(dnf_event)
+check("listing starts with the overall", dnf_listing.startswith("Overall:\n1. (1) "), dnf_listing)
+check("listing marks a DNF", "2. 999 Out Rider (DNF)" in dnf_listing, dnf_listing)
+check("listing has each moto rider by rider", "\n\nMoto 1:\n1. " in dnf_listing, dnf_listing)
 
 
 sweep = sample_event(
@@ -381,8 +403,8 @@ hostile = sample_event(
     [{"pos": 1, "name": "<script>alert(1)</script>", "moto_positions": [1], "total": 1}],
     [sample_moto("Moto 1", [sample_row(1, "<script>alert(1)</script>")])],
 )
-hostile_html = build.recap_block(hostile)
-check("recap escapes names", "<script>" not in hostile_html and "&lt;script&gt;" in hostile_html)
+hostile_html = build.report_card(hostile)
+check("listing escapes names", "<script>" not in hostile_html and "&lt;script&gt;" in hostile_html)
 check("recap of the fixture", "Tyler Mcguire" in recap.text(event()) and "swept all three motos" in recap.text(event()))
 
 # 13b. --limit spends its budget on the weeks that need a report.

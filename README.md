@@ -130,11 +130,13 @@ last moto, and a rider who missed a moto scores one place behind that moto's fie
 
 ## Race reports
 
-Every week page opens with a short written report: who won the overall and how it was
-decided, the motos and the quickest lap, and the 125 race. Without a key it is written by
-`scraper/recap.py` from the same numbers the tables show. With `LLM_API_KEY` set, a model
-writes it instead (`scraper/report.py`), and the text is stored in `data/reports/<date>.json`
-so a week is written once and then served with the archive.
+Every week page opens with a report in the shape of the series' forum post: the Results
+links, every rider's overall with their moto finishes, every moto rider by rider, and the
+written story — who won the overall and how it was decided, the quickest lap and the 125
+race. Without a key the story is written by `scraper/recap.py` from the same numbers the
+tables show. With `LLM_API_KEY` set, a model writes it instead (`scraper/report.py`), and the
+text is stored in `data/reports/<date>.json` so a week is written once and then served with
+the archive.
 
 The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
 a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to stop the model

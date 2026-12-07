@@ -260,18 +260,33 @@ def lap_grid(rows: list[dict]) -> str:
     </details>"""
 
 
-def forum_block(overall: list[dict], moto_count: int) -> str:
-    lines = []
-    for entry in overall:
-        positions = ",".join(str(position) for position in entry["moto_positions"][:moto_count])
-        lines.append(esc(f"{entry['pos']}. ({positions}) {entry['uid']} {entry['name']}"))
-    block = "\n".join(lines)
-    return (
-        '<details class="forum">\n'
-        "      <summary>Forum-style results (ready to paste)</summary>\n"
-        f'      <pre>{block}</pre>\n'
-        "    </details>"
-    )
+def forum_listing(event: dict) -> str:
+    """The results in the shape of the series' forum post: every rider's
+    overall with their moto finishes, then every moto rider by rider."""
+    moto_count = len(event["motos"])
+    lines = ["Overall:"]
+    for entry in event["overall"]:
+        scores = ",".join(
+            str(position) for position in entry["moto_positions"][:moto_count]
+        )
+        ident = entry.get("uid") or entry.get("number") or ""
+        head = f"{entry['pos']}. ({scores})"
+        if ident:
+            head += f" {ident}"
+        lines.append(f"{head} {entry['name']}".rstrip())
+    for moto in event["motos"]:
+        lines.append("")
+        lines.append(f"{moto['label']}:")
+        for row in moto["results"]:
+            ident = row.get("uid") or row.get("number") or ""
+            head = f"{row['pos']}."
+            if ident:
+                head += f" {ident}"
+            line = f"{head} {row['name']}".rstrip()
+            if not row.get("laps"):
+                line += " (DNF)"
+            lines.append(line)
+    return "\n".join(lines)
 
 
 # --------------------------------------------------------------------------- #
@@ -305,40 +320,40 @@ def moto_section(moto: dict) -> str:
     </section>"""
 
 
-def recap_block(event: dict) -> str:
-    parts = recap.paragraphs(event)
-    if not parts:
-        return ""
-    body = "".join(f"<p>{esc(part)}</p>" for part in parts)
-    return f"""<section class="card report recap">
-      <div class="card-head">
-        <h2>Race report</h2>
-        <span class="hint">summarised from the results</span>
-      </div>
-      <div class="prose">{body}</div>
-      <p class="note">Summarised from the tables on this page; they are the source of truth.</p>
-    </section>"""
-
-
-def report_block(report: dict) -> str:
-    paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
-    body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
-    model = report.get("model") or "a language model"
+def report_card(event: dict, report: dict | None = None) -> str:
+    listing = esc(forum_listing(event))
+    links = " · ".join(
+        f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in event["motos"]
+    )
+    if report:
+        paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
+        body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
+        model = report.get("model") or "a language model"
+        hint = f"forum format · written by {esc(model)}"
+        note = (
+            f"Written by {esc(model)} from the tables on this page; the tables are "
+            "the source of truth."
+        )
+    else:
+        body = "".join(f"<p>{esc(part)}</p>" for part in recap.paragraphs(event))
+        hint = "forum format · summarised from the results"
+        note = "Summarised from the tables on this page; they are the source of truth."
     return f"""<section class="card report">
       <div class="card-head">
         <h2>Race report</h2>
-        <span class="hint">from the results</span>
+        <span class="hint">{hint}</span>
       </div>
       <div class="prose">{body}</div>
-      <p class="note">Written by {esc(model)} from the tables on this page; the tables are
-        the source of truth.</p>
+      <p class="forum-results"><span class="hint">Results:</span> {links}</p>
+      <pre class="forum-listing">{listing}</pre>
+      <p class="note">{note}</p>
     </section>"""
 
 
 def render_event(event: dict, report: dict | None = None) -> str:
     motos = event["motos"]
     overall = event["overall"]
-    report_section = report_block(report) if report else recap_block(event)
+    report_section = report_card(event, report)
     links = " · ".join(
         f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in motos
     )
@@ -381,7 +396,6 @@ def render_event(event: dict, report: dict | None = None) -> str:
     <p class="note">Ties are broken by the last moto. A rider who missed a moto
       scores one place behind that moto's field, the same way the official
       results post lists it.</p>
-    {forum_block(overall, len(motos))}
   </section>
 
   {"".join(moto_section(moto) for moto in motos)}

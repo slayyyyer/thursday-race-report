@@ -363,10 +363,17 @@ details[open] > summary::before { transform: rotate(90deg); }
   color: var(--ink);
 }
 
-.forum pre {
-  margin: 12px 0 0;
+.report .forum-results { margin: 18px 0 10px; color: var(--ink-dim); font-size: 0.9rem; }
+.report .forum-results a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.report .forum-results a:hover { color: var(--accent); border-color: var(--accent); }
+
+.report .forum-listing {
+  margin: 0;
   padding: 14px 16px;
-  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #070b0d;
@@ -374,7 +381,8 @@ details[open] > summary::before { transform: rotate(90deg); }
   font-family: var(--mono);
   font-size: 0.8rem;
   line-height: 1.55;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .lapgrid td, .lapgrid th { font-size: 0.84rem; }
