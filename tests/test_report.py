@@ -337,6 +337,35 @@ skewed_notes = {
 check("a lower next total never reads as ahead",
       "ahead of" not in skewed_notes["2. Bo Racer"], skewed_notes)
 
+one_rider = sample_event(
+    [{"pos": 1, "name": "Ace Rider", "moto_positions": [1], "total": 1}],
+    [sample_moto("Moto 1", [sample_row(1, "Ace Rider")])],
+)
+one_lead = recap.moto_sections(one_rider)[0]["lead"]
+check("one-rider lead is singular",
+      "All 1 rider completed the 5 laps." in one_lead, one_lead)
+
+negative_margin = sample_event(
+    [
+        {"pos": 1, "name": "Ace Rider", "moto_positions": [1], "total": 1},
+        {"pos": 2, "name": "Bo Racer", "moto_positions": [2], "total": 2},
+    ],
+    [sample_moto("Moto 1", [
+        sample_row(1, "Ace Rider"),
+        sample_row(2, "Bo Racer", gap=-1000),
+    ])],
+)
+negative_lead = recap.moto_sections(negative_margin)[0]["lead"]
+check("lead skips a negative margin",
+      "Ace Rider won moto 1." in negative_lead and "by -" not in negative_lead,
+      negative_lead)
+negative_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(negative_margin)[0]["riders"]
+}
+check("note skips a negative gap",
+      "behind the winner" not in negative_notes["2. Bo Racer"], negative_notes)
+
 
 sweep = sample_event(
     [
@@ -509,9 +538,11 @@ def note_problems(ev):
             elif row["laps"] < moto["laps"]:
                 if f"of {moto['laps']} laps completed" not in note:
                     problems.append(f"{moto['label']} laps {row['name']}")
-            elif row.get("gap_ms") is not None:
+            elif row.get("gap_ms") is not None and row["gap_ms"] > 0:
                 if f"{row['gap_ms'] / 1000:.3f}s behind the winner" not in note:
                     problems.append(f"{moto['label']} gap {row['name']}")
+            elif row.get("gap_ms") is not None and "behind the winner" in note:
+                problems.append(f"{moto['label']} negative gap {row['name']}")
             if row.get("laps") == moto["laps"] and row.get("total_ms"):
                 if f"in {recap._time(row['total_ms'])}" not in note:
                     problems.append(f"{moto['label']} time {row['name']}")
@@ -561,6 +592,13 @@ for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
     problems = note_problems(proven)
     check(f"every note matches the data ({os.path.basename(data_path)})",
           not problems, problems[:6])
+
+bare_fun = json.loads(json.dumps(event()))
+for key in ("url", "entry"):
+    bare_fun["fun_race"].pop(key, None)
+bare_fun_html = build.render_event(bare_fun)
+check("125 race without a source still renders",
+      "Source race page" not in bare_fun_html and "All-125 race" in bare_fun_html)
 
 bare_moto = sample_moto("Moto 1", [sample_row(1, "Ace Rider")])
 bare_moto.pop("url")

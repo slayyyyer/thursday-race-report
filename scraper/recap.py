@@ -324,7 +324,12 @@ def _moto_lead(moto: dict) -> str:
         return ""
     winner = rows[0]
     lead = f"{winner['name']} won {moto['label'].lower()}"
-    if len(rows) > 1 and rows[1].get("laps") and rows[1].get("gap_ms") is not None:
+    if (
+        len(rows) > 1
+        and rows[1].get("laps")
+        and rows[1].get("gap_ms") is not None
+        and rows[1]["gap_ms"] > 0
+    ):
         lead += f" by {_gap(rows[1]['gap_ms'])} over {rows[1]['name']}"
     lead += "."
     best = None
@@ -350,7 +355,7 @@ def _moto_lead(moto: dict) -> str:
             ),
             key=lambda item: item[0],
         )
-        if ahead["pos"] != 1:
+        if ahead["pos"] != 1 and gap > 0:
             lead += (
                 f" The tightest gap between finishers was {_gap(gap)}, for "
                 f"{_place(ahead['pos'])}, where {ahead['name']} finished ahead of "
@@ -359,10 +364,11 @@ def _moto_lead(moto: dict) -> str:
     started = moto.get("entry") or len(rows)
     completed = sum(1 for row in rows if row.get("laps") == moto.get("laps"))
     laps = moto.get("laps") or 0
+    noun = "rider" if started == 1 else "riders"
     if completed == started:
-        lead += f" All {started} riders completed the {laps} laps."
+        lead += f" All {started} {noun} completed the {laps} laps."
     else:
-        lead += f" {started} riders started; {completed} completed the {laps} laps."
+        lead += f" {started} {noun} started; {completed} completed the {laps} laps."
     return lead
 
 
@@ -384,7 +390,7 @@ def _rider_note(row: dict, moto: dict, following: dict | None = None) -> str:
         )
     elif total and laps < total:
         note = f"Classified {_place(pos)}{bike_tail} with {laps} of {total} laps completed."
-    elif row.get("gap_ms") is not None:
+    elif row.get("gap_ms") is not None and row["gap_ms"] > 0:
         if total_time:
             note = (
                 f"Finished {_place(pos)} in {total_time}{bike_tail}, "

@@ -369,18 +369,28 @@ def render_event(event: dict, report: dict | None = None) -> str:
     report_section = report_card(event, report)
     links = moto_links(motos)
     fun = event.get("fun_race")
+    fun_results = (fun or {}).get("results") or []
     fun_section = ""
-    if fun:
+    fun_url = (fun or {}).get("url")
+    fun_link = f' · <a href="{esc(fun_url)}">125 race</a>' if fun_url else ""
+    if fun and fun_results:
+        fun_entry = fun.get("entry") or len(fun_results)
+        fun_noun = "rider" if fun_entry == 1 else "riders"
+        fun_source = (
+            f'\n      <p class="note"><a href="{esc(fun_url)}">Source race page</a></p>'
+            if fun_url
+            else ""
+        )
         fun_section = f"""<details class="card fun">
       <summary>
-        <span class="summary-title">{esc(fun['label'])}</span>
-        <span class="hint">{fun['entry']} riders · not part of the overall</span>
+        <span class="summary-title">{esc(fun.get('label') or 'All-125 race')}</span>
+        <span class="hint">{fun_entry} {fun_noun} · not part of the overall</span>
       </summary>
       <p class="note">The all-125 race that closes out the night. It is what the
         scraper looks for to find the three motos before it.</p>
-      {moto_table(fun['results'])}
-      {lap_grid(fun['results'])}
-      <p class="note"><a href="{esc(fun['url'])}">Source race page</a></p>
+      {moto_table(fun_results)}
+      {lap_grid(fun_results)}
+      {fun_source}
     </details>"""
 
     return page(
@@ -393,7 +403,7 @@ def render_event(event: dict, report: dict | None = None) -> str:
     <span class="kicker">Track of the Week</span>
     <h1 class="event-title">{esc(event['track'])}</h1>
     <p class="meta">{esc(event['date_label'])} · {esc(event['time_label'])} · {event['laps']} laps · {event['riders']} riders</p>
-    <p class="source">Source: {links} · <a href="{esc(fun['url']) if fun else '#'}">125 race</a></p>
+    <p class="source">Source: {links}{fun_link}</p>
   </header>
 
   {report_section}
