@@ -120,6 +120,12 @@ same lap, cut-penalty and ordering rules, so positions, totals and gaps agree wi
 server's results page — including the multi-second cutting penalties that reshuffle the
 finishing order.
 
+Each stored result also carries `lap_cum`: the elapsed race time at every lap crossing,
+cut laps included. It is not a lap time and is not shown as one. The report sorts it to
+rebuild the running order at the end of every lap, which is how it knows moves, passes,
+lead changes and laps led. A rider with no crossing for a lap is left out of that lap's
+order, so a rider dropping out never looks like a rider being passed.
+
 Checked against the server's own decoder: `racestats.js` was run over all 16 race pages behind
 the archived events, and its positions, total times, laps completed and best laps match this
 scraper for every rider in every race. The overall standings also reproduce the official forum
@@ -131,14 +137,25 @@ last moto, and a rider who missed a moto scores one place behind that moto's fie
 ## Race reports
 
 Every week page opens with a report in the shape of the series' forum post: the Results
-links, every rider's overall with their moto finishes, the written story — who won the
-overall and how it was decided, the quickest lap and the 125 race — and then a short note
-for every rider in every moto: finish and time, gap to the winner and the rider
-behind, bike, where their best lap ranked in the moto, cut penalty, or DNF. Each
-moto lead also gives the field size, the finishers and the tightest gap ahead. Without a key the story is written by `scraper/recap.py` from the same numbers the
-tables show. With `LLM_API_KEY` set, a model writes it instead (`scraper/report.py`), and the
-text is stored in `data/reports/<date>.json` so a week is written once and then served with
-the archive.
+links, every rider's overall with their moto finishes, the written story — the overall and
+how it was decided, the lead changes, the quickest lap and the 125 race — and then a note
+for every rider in every moto: finish and time, gap to the winner and the rider behind,
+bike, best-lap rank, cut penalty, or DNF. Each moto lead adds the winner and margin, then
+whatever the race offers — lead changes, the biggest single-lap move, the busiest swap
+between two riders, the quickest lap, the tightest gap — and the field size; the overall
+adds the night's lead changes and, when the busiest leader did not win and led at least
+two laps, the laps that rider led. Those counts use road order before penalties and say
+"on the road" when a cut lap is involved. A note adds
+the rider's moves — "Took third from ...", "Moved from fourth to third, passing X and Y",
+"passed by X and Y" — and, when a cut penalty changed the order, where they were on the
+road against where they finished. A move is called a pass only when every rider involved
+had a clean lap; a lap missing from `lap_times` was cut, so the note then says only that
+the order changed. Moves come from the lap chart, so they are track order before penalties.
+
+Without a key the story is written by `scraper/recap.py` from the same numbers the tables
+show. With `LLM_API_KEY` set, a model writes it instead (`scraper/report.py`), and the text
+is stored in `data/reports/<date>.json` so a week is written once and then served with the
+archive.
 
 The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
 a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to stop the model

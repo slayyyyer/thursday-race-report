@@ -334,22 +334,20 @@ def report_card(event: dict, report: dict | None = None) -> str:
     overall_list = esc(recap.overall_listing(event))
     moto_html = moto_reports(event)
     links = moto_links(event["motos"])
+    caveat = (
+        "the moto notes are generated from the results. Moves show track position "
+        "before penalties. The tables are the source of truth."
+    )
     if report:
         paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
         body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
         model = report.get("model") or "a language model"
         hint = f"forum format · story written by {esc(model)}"
-        note = (
-            f"Written by {esc(model)} from the tables on this page; the moto notes are "
-            "generated from the results. The tables are the source of truth."
-        )
+        note = f"Written by {esc(model)} from the tables on this page; {caveat}"
     else:
         body = "".join(f"<p>{esc(part)}</p>" for part in recap.paragraphs(event))
-        hint = "forum format · summarised from the results"
-        note = (
-            "Summarised from the tables on this page; the moto notes are generated from "
-            "the results. The tables are the source of truth."
-        )
+        hint = "forum format · written from the results and lap times"
+        note = f"Summarised from the tables and lap times on this page; {caveat}"
     return f"""<section class="card report">
       <div class="card-head">
         <h2>Race report</h2>

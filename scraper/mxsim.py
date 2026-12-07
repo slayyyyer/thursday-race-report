@@ -560,6 +560,15 @@ def results(race: Race) -> list[dict]:
                 if ticks:
                     lap_times.append((lap, to_ms(ticks)))
 
+        # Elapsed race time at every lap crossing, cut or clean.  Unlike
+        # lap_times this keeps laps that skipped a checkpoint, so the order
+        # riders ran on each lap can be rebuilt from it.
+        lap_cum = []
+        for lap in range(1, laps_done + 1):
+            index = lap_to_timeidx(race, lap)
+            if index in player.times:
+                lap_cum.append((lap, to_ms(player.times[index] - race.starttime)))
+
         if rank == 1:
             winner_laps, winner_ms = laps_done, total_ms
 
@@ -576,6 +585,7 @@ def results(race: Race) -> list[dict]:
                 "best_lap": best if best_ms else None,
                 "best_ms": best_ms,
                 "lap_times": lap_times,
+                "lap_cum": lap_cum,
             }
         )
 

@@ -27,6 +27,15 @@ def _count(value: int) -> str:
     return _NUMBERS.get(value, str(value))
 
 
+def _times(value: int) -> str:
+    """'once', 'twice', 'seven times'."""
+    if value == 1:
+        return "once"
+    if value == 2:
+        return "twice"
+    return f"{_count(value)} times"
+
+
 def _ordinal(value: int) -> str:
     if 10 <= value % 100 <= 20:
         suffix = "th"
@@ -136,38 +145,204 @@ def _motos(event: dict) -> list[dict]:
     return [moto for moto in (event.get("motos") or []) if moto.get("results")]
 
 
+# --------------------------------------------------------------------------- #
+# Lap by lap
+# --------------------------------------------------------------------------- #
+
+def _chart(moto: dict) -> list[list[dict]]:
+    """The order riders ran at the end of every lap.
+
+    ``lap_cum`` is elapsed race time at each lap crossing, cut laps included,
+    so sorting on it gives track order.  A rider with no crossing for a lap
+    is not in that lap's list, which also keeps drop-outs from looking passed.
+    """
+    laps = moto.get("laps") or 0
+    rows = [(dict(row.get("lap_cum") or []), row) for row in moto.get("results") or []]
+    chart = []
+    for lap in range(1, laps + 1):
+        seen = [
+            (times[lap], row.get("pos") or 0, row)
+            for times, row in rows
+            if lap in times
+        ]
+        seen.sort(key=lambda item: (item[0], item[1]))
+        chart.append([row for _, _, row in seen])
+    return chart
+
+
+def _clean(row: dict, lap: int) -> bool:
+    """True when the lap has no cut: no penalty, or a clean lap time listed.
+
+    ``lap_times`` leaves out cut laps, so a rider with a penalty who has no
+    time for the lap crossed it with a shortcut.  Their cumulative time at
+    the checkpoint can look fast, which is why a move on that lap is not
+    called a pass.
+    """
+    if not (row.get("penalty_ms") or 0):
+        return True
+    return lap in dict(row.get("lap_times") or [])
+
+
+def _clean_move(event: dict) -> bool:
+    """True when the mover and every rider named in the move ran a clean lap."""
+    lap = event["lap"]
+    return _clean(event["row"], lap) and all(
+        _clean(item, lap) for item in event["others"]
+    )
+
+
+def _ranks(chart: list[list[dict]]) -> list[dict[int, int]]:
+    return [
+        {row.get("pos"): place for place, row in enumerate(order, start=1)}
+        for order in chart
+    ]
+
+
+def _moves(chart: list[list[dict]], ranks: list[dict[int, int]]) -> dict[int, list[dict]]:
+    """Where each rider gained or lost places, lap by lap.
+
+    A place only changes between two riders who both crossed both laps, so a
+    rider dropping out never counts as being passed.
+    """
+    moves: dict[int, list[dict]] = {}
+    for index in range(1, len(chart)):
+        before, after = chart[index - 1], chart[index]
+        was, now = ranks[index - 1], ranks[index]
+        for row in after:
+            pos = row.get("pos")
+            if pos not in was:
+                continue
+            delta = was[pos] - now[pos]
+            if not delta:
+                continue
+            others = []
+            for other in before:
+                key = other.get("pos")
+                if key not in now:
+                    continue
+                if delta > 0:
+                    passed = was[key] < was[pos] and now[key] > now[pos]
+                else:
+                    passed = was[key] > was[pos] and now[key] < now[pos]
+                if passed:
+                    others.append(other)
+            # took/lost mark an exact exchange of the place being named: the
+            # other rider held it before (took) or holds it after (lost).
+            other = others[0] if len(others) == 1 else None
+            moves.setdefault(pos, []).append(
+                {
+                    "row": row,
+                    "lap": index + 1,
+                    "delta": delta,
+                    "old": was[pos],
+                    "new": now[pos],
+                    "took": other is not None and was[other["pos"]] == now[pos],
+                    "lost": other is not None and now[other["pos"]] == was[pos],
+                    "others": others,
+                }
+            )
+    return moves
+
+
+def _shape(moto: dict) -> dict:
+    chart = _chart(moto)
+    ranks = _ranks(chart)
+    return {
+        "ranks": ranks,
+        "runs": _runs(chart),
+        "moves": _moves(chart, ranks),
+        "complete": _complete(moto, chart),
+    }
+
+
+def _runs(chart: list[list[dict]]) -> list[list]:
+    """Laps led, as [rider, first lap, last lap, took] runs.
+
+    ``took`` is true when the old leader was still on the lap the new leader
+    took over, so the lead was passed rather than inherited from a rider who
+    dropped out.
+    """
+    runs: list[list] = []
+    for lap, order in enumerate(chart, start=1):
+        if not order:
+            continue
+        if runs and _same(runs[-1][0], order[0]):
+            runs[-1][2] = lap
+        else:
+            took = (
+                bool(runs)
+                and any(_same(runs[-1][0], row) for row in order)
+                and _clean(order[0], lap)
+                and _clean(runs[-1][0], lap)
+            )
+            runs.append([order[0], lap, lap, took])
+    return runs
+
+
+def _complete(moto: dict, chart: list[list[dict]]) -> bool:
+    """True when every completed lap has a crossing for every rider."""
+    laps = moto.get("laps") or 0
+    if not laps or len(chart) != laps or not all(chart):
+        return False
+    for row in moto.get("results") or []:
+        done = row.get("laps") or 0
+        crossings = dict(row.get("lap_cum") or [])
+        if set(crossings) != set(range(1, done + 1)):
+            return False
+    return True
+
+
+def _lap_name(lap: int, laps: int) -> str:
+    if lap <= 1:
+        return "the opening lap"
+    if laps and lap >= laps:
+        return "the final lap"
+    return f"lap {lap}"
+
+
+def _penalty_text(ms: int) -> str:
+    """'5.0s cut penalty'."""
+    return f"{ms / 1000:.1f}s cut penalty"
+
+
 def _winner_penalty(winner: dict, motos: list[dict]) -> str:
     for moto in motos:
         top = moto["results"][0]
         if _same(top, winner) and top.get("penalty_ms"):
-            seconds = top["penalty_ms"] / 1000
             return (
                 f"The {moto['label'].lower()} win came with a "
-                f"{seconds:.1f}s cut penalty."
+                f"{_penalty_text(top['penalty_ms'])}."
             )
     return ""
 
 
+def _overall_position(overall: list[dict], row: dict) -> int | None:
+    return next((entry["pos"] for entry in overall if _same(entry, row)), None)
+
+
 def _outside_winner(overall: list[dict], motos: list[dict]) -> str:
     podium = overall[:3]
-    won: dict[tuple[str, str], list[int]] = {}
-    names: dict[tuple[str, str], str] = {}
-    rows: dict[tuple[str, str], dict] = {}
+    first = None
+    first_key = None
+    places: list[int] = []
     for index, moto in enumerate(motos, 1):
         top = moto["results"][0]
         if any(_same(top, entry) for entry in podium):
             continue
         key = _key(top)
-        won.setdefault(key, []).append(index)
-        names[key] = top["name"]
-        rows[key] = top
-    if not won:
+        if first_key is None:
+            first, first_key = top, key
+        if key == first_key:
+            places.append(index)
+    if first is None:
         return ""
-    key, places = next(iter(won.items()))
-    position = next((entry["pos"] for entry in overall if _same(entry, rows[key])), None)
+    position = _overall_position(overall, first)
     if position is None:
         return ""
-    return f"{names[key]} won {_moto_places(places)} but finished {_place(position)} overall."
+    return (
+        f"{first['name']} won {_moto_places(places)} "
+        f"but finished {_place(position)} overall."
+    )
 
 
 def _fastest(motos: list[dict]) -> dict | None:
@@ -201,6 +376,47 @@ def _closest(motos: list[dict]) -> dict | None:
                     "moto": moto["label"].lower(),
                 }
     return best
+
+
+def _night_laps(motos: list[dict]) -> dict | None:
+    """Road lead changes and laps led across the night, from one chart pass.
+
+    Returns nothing unless every moto has a full lap chart, so a partial
+    chart never produces a night-wide claim.
+    """
+    changes = 0
+    changes_cut = False
+    counts: dict[tuple[str, str], int] = {}
+    rows: dict[tuple[str, str], dict] = {}
+    led_cut: dict[tuple[str, str], bool] = {}
+    total = 0
+    for moto in motos:
+        shape = _shape(moto)
+        if not shape["complete"]:
+            return None
+        runs = shape["runs"]
+        changes += len(runs) - 1
+        changes_cut = changes_cut or any(not run[3] for run in runs[1:])
+        for leader, first, last, _ in runs:
+            key = _key(leader)
+            led = last - first + 1
+            counts[key] = counts.get(key, 0) + led
+            rows[key] = leader
+            led_cut[key] = led_cut.get(key, False) or any(
+                not _clean(leader, lap) for lap in range(first, last + 1)
+            )
+            total += led
+    # Most laps led wins; ties go to the alphabetically later name so the pick
+    # is deterministic.
+    key = max(counts, key=lambda item: (counts[item], rows[item]["name"].lower()))
+    return {
+        "changes": changes,
+        "changes_cut": changes_cut,
+        "leader": rows[key],
+        "led": counts[key],
+        "laps": total,
+        "leader_cut": led_cut[key],
+    }
 
 
 def paragraphs(event: dict) -> list[str]:
@@ -292,6 +508,22 @@ def paragraphs(event: dict) -> list[str]:
             f"The smallest winning margin was {closest['moto']}, where {name} "
             f"came home {_time(closest['ms'])}s behind {winner_name}."
         )
+    night = _night_laps(motos)
+    if night:
+        suffix = " on the road" if night["changes_cut"] else ""
+        if night["changes"]:
+            pace.append(
+                f"The lead changed hands {_times(night['changes'])}{suffix} "
+                "across the night."
+            )
+        position = _overall_position(overall, night["leader"])
+        if night["led"] >= 2 and position and not _same(night["leader"], winner):
+            suffix = " on the road" if night["leader_cut"] else ""
+            pace.append(
+                f"{night['leader']['name']} led {_count(night['led'])} of the "
+                f"{night['laps']} laps{suffix} but finished "
+                f"{_place(position)} overall."
+            )
     if pace:
         parts.append(" ".join(pace))
 
@@ -317,12 +549,220 @@ def text(event: dict) -> str:
     return "\n\n".join(paragraphs(event))
 
 
-def _moto_lead(moto: dict) -> str:
-    """One short factual sentence or two about the moto as a whole."""
-    rows = moto.get("results") or []
-    if not rows:
+def _move_events(events: list[dict]) -> list[dict]:
+    """The latest moves that run on from each other, up to three.
+
+    Only moves that involved another rider are told, and the paragraph starts
+    at the first place change after any gap, so it never jumps over a place.
+    """
+    passed = [event for event in events if event["others"]]
+    if not passed:
+        return []
+    chosen = [passed[-1]]
+    for event in reversed(passed[:-1]):
+        if len(chosen) >= 3 or event["new"] != chosen[-1]["old"]:
+            break
+        chosen.append(event)
+    return list(reversed(chosen))
+
+
+def _move_sentence(event: dict, laps: int, previous: dict | None = None) -> str:
+    """One sentence for one lap's place change, from the lap chart."""
+    delta, old, new = event["delta"], event["old"], event["new"]
+    lap = _lap_name(event["lap"], laps)
+    others = event["others"]
+    other = others[0] if len(others) == 1 else None
+    clean = _clean_move(event)
+    back = (
+        previous is not None
+        and previous["delta"] < 0
+        and previous["old"] == new
+        and other is not None
+        and _same(previous["others"][0], other)
+    )
+    if delta == 1 and other is not None:
+        name = other["name"]
+        if not clean:
+            return f"Moved{' back' if back else ''} ahead of {name} on {lap}."
+        if new == 1:
+            return f"Took the lead{' back' if back else ''} from {name} on {lap}."
+        if event["took"]:
+            return f"Took {_place(new)}{' back' if back else ''} from {name} on {lap}."
+        return f"Moved{' back' if back else ''} ahead of {name} on {lap}."
+    if delta == -1 and other is not None:
+        name = other["name"]
+        if not clean:
+            return f"Fell behind {name} on {lap}."
+        if old == 1:
+            return f"Lost the lead to {name} on {lap}."
+        if event["lost"]:
+            return f"Lost {_place(old)} to {name} on {lap}."
+        return f"Lost a place to {name} on {lap}."
+    names = [item["name"] for item in others]
+    if delta > 0:
+        tail = f", passing {_and_list(names)}" if names and clean else ""
+        return f"Moved from {_place(old)} to {_place(new)} on {lap}{tail}."
+    places = "a place" if delta == -1 else f"{_count(-delta)} places"
+    tail = f", passed by {_and_list(names)}" if names and clean else ""
+    return (
+        f"Lost {places} on {lap}, from {_place(old)} "
+        f"to {_place(new)}{tail}."
+    )
+
+
+def _position_text(row: dict, laps: int, shape: dict) -> str:
+    """What the lap chart says about one rider's race."""
+    pos = row.get("pos")
+    events = shape["moves"].get(pos) or []
+    if not events:
+        if pos == 1:
+            return ""
+        ranks = shape["ranks"]
+        place = ranks[-1].get(pos)
+        if place == pos and all(rank.get(pos) == place for rank in ranks):
+            return f"Held {_place(place)} from the first lap to the flag."
         return ""
+    sentences = []
+    previous = None
+    for event in _move_events(events):
+        sentences.append(_move_sentence(event, laps, previous))
+        previous = event
+    return " ".join(sentences)
+
+
+def _result_note(row: dict, moto: dict, shape: dict) -> str:
+    """The penalty sentence, and where it moved the rider in the results.
+
+    ``lap_cum`` classifies riders on the road: their own time, before the cut
+    penalty is added.  Comparing that with the official place explains a note
+    whose moves do not match the finishing order.
+    """
+    penalty = row.get("penalty_ms") or 0
+    text = _penalty_text(penalty) if penalty >= 100 else ""
+    added = f" A {text} was added." if text else ""
+    laps = moto.get("laps") or 0
+    ranks = shape["ranks"]
+    pos = row.get("pos")
+    if not shape["complete"] or row.get("laps") != laps:
+        return added
+    road = ranks[-1][pos]
+    if road == pos:
+        return added
+    if pos > road and text:
+        return (
+            f" A {text} dropped {row['name']} from {_place(road)} on the "
+            f"road to {_place(pos)}."
+        )
+    road_note = (
+        f"{_place(road).capitalize()} on the road, {_place(pos)} in the results."
+    )
+    return f"{added} {road_note}" if added else f" {road_note}"
+
+
+def _lead_summary(runs: list[list], winner: dict, laps: int) -> str:
+    """The rest of the winner sentence, from a complete lap chart.
+
+    Covers "leading every lap" and any lead changes, punctuation included.
+    """
+    if len(runs) == 1:
+        if not _same(runs[0][0], winner):
+            return "."
+        clean = all(_clean(winner, lap) for lap in range(1, laps + 1))
+        return ", leading every lap" + ("" if clean else " on the road") + "."
+    if len(runs) == 2:
+        first, first_lap, last_lap, _ = runs[0]
+        held = last_lap - first_lap + 1
+        opening = "the opening lap" if held == 1 else f"the first {_count(held)} laps"
+        second, second_lap = runs[1][0], runs[1][1]
+        if runs[1][3]:
+            return (
+                f". {first['name']} led {opening} before "
+                f"{second['name']} took over on lap {second_lap}."
+            )
+        return (
+            f". {first['name']} led {opening}; {second['name']} led "
+            f"from lap {second_lap} to the flag."
+        )
+    names = []
+    for leader, _, _, _ in runs:
+        if not any(_same(leader, seen) for seen in names):
+            names.append(leader)
+    joiner = "among" if len(names) > 2 else "between"
+    suffix = " on the road" if any(not run[3] for run in runs[1:]) else ""
+    return (
+        f". The lead changed hands {_times(len(runs) - 1)} {joiner} "
+        f"{_and_list([leader['name'] for leader in names])}{suffix}."
+    )
+
+
+def _biggest_move(moves: list[dict], laps: int) -> str:
+    """The largest single-lap gain of at least three places, as one sentence."""
+    event = max(
+        (event for event in moves if event["delta"] >= 3 and event["others"]),
+        key=lambda event: event["delta"],
+        default=None,
+    )
+    if not event:
+        return ""
+    passed = event["others"]
+    tail = (
+        f", passing {_count(len(passed))} riders"
+        if _clean_move(event) and len(passed) > 1
+        else ""
+    )
+    return (
+        f" {event['row']['name']} moved from {_place(event['old'])} "
+        f"to {_place(event['new'])} on {_lap_name(event['lap'], laps)}{tail}."
+    )
+
+
+def _busiest_swap(moves: list[dict]) -> str:
+    """The pair that exchanged places most often, when not at the lead."""
+    pairs: dict[tuple, dict] = {}
+    for event in moves:
+        if event["delta"] <= 0:
+            continue
+        for other in event["others"]:
+            key = tuple(sorted((event["row"].get("pos"), other.get("pos"))))
+            entry = pairs.setdefault(
+                key,
+                {
+                    "rows": (event["row"], other),
+                    "count": 0,
+                    "lead": False,
+                    "road": False,
+                },
+            )
+            entry["count"] += 1
+            entry["lead"] = entry["lead"] or event["new"] == 1
+            entry["road"] = entry["road"] or not (
+                _clean(event["row"], event["lap"])
+                and _clean(other, event["lap"])
+            )
+    battle = max(
+        (
+            entry
+            for entry in pairs.values()
+            if entry["count"] >= 2 and not entry["lead"]
+        ),
+        key=lambda entry: entry["count"],
+        default=None,
+    )
+    if not battle:
+        return ""
+    first, second = battle["rows"]
+    suffix = " on the road" if battle["road"] else ""
+    return (
+        f" {first['name']} and {second['name']} swapped places "
+        f"{_times(battle['count'])}{suffix}."
+    )
+
+
+def _moto_lead(moto: dict, shape: dict) -> str:
+    """One short factual sentence or two about the moto as a whole."""
+    rows = moto["results"]
     winner = rows[0]
+    laps = moto.get("laps") or 0
     lead = f"{winner['name']} won {moto['label'].lower()}"
     if (
         len(rows) > 1
@@ -331,7 +771,17 @@ def _moto_lead(moto: dict) -> str:
         and rows[1]["gap_ms"] > 0
     ):
         lead += f" by {_gap(rows[1]['gap_ms'])} over {rows[1]['name']}"
-    lead += "."
+
+    runs = shape["runs"]
+    complete = shape["complete"]
+    if complete:
+        lead += _lead_summary(runs, winner, laps)
+        moves = [event for events in shape["moves"].values() for event in events]
+        lead += _biggest_move(moves, laps)
+        lead += _busiest_swap(moves)
+    else:
+        lead += "."
+
     best = None
     for row in rows:
         if row.get("best_ms") and (best is None or row["best_ms"] < best["best_ms"]):
@@ -342,7 +792,11 @@ def _moto_lead(moto: dict) -> str:
             f" The quickest lap of the moto was {_time(best['best_ms'])}, "
             f"set by {best['name']}{lap}."
         )
-    finishers = [row for row in rows if row.get("laps") == moto.get("laps") and row.get("total_ms")]
+    finishers = [
+        row
+        for row in rows
+        if row.get("laps") == moto.get("laps") and row.get("total_ms")
+    ]
     if len(finishers) > 1:
         gap, behind, ahead = min(
             (
@@ -363,7 +817,6 @@ def _moto_lead(moto: dict) -> str:
             )
     started = moto.get("entry") or len(rows)
     completed = sum(1 for row in rows if row.get("laps") == moto.get("laps"))
-    laps = moto.get("laps") or 0
     noun = "rider" if started == 1 else "riders"
     if completed == started:
         lead += f" All {started} {noun} completed the {laps} laps."
@@ -372,7 +825,9 @@ def _moto_lead(moto: dict) -> str:
     return lead
 
 
-def _rider_note(row: dict, moto: dict, following: dict | None = None) -> str:
+def _rider_note(
+    row: dict, moto: dict, shape: dict, following: dict | None = None
+) -> str:
     """A short paragraph on one rider's moto, every sentence from the results."""
     pos = row["pos"]
     laps = row.get("laps") or 0
@@ -414,6 +869,11 @@ def _rider_note(row: dict, moto: dict, following: dict | None = None) -> str:
             if total_time
             else f"Finished {_place(pos)}."
         )
+    note += _result_note(row, moto, shape)
+    if shape["complete"]:
+        position = _position_text(row, total, shape)
+        if position:
+            note += " " + position
     if laps and row.get("best_ms"):
         rank = _quickest_rank(moto, row["best_ms"])
         rank_text = (
@@ -423,9 +883,6 @@ def _rider_note(row: dict, moto: dict, following: dict | None = None) -> str:
         )
         lap = f" on lap {row['best_lap']}" if row.get("best_lap") else ""
         note += f" Best lap {_time(row['best_ms'])}{lap} was {rank_text}."
-    penalty = row.get("penalty_ms") or 0
-    if penalty >= 100:
-        note += f" A {penalty / 1000:.1f}s cut penalty."
     return note
 
 
@@ -440,14 +897,15 @@ def moto_sections(event: dict) -> list[dict]:
         rows = moto.get("results") or []
         if not rows:
             continue
+        shape = _shape(moto)
         sections.append({
             "label": moto["label"],
-            "lead": _moto_lead(moto),
+            "lead": _moto_lead(moto, shape),
             "riders": [
                 {
                     "head": f"{row['pos']}. {row['name']}",
                     "text": _rider_note(
-                        row, moto, rows[i + 1] if i + 1 < len(rows) else None
+                        row, moto, shape, rows[i + 1] if i + 1 < len(rows) else None
                     ),
                 }
                 for i, row in enumerate(rows)

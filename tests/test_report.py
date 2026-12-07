@@ -8,6 +8,7 @@ inputs are the committed data and a local OpenAI-compatible fake endpoint.
 import glob
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -251,7 +252,8 @@ check("forum listing has the overall", "1. (1,1,1) 20231 Tyler Mcguire | MF DOOM
 check("moto reports have every moto", all(f">{label}</h3>" in page for label in ("Moto 1", "Moto 2", "Moto 3")))
 check("moto reports have a rider note each", page.count('class="rider-report"') >= 40, page.count('class="rider-report"'))
 check("moto lead names the winner",
-      "Tyler Mcguire | MF DOOM University won moto 1 by 37.164s over EthanW." in page)
+      "Tyler Mcguire | MF DOOM University won moto 1 by 37.164s over "
+      "EthanW, leading every lap." in page)
 check("rider note has the finish and gap",
       "Finished second in 11:13.007 on a 2018 FC450, 37.164s behind the winner "
       "and 19.368s ahead of Kyle Jensen." in page)
@@ -474,6 +476,215 @@ upset = sample_event(
 check("recap upset", "Bo won motos 1 and 2 but finished fourth overall" in recap.text(upset), recap.text(upset))
 check("recap needs results", recap.paragraphs({"overall": []}) == [])
 
+
+# 13a1. Lap-chart edge cases: a place is named only when it is exact.
+def lap_row(pos, name, times, penalty=0):
+    row = sample_row(pos, name, penalty=penalty)
+    row["lap_cum"] = [[lap, ms] for lap, ms in enumerate(times, 1)]
+    row["laps"] = len(times)
+    row["total_ms"] = times[-1] + penalty
+    row["gap_ms"] = 0
+    return row
+
+
+def lap_moto(label, rows, laps):
+    moto = sample_moto(label, rows)
+    moto["laps"] = laps
+    winner_total = rows[0]["total_ms"]
+    for row in rows:
+        row["gap_ms"] = row["total_ms"] - winner_total
+    return moto
+
+
+def lap_event(rows, laps):
+    return sample_event(
+        [
+            {
+                "pos": index + 1,
+                "name": row["name"],
+                "moto_positions": [index + 1],
+                "total": index + 1,
+            }
+            for index, row in enumerate(rows)
+        ],
+        [lap_moto("Moto 1", rows, laps)],
+    )
+
+
+crowded = lap_event(
+    [
+        lap_row(1, "Zach", [102000, 200000]),
+        lap_row(2, "Tyler", [104000, 201000]),
+        lap_row(3, "Alice", [103000, 202000]),
+        lap_row(4, "Daisy", [101000, 203000]),
+        lap_row(5, "Noah", [100000, 204000]),
+    ],
+    2,
+)
+crowded_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(crowded)[0]["riders"]
+}
+check("a crowded move counts the net place",
+      "Moved from fourth to third on the final lap, passing Noah and Daisy."
+      in crowded_notes["3. Alice"],
+      crowded_notes["3. Alice"])
+check("a crowded move names no wrong place",
+      "Took third from" not in crowded_notes["3. Alice"], crowded_notes["3. Alice"])
+
+attrition = lap_event(
+    [
+        lap_row(1, "Ace", [100000, 200000]),
+        lap_row(2, "Bo", [101000]),
+        lap_row(3, "Cy", [102000, 201000]),
+    ],
+    2,
+)
+attrition_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(attrition)[0]["riders"]
+}
+check("a place gained by attrition is not a pass",
+      "Moved" not in attrition_notes["3. Cy"]
+      and "Gained" not in attrition_notes["3. Cy"],
+      attrition_notes["3. Cy"])
+
+held = lap_event(
+    [
+        lap_row(1, "Ace", [100000, 200000, 300000]),
+        lap_row(2, "Bo", [101000, 201000, 301000]),
+        lap_row(3, "Cy", [102000, 202000, 302000]),
+    ],
+    3,
+)
+held_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(held)[0]["riders"]
+}
+check("a rider who never changed place says so",
+      held_notes["2. Bo"] == (
+          "Finished second in 5:01.000 on a 2018 FC450, 1.000s behind the "
+          "winner and 1.000s ahead of Cy. Held second from the first lap to "
+          "the flag."
+      ),
+      held_notes["2. Bo"])
+
+swapped = lap_event(
+    [
+        lap_row(1, "Ace", [100000, 201000, 300000]),
+        lap_row(2, "Bo", [101000, 200000, 301000]),
+    ],
+    3,
+)
+swapped_note = recap.moto_sections(swapped)[0]["riders"][0]["text"]
+check("a lost lead that comes back reads as a swap",
+      "Lost the lead to Bo on lap 2. Took the lead back from Bo on the final lap."
+      in swapped_note,
+      swapped_note)
+
+penalised = lap_event(
+    [
+        lap_row(1, "Bo", [101000, 201000]),
+        lap_row(2, "Ace", [100000, 200000], penalty=5000),
+    ],
+    2,
+)
+penalised_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(penalised)[0]["riders"]
+}
+check("a penalty that drops a rider says where from",
+      "A 5.0s cut penalty dropped Ace from first on the road to second."
+      in penalised_notes["2. Ace"],
+      penalised_notes["2. Ace"])
+check("a rider moved up by a penalty says so",
+      "Second on the road, first in the results." in penalised_notes["1. Bo"],
+      penalised_notes["1. Bo"])
+
+not_back = lap_event(
+    [
+        lap_row(1, "Cy", [102000, 200000, 300000]),
+        lap_row(2, "Dee", [103000, 201000, 301000]),
+        lap_row(3, "Ace", [100000, 203000, 302000]),
+        lap_row(4, "Andy", [101000, 202000, 303000]),
+    ],
+    3,
+)
+not_back_note = recap.moto_sections(not_back)[0]["riders"][2]["text"]
+check("a place regained from the same rider reads back only at the same place",
+      "Lost three places on lap 2, from first to fourth, "
+      "passed by Andy, Cy and Dee. "
+      "Took third from Andy on the final lap." in not_back_note
+      and "back" not in not_back_note,
+      not_back_note)
+
+cut = lap_event(
+    [
+        lap_row(1, "Bo", [100000, 201000]),
+        lap_row(2, "Ace", [101000, 200000], penalty=5000),
+    ],
+    2,
+)
+cut["motos"][0]["results"][1]["lap_times"] = [[1, 101000]]
+cut_section = recap.moto_sections(cut)[0]
+cut_notes = {rider["head"]: rider["text"] for rider in cut_section["riders"]}
+check("a cut lap is not called a pass for the lead",
+      "Moved ahead of Bo on the final lap." in cut_notes["2. Ace"]
+      and "Took the lead" not in cut_notes["2. Ace"]
+      and "took over" not in cut_section["lead"],
+      cut_notes["2. Ace"] + " | " + cut_section["lead"])
+check("a cut lap is not called a pass for the rider behind",
+      "Fell behind Ace on the final lap." in cut_notes["1. Bo"]
+      and "Lost the lead" not in cut_notes["1. Bo"],
+      cut_notes["1. Bo"])
+
+cut_winner = lap_event(
+    [lap_row(1, "Ace", [100000, 200000], penalty=5000)],
+    2,
+)
+cut_winner["motos"][0]["results"][0]["lap_times"] = [[1, 100000]]
+cut_winner_lead = recap.moto_sections(cut_winner)[0]["lead"]
+check("a cut leader leads every lap on the road",
+      ", leading every lap on the road." in cut_winner_lead,
+      cut_winner_lead)
+
+retired = lap_event(
+    [
+        lap_row(1, "Bo", [101000, 201000]),
+        lap_row(2, "Ace", [100000]),
+    ],
+    2,
+)
+retired_lead = recap.moto_sections(retired)[0]["lead"]
+check("a retiring leader hands over the lead",
+      "Ace led the opening lap; Bo led from lap 2 to the flag." in retired_lead
+      and "took over" not in retired_lead,
+      retired_lead)
+
+partial = lap_event(
+    [
+        lap_row(1, "Ace", [100000, 200000]),
+        lap_row(2, "Bo", [101000, 201000]),
+    ],
+    2,
+)
+partial["motos"][0]["results"][1]["lap_cum"] = []
+partial_section = recap.moto_sections(partial)[0]
+partial_notes = [rider["text"] for rider in partial_section["riders"]]
+check("a partial lap chart makes no lead claims",
+      "leading every lap" not in partial_section["lead"]
+      and "took over" not in partial_section["lead"],
+      partial_section["lead"])
+check("a partial lap chart makes no move claims",
+      all(
+          "Moved" not in note
+          and "Gained" not in note
+          and "on the road" not in note
+          and "Held" not in note
+          for note in partial_notes
+      ),
+      partial_notes)
+
 # 13a2. Every note in the committed data matches its row.
 def note_problems(ev):
     problems = []
@@ -592,6 +803,513 @@ for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
     problems = note_problems(proven)
     check(f"every note matches the data ({os.path.basename(data_path)})",
           not problems, problems[:6])
+
+# 13a3. The lap chart itself: every completed lap has a crossing time, in order.
+def lap_data_problems(ev):
+    problems = []
+    for moto in ev["motos"]:
+        for row in moto["results"]:
+            cum = dict(row.get("lap_cum") or [])
+            laps = row.get("laps") or 0
+            if not laps:
+                if cum:
+                    problems.append(f"{moto['label']} DNF laps {row['name']}")
+                continue
+            if set(cum) != set(range(1, laps + 1)):
+                problems.append(f"{moto['label']} crossings {row['name']}")
+                continue
+            values = [cum[lap] for lap in range(1, laps + 1)]
+            if values != sorted(values):
+                problems.append(f"{moto['label']} order {row['name']}")
+            road = (row.get("total_ms") or 0) - (row.get("penalty_ms") or 0)
+            if values[-1] and abs(values[-1] - road) > 2:
+                problems.append(f"{moto['label']} total {row['name']}")
+            times = dict(row.get("lap_times") or [])
+            for lap, value in enumerate(values, 1):
+                if lap not in times:
+                    continue
+                previous = values[lap - 2] if lap > 1 else 0
+                if abs(value - previous - times[lap]) > 2:
+                    problems.append(
+                        f"{moto['label']} clean lap {row['name']} {lap}"
+                    )
+    return problems
+
+
+for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
+    proven = json.load(open(data_path, encoding="utf-8"))
+    problems = lap_data_problems(proven)
+    check(f"every lap crossing matches its row ({os.path.basename(data_path)})",
+          not problems, problems[:6])
+
+# 13a4. Every pass sentence is read back against the lap chart.
+PLACE_WORDS = {word: number for number, word in recap._PLACES.items()}
+COUNT_WORDS = {word: number for number, word in recap._NUMBERS.items()}
+LAP_LABEL = r"(?P<lap>the final lap|the opening lap|lap \d+)"
+
+
+def place_number(word):
+    word = word.lower()
+    if word in PLACE_WORDS:
+        return PLACE_WORDS[word]
+    match = re.fullmatch(r"(\d+)(?:st|nd|rd|th)", word)
+    return int(match.group(1)) if match else None
+
+
+def count_number(word):
+    word = word.lower()
+    if word in {"a", "once", "twice"}:
+        return {"a": 1, "once": 1, "twice": 2}[word]
+    if word in COUNT_WORDS:
+        return COUNT_WORDS[word]
+    return int(word) if word.isdigit() else None
+
+
+def lap_number(label, laps):
+    if label == "the final lap":
+        return laps
+    if label == "the opening lap":
+        return 1
+    return int(label.split()[-1])
+
+
+def pass_problems(ev):
+    """Read every move back: the two riders must really have swapped."""
+    problems = []
+
+    def clean(row, lap):
+        if not (row.get("penalty_ms") or 0):
+            return True
+        return lap in dict(row.get("lap_times") or [])
+
+    def same(left, right):
+        if left.get("uid") and right.get("uid"):
+            return str(left["uid"]) == str(right["uid"])
+        return left["name"] == right["name"]
+
+    night_changes = 0
+    night_road = False
+    for moto, section in zip(ev["motos"], recap.moto_sections(ev)):
+        laps = moto["laps"]
+        shape = recap._shape(moto)
+        ranks = shape["ranks"]
+        rows = moto["results"]
+        by_name = {}
+        for row in rows:
+            by_name.setdefault(row["name"], []).append(row)
+
+        def rank(row, lap):
+            if not 1 <= lap <= len(ranks):
+                return None
+            return ranks[lap - 1].get(row["pos"])
+
+        def passed_by(row, lap, gain):
+            if not 2 <= lap <= len(ranks):
+                return []
+            before, after = ranks[lap - 2], ranks[lap - 1]
+            if row["pos"] not in before or row["pos"] not in after:
+                return []
+            found = []
+            for item in rows:
+                if (item is row or item["pos"] not in before
+                        or item["pos"] not in after):
+                    continue
+                was, now = before[item["pos"]], after[item["pos"]]
+                if gain and was < before[row["pos"]] and now > after[row["pos"]]:
+                    found.append(item)
+                if (not gain and was > before[row["pos"]]
+                        and now < after[row["pos"]]):
+                    found.append(item)
+            found.sort(key=lambda item: before[item["pos"]])
+            return found
+
+        def other(name):
+            found = by_name.get(name) or []
+            return found[0] if len(found) == 1 else None
+
+        for rider, row in zip(section["riders"], rows):
+            text = rider["text"]
+
+            def fail(kind, detail=""):
+                problems.append(f"{moto['label']} {row['name']} {kind} {detail}")
+
+            for match in re.finditer(
+                rf"Took the lead(?: back)? from (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                target = other(match["name"])
+                if (target is None or rank(row, lap) != 1
+                        or rank(target, lap - 1) != 1 or rank(row, lap - 1) is None
+                        or not clean(row, lap) or not clean(target, lap)):
+                    fail("lead take", match.group(0))
+
+            for match in re.finditer(
+                rf"Took (?P<place>[a-z0-9]+)(?: back)? from (?P<name>.+?) on {LAP_LABEL}\.",
+                text,
+            ):
+                lap = lap_number(match["lap"], laps)
+                place = place_number(match["place"])
+                target = other(match["name"])
+                if (place is None or target is None or rank(row, lap) != place
+                        or rank(target, lap - 1) != place
+                        or rank(target, lap) is None
+                        or not clean(row, lap) or not clean(target, lap)):
+                    fail("place take", match.group(0))
+
+            for match in re.finditer(
+                rf"Lost the lead to (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                target = other(match["name"])
+                if (target is None or rank(row, lap - 1) != 1
+                        or rank(target, lap) != 1 or rank(row, lap) is None
+                        or not clean(row, lap) or not clean(target, lap)):
+                    fail("lead loss", match.group(0))
+
+            for match in re.finditer(
+                rf"Lost (?P<place>[a-z0-9]+) to (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                place = place_number(match["place"])
+                target = other(match["name"])
+                if (place is None or target is None or rank(row, lap - 1) != place
+                        or rank(target, lap) != place or rank(target, lap - 1) is None
+                        or not clean(row, lap) or not clean(target, lap)):
+                    fail("place loss", match.group(0))
+
+            for match in re.finditer(
+                rf"Lost a place to (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                target = other(match["name"])
+                before, after = rank(row, lap - 1), rank(row, lap)
+                target_before = rank(target, lap - 1) if target else None
+                target_after = rank(target, lap) if target else None
+                if (target is None or before is None or after is None
+                        or target_before is None or target_after is None
+                        or not before < target_before or not after > target_after
+                        or after - before != 1
+                        or not clean(row, lap) or not clean(target, lap)):
+                    fail("place loss generic", match.group(0))
+
+            for match in re.finditer(
+                rf"Moved (?:back )?ahead of (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                target = other(match["name"])
+                if (target is None or rank(target, lap - 1) is None
+                        or rank(target, lap) is None or rank(row, lap - 1) is None
+                        or rank(row, lap) is None
+                        or not rank(target, lap - 1) < rank(row, lap - 1)
+                        or not rank(target, lap) > rank(row, lap)):
+                    fail("moved ahead", match.group(0))
+
+            for match in re.finditer(
+                rf"Fell behind (?P<name>.+?) on {LAP_LABEL}\.", text
+            ):
+                lap = lap_number(match["lap"], laps)
+                target = other(match["name"])
+                before, after = rank(row, lap - 1), rank(row, lap)
+                target_before = rank(target, lap - 1) if target else None
+                target_after = rank(target, lap) if target else None
+                if (target is None or before is None or after is None
+                        or target_before is None or target_after is None
+                        or not before < target_before or not after > target_after):
+                    fail("fell behind", match.group(0))
+
+            for match in re.finditer(
+                rf"Moved from (?P<old>[a-z0-9]+) to (?P<new>[a-z0-9]+) "
+                rf"on {LAP_LABEL}",
+                text,
+            ):
+                lap = lap_number(match["lap"], laps)
+                old, new = place_number(match["old"]), place_number(match["new"])
+                before, after = rank(row, lap - 1), rank(row, lap)
+                if (old is None or new is None or before != old
+                        or after != new or after >= before):
+                    fail("moved places", match.group(0))
+                    continue
+                passed = passed_by(row, lap, True)
+                names = [item["name"] for item in passed]
+                tail = (
+                    f", passing {recap._and_list(names)}."
+                    if names and clean(row, lap)
+                    and all(clean(item, lap) for item in passed)
+                    else None
+                )
+                rest = text[match.end():]
+                if tail is not None:
+                    if not rest.startswith(tail):
+                        fail(
+                            "moved pass names",
+                            f"{match.group(0)} | {rest[:80]}",
+                        )
+                elif not rest.startswith("."):
+                    fail(
+                        "moved pass names",
+                        f"{match.group(0)} | {rest[:80]}",
+                    )
+
+            for match in re.finditer(
+                rf"Lost (?P<count>a|[a-z0-9]+) place(?:s)? on {LAP_LABEL}, "
+                rf"from (?P<old>[a-z0-9]+) to (?P<new>[a-z0-9]+)",
+                text,
+            ):
+                lap = lap_number(match["lap"], laps)
+                lost = count_number(match["count"])
+                old, new = place_number(match["old"]), place_number(match["new"])
+                before, after = rank(row, lap - 1), rank(row, lap)
+                if (lost is None or old is None or new is None
+                        or before != old or after != new or after - before != lost):
+                    fail("lost places", match.group(0))
+                    continue
+                passed = passed_by(row, lap, False)
+                names = [item["name"] for item in passed]
+                tail = (
+                    f", passed by {recap._and_list(names)}."
+                    if names and clean(row, lap)
+                    and all(clean(item, lap) for item in passed)
+                    else None
+                )
+                rest = text[match.end():]
+                if tail is not None:
+                    if not rest.startswith(tail):
+                        fail(
+                            "lost pass names",
+                            f"{match.group(0)} | {rest[:80]}",
+                        )
+                elif not rest.startswith("."):
+                    fail(
+                        "lost pass names",
+                        f"{match.group(0)} | {rest[:80]}",
+                    )
+
+            for match in re.finditer(
+                r"Held (?P<place>[a-z0-9]+) from the first lap to the flag\.", text
+            ):
+                place = place_number(match["place"])
+                seen = [rank(row, lap) for lap in range(1, laps + 1)]
+                if place is None or None in seen or any(value != place for value in seen):
+                    fail("held", match.group(0))
+
+        lead = section["lead"]
+        winner_start = f"{rows[0]['name']} won {moto['label'].lower()}"
+        winner_end = len(winner_start)
+        margin = rows[1] if len(rows) > 1 else {}
+        if margin.get("laps") and margin.get("gap_ms") is not None and margin["gap_ms"] > 0:
+            winner_end += len(
+                f" by {recap._gap(margin['gap_ms'])} over {margin['name']}"
+            )
+        if not lead.startswith(winner_start):
+            problems.append(f"{moto['label']} lead start")
+        elif not lead[winner_end:].startswith((".", ", ")):
+            problems.append(f"{moto['label']} lead punctuation")
+        chart = recap._chart(moto)
+        complete = (
+            len(chart) == laps
+            and all(chart)
+            and all(
+                {lap for lap, _ in row.get("lap_cum") or []}
+                == set(range(1, (row.get("laps") or 0) + 1))
+                for row in rows
+            )
+        )
+        runs = []
+        for lap, order in enumerate(chart, 1):
+            if not order:
+                continue
+            if runs and order[0]["pos"] == runs[-1][0]["pos"]:
+                runs[-1][2] = lap
+            else:
+                took = (
+                    bool(runs)
+                    and any(later["pos"] == runs[-1][0]["pos"] for later in order)
+                    and clean(order[0], lap)
+                    and clean(runs[-1][0], lap)
+                )
+                runs.append([order[0], lap, lap, took])
+        changes = len(runs) - 1
+        road = any(not run[3] for run in runs[1:])
+        night_changes += changes
+        night_road = night_road or road
+        led_every = complete and all(
+            order[0]["pos"] == rows[0]["pos"] for order in chart
+        )
+        clean_led = led_every and all(
+            clean(rows[0], lap) for lap in range(1, laps + 1)
+        )
+        if led_every:
+            phrase = (
+                ", leading every lap."
+                if clean_led
+                else ", leading every lap on the road."
+            )
+            if phrase not in lead:
+                problems.append(f"{moto['label']} missing led every lap")
+        elif ", leading every lap" in lead:
+            problems.append(f"{moto['label']} false led every lap")
+
+        match = re.search(
+            r"The lead changed hands (?P<count>once|twice|[a-z0-9]+)"
+            r"(?: times)? (?:among|between)",
+            lead,
+        )
+        if match:
+            if count_number(match.group("count")) != changes:
+                problems.append(f"{moto['label']} lead changes")
+        elif len(runs) > 2 and changes:
+            problems.append(f"{moto['label']} missing lead changes")
+        if len(runs) > 2 and changes:
+            names = []
+            for run in runs:
+                if not any(run[0]["pos"] == seen["pos"] for seen in names):
+                    names.append(run[0])
+            joiner = "among" if len(names) > 2 else "between"
+            suffix = " on the road" if road else ""
+            expected = (
+                f"The lead changed hands {recap._times(changes)} {joiner} "
+                f"{recap._and_list([name['name'] for name in names])}{suffix}."
+            )
+            if expected not in lead:
+                problems.append(f"{moto['label']} lead change sentence")
+
+        if len(runs) == 2:
+            first, start, end, _ = runs[0]
+            held = end - start + 1
+            opening = (
+                "the opening lap"
+                if held == 1
+                else f"the first {recap._count(held)} laps"
+            )
+            if runs[1][3]:
+                expected = (
+                    f"{first['name']} led {opening} before "
+                    f"{runs[1][0]['name']} took over on lap {runs[1][1]}."
+                )
+            else:
+                expected = (
+                    f"{first['name']} led {opening}; "
+                    f"{runs[1][0]['name']} led from lap {runs[1][1]} to the flag."
+                )
+            if expected not in lead:
+                problems.append(f"{moto['label']} lead change sentence")
+
+        best_move = None
+        for events in shape["moves"].values():
+            for event in events:
+                if event["delta"] >= 3 and event["others"] and (
+                    best_move is None or event["delta"] > best_move["delta"]
+                ):
+                    best_move = event
+        if best_move:
+            passed = best_move["others"]
+            clean_all = clean(best_move["row"], best_move["lap"]) and all(
+                clean(item, best_move["lap"]) for item in passed
+            )
+            tail = (
+                f", passing {recap._count(len(passed))} riders"
+                if clean_all and len(passed) > 1
+                else ""
+            )
+            expected = (
+                f"{best_move['row']['name']} moved from "
+                f"{recap._place(best_move['old'])} to "
+                f"{recap._place(best_move['new'])} on "
+                f"{recap._lap_name(best_move['lap'], laps)}{tail}."
+            )
+            if expected not in lead:
+                problems.append(f"{moto['label']} biggest mover")
+
+        pairs = {}
+        for events in shape["moves"].values():
+            for event in events:
+                if event["delta"] <= 0:
+                    continue
+                for item in event["others"]:
+                    key = tuple(sorted((event["row"]["pos"], item["pos"])))
+                    entry = pairs.setdefault(
+                        key,
+                        {
+                            "rows": (event["row"], item),
+                            "count": 0,
+                            "lead": False,
+                            "road": False,
+                        },
+                    )
+                    entry["count"] += 1
+                    if event["new"] == 1:
+                        entry["lead"] = True
+                    if not (
+                        clean(event["row"], event["lap"])
+                        and clean(item, event["lap"])
+                    ):
+                        entry["road"] = True
+        battles = [
+            entry
+            for entry in pairs.values()
+            if entry["count"] >= 2 and not entry["lead"]
+        ]
+        if battles:
+            battle = max(battles, key=lambda entry: entry["count"])
+            suffix = " on the road" if battle["road"] else ""
+            expected = (
+                f"{battle['rows'][0]['name']} and "
+                f"{battle['rows'][1]['name']} swapped places "
+                f"{recap._times(battle['count'])}{suffix}."
+            )
+            if expected not in lead:
+                problems.append(f"{moto['label']} swap sentence")
+
+    if night_changes:
+        suffix = " on the road" if night_road else ""
+        expected = (
+            f"The lead changed hands {recap._times(night_changes)}{suffix} "
+            "across the night."
+        )
+        if expected not in recap.text(ev):
+            problems.append("overall lead changes")
+
+    counts = {}
+    rows = {}
+    clean_led = {}
+    total_laps = 0
+    for moto in ev["motos"]:
+        chart = recap._chart(moto)
+        for lap, order in enumerate(chart, 1):
+            if not order:
+                continue
+            leader = order[0]
+            key = leader.get("uid") or leader["name"]
+            counts[key] = counts.get(key, 0) + 1
+            rows[key] = leader
+            clean_led[key] = clean_led.get(key, True) and clean(leader, lap)
+            total_laps += 1
+    if counts:
+        key = max(counts, key=lambda item: (counts[item], rows[item]["name"].lower()))
+        leader = rows[key]
+        position = next(
+            (entry["pos"] for entry in ev["overall"] if same(entry, leader)),
+            None,
+        )
+        if (counts[key] >= 2 and position
+                and not same(leader, ev["overall"][0])):
+            suffix = " on the road" if not clean_led[key] else ""
+            expected = (
+                f"{leader['name']} led {recap._count(counts[key])} of the "
+                f"{total_laps} laps{suffix} but finished "
+                f"{recap._place(position)} overall."
+            )
+            if expected not in recap.text(ev):
+                problems.append("overall laps led")
+
+    return problems
+
+
+for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
+    proven = json.load(open(data_path, encoding="utf-8"))
+    problems = pass_problems(proven)
+    check(f"every pass matches the lap chart ({os.path.basename(data_path)})",
+          not problems, problems[:8])
 
 bare_fun = json.loads(json.dumps(event()))
 for key in ("url", "entry"):
