@@ -82,6 +82,25 @@ def _scores(entry: dict, count: int) -> str:
     return "/".join(str(position) for position in entry["moto_positions"][:count])
 
 
+def _bike(raw: str) -> str:
+    """Turn 'fc450(2018)' into '2018 FC450'."""
+    raw = (raw or "").strip()
+    if not raw:
+        return ""
+    name, _, year = raw.partition("(")
+    year = year.rstrip(")")
+    return f"{year} {name.upper()}" if year.isdigit() else name.upper()
+
+
+def _quickest_rank(moto: dict, ms: int) -> int:
+    """Where a best lap sits in the moto, ties sharing a rank."""
+    quicker = sum(
+        1 for row in moto.get("results") or []
+        if row.get("best_ms") and row["best_ms"] < ms
+    )
+    return quicker + 1
+
+
 def _key(row: dict) -> tuple[str, str]:
     """Rider identity: the uid when the data has one, else the tag."""
     uid = row.get("uid")
@@ -261,7 +280,7 @@ def paragraphs(event: dict) -> list[str]:
             name = f"{name} (#{closest['number']})"
             winner_name = f"{winner_name} (#{closest['winner_number']})"
         pace.append(
-            f"The smallest margin at the line was {closest['moto']}, where {name} "
+            f"The smallest winning margin was {closest['moto']}, where {name} "
             f"came home {_time(closest['ms'])}s behind {winner_name}."
         )
     if pace:
@@ -309,6 +328,24 @@ def _moto_lead(moto: dict) -> str:
             f" The quickest lap of the moto was {_time(best['best_ms'])}, "
             f"set by {best['name']}{lap}."
         )
+    finishers = [row for row in rows if row.get("laps") == moto.get("laps") and row.get("total_ms")]
+    if len(finishers) > 1:
+        gap, behind, ahead = min(
+            (
+                (
+                    finishers[i + 1]["total_ms"] - finishers[i]["total_ms"],
+                    finishers[i + 1],
+                    finishers[i],
+                )
+                for i in range(len(finishers) - 1)
+            ),
+            key=lambda item: item[0],
+        )
+        stake = "the win" if ahead["pos"] == 1 else _place(ahead["pos"])
+        lead += (
+            f" The closest finish was {ahead['name']} holding off {behind['name']} "
+            f"by {_gap(gap)} for {stake}."
+        )
     out = sum(1 for row in rows if not row.get("laps"))
     if out:
         noun = "rider" if out == 1 else "riders"
@@ -317,32 +354,57 @@ def _moto_lead(moto: dict) -> str:
 
 
 def _rider_note(row: dict, moto: dict) -> str:
-    """The facts in one rider's moto: finish, gap, best lap, penalty, laps."""
+    """A short paragraph on one rider's moto, every sentence from the results."""
+    rows = moto.get("results") or []
     pos = row["pos"]
     laps = row.get("laps") or 0
     total = moto.get("laps") or 0
     total_time = _time(row.get("total_ms")) if row.get("total_ms") else ""
+    bike = _bike(row.get("bike"))
+    bike_tail = f" on a {bike}" if bike else ""
+    second = rows[1] if len(rows) > 1 else None
+    following = rows[pos] if pos < len(rows) else None
     if not laps:
         note = "DNF without completing a lap."
     elif pos == 1:
-        note = f"Won in {total_time}." if total_time else "Won the moto."
+        note = f"Won in {total_time}{bike_tail}" if total_time else "Won the moto"
+        if second and second.get("laps") and second.get("gap_ms") is not None:
+            note += f", {_gap(second['gap_ms'])} clear of {second['name']}"
+        note += "."
     elif total and laps < total:
-        note = f"Classified {_place(pos)} with {laps} of {total} laps completed."
+        note = f"Classified {_place(pos)}{bike_tail} with {laps} of {total} laps completed."
     elif row.get("gap_ms") is not None:
-        gap = _gap(row["gap_ms"])
         if total_time:
-            note = f"Finished {_place(pos)} in {total_time}, {gap} behind the winner."
+            note = (
+                f"Finished {_place(pos)} in {total_time}{bike_tail}, "
+                f"{_gap(row['gap_ms'])} behind the winner"
+            )
         else:
-            note = f"Finished {_place(pos)}, {gap} behind the winner."
+            note = f"Finished {_place(pos)}, {_gap(row['gap_ms'])} behind the winner"
+        if (
+            following
+            and following.get("laps") == total
+            and following.get("total_ms")
+            and row.get("total_ms")
+        ):
+            ahead = following["total_ms"] - row["total_ms"]
+            note += f" and {_gap(ahead)} ahead of {following['name']}"
+        note += "."
     else:
         note = (
-            f"Finished {_place(pos)} in {total_time}."
+            f"Finished {_place(pos)} in {total_time}{bike_tail}."
             if total_time
             else f"Finished {_place(pos)}."
         )
     if laps and row.get("best_ms"):
+        rank = _quickest_rank(moto, row["best_ms"])
+        rank_text = (
+            "the quickest lap of the moto"
+            if rank == 1
+            else f"the {_place(rank)}-quickest lap of the moto"
+        )
         lap = f" on lap {row['best_lap']}" if row.get("best_lap") else ""
-        note += f" Best lap {_time(row['best_ms'])}{lap}."
+        note += f" Best lap {_time(row['best_ms'])}{lap} was {rank_text}."
     penalty = row.get("penalty_ms") or 0
     if penalty >= 100:
         note += f" A {penalty / 1000:.1f}s cut penalty."

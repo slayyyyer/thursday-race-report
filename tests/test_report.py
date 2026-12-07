@@ -253,10 +253,17 @@ check("moto reports have a rider note each", page.count('class="rider-report"') 
 check("moto lead names the winner",
       "Tyler Mcguire | MF DOOM University won moto 1 by 37.164s over EthanW." in page)
 check("rider note has the finish and gap",
-      "Finished second in 11:13.007, 37.164s behind the winner." in page)
-check("rider note has the winner's time", "Won in 10:35.843." in page)
+      "Finished second in 11:13.007 on a 2018 FC450, 37.164s behind the winner "
+      "and 19.368s ahead of Kyle Jensen." in page)
+check("rider note has the winner's time",
+      "Won in 10:35.843 on a 2018 FC450, 37.164s clear of EthanW." in page)
 check("rider note counts short laps",
-      "Classified 12th with 2 of 5 laps completed." in page)
+      "Classified 12th on a 2018 CRF450 with 2 of 5 laps completed." in page)
+check("rider note ranks the best lap",
+      "Best lap 2:03.015 on lap 3 was the quickest lap of the moto." in page)
+check("rider note ranks a second-best lap",
+      "Best lap 2:04.015 on lap 4 was the second-quickest lap of the moto." in page)
+check("rider note shows a close gap", "0.359s ahead of Andy Hack" in page)
 check("story before the moto notes",
       page.index('class="prose"') < page.index('class="moto-reports"'))
 check("forum results links", 'class="forum-results"' in page and page.count('class="forum-results"') == 1)
@@ -302,7 +309,8 @@ check("moto section starts with the moto", dnf_sections and dnf_sections[0]["lab
 check("moto lead names the winner", dnf_sections and "Ace Rider won moto 1" in dnf_sections[0]["lead"])
 check("moto lead skips a DNF runner-up", dnf_sections and "over Out Rider" not in dnf_sections[0]["lead"])
 check("moto rider marks a DNF", dnf_riders.get("2. Out Rider", "").startswith("DNF"), dnf_riders)
-check("moto winner has no gap to a DNF", dnf_riders.get("1. Ace Rider") == "Won in 5:01.000.", dnf_riders)
+check("moto winner has no gap to a DNF",
+      dnf_riders.get("1. Ace Rider") == "Won in 5:01.000 on a 2018 FC450.", dnf_riders)
 
 
 sweep = sample_event(
@@ -322,7 +330,7 @@ sweep_text = recap.text(sweep)
 check("recap sweeps", "Ace Rider swept all three motos" in sweep_text, sweep_text)
 check("recap runner-up", "Bo Racer was second, 3 positions back" in sweep_text, sweep_text)
 check("recap quickest lap", "The quickest lap of the night was 1:00.000 on lap 1 of moto 1" in sweep_text, sweep_text)
-check("recap smallest margin", "The smallest margin at the line was moto 2" in sweep_text, sweep_text)
+check("recap smallest margin", "The smallest winning margin was moto 2" in sweep_text, sweep_text)
 check("recap 125", "The All-125 race went to Dee, ahead of Eve" in sweep_text, sweep_text)
 check("recap closes like the forum", sweep_text.rstrip().endswith("Thanks for racing."), sweep_text[-40:])
 
@@ -433,7 +441,15 @@ def note_problems(ev):
             noun = "rider" if out == 1 else "riders"
             if f"{recap._count(out).capitalize()} {noun} did not complete a lap" not in section["lead"]:
                 problems.append(f"{moto['label']} lead dnf count")
-        for rider, row in zip(section["riders"], rows):
+        finishers = [row for row in rows if row.get("laps") == moto["laps"] and row.get("total_ms")]
+        if len(finishers) > 1:
+            closest = min(
+                finishers[i + 1]["total_ms"] - finishers[i]["total_ms"]
+                for i in range(len(finishers) - 1)
+            )
+            if "holding off" not in section["lead"] or f"{closest / 1000:.3f}" not in section["lead"]:
+                problems.append(f"{moto['label']} lead closest")
+        for index, (rider, row) in enumerate(zip(section["riders"], rows)):
             note = rider["text"]
             if rider["head"] != f"{row['pos']}. {row['name']}":
                 problems.append(f"{moto['label']} head {row['pos']}")
@@ -454,9 +470,30 @@ def note_problems(ev):
             if row.get("laps") == moto["laps"] and row.get("total_ms"):
                 if f"in {recap._time(row['total_ms'])}" not in note:
                     problems.append(f"{moto['label']} time {row['name']}")
+            if row.get("laps") and row.get("bike"):
+                if recap._bike(row["bike"]) not in note:
+                    problems.append(f"{moto['label']} bike {row['name']}")
+            if (row["pos"] != 1 and row.get("laps") == moto["laps"]
+                    and index + 1 < len(rows)):
+                nxt = rows[index + 1]
+                if (nxt.get("laps") == moto["laps"] and row.get("total_ms")
+                        and nxt.get("total_ms")):
+                    ahead = nxt["total_ms"] - row["total_ms"]
+                    if f"{ahead / 1000:.3f}s ahead of {nxt['name']}" not in note:
+                        problems.append(f"{moto['label']} ahead {row['name']}")
             if row.get("laps") and row.get("best_ms"):
                 if f"Best lap {recap._time(row['best_ms'])}" not in note:
                     problems.append(f"{moto['label']} best {row['name']}")
+                rank = 1 + sum(
+                    1 for other in rows
+                    if other.get("best_ms") and other["best_ms"] < row["best_ms"]
+                )
+                rank_text = (
+                    "the quickest lap of the moto" if rank == 1
+                    else f"the {recap._place(rank)}-quickest lap of the moto"
+                )
+                if f"was {rank_text}" not in note:
+                    problems.append(f"{moto['label']} rank {row['name']}")
             penalty = row.get("penalty_ms") or 0
             if penalty >= 100 and f"{penalty / 1000:.1f}s cut penalty" not in note:
                 problems.append(f"{moto['label']} penalty {row['name']}")
