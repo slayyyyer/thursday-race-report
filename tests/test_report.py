@@ -5,6 +5,7 @@ check fails. Everything it writes goes to a temp directory, and the only
 inputs are the committed data and a local OpenAI-compatible fake endpoint.
 """
 
+import glob
 import json
 import os
 import shutil
@@ -250,9 +251,12 @@ check("moto reports have a rider note each", page.count('class="rider-report"') 
 check("moto lead names the winner",
       "Tyler Mcguire | MF DOOM University won moto 1 by 37.164s over EthanW." in page)
 check("rider note has the finish and gap",
-      "Finished second, 37.164s behind the winner." in page)
+      "Finished second in 11:13.007, 37.164s behind the winner." in page)
+check("rider note has the winner's time", "Won in 10:35.843." in page)
 check("rider note counts short laps",
-      "Took 12th with 2 of 5 laps completed." in page)
+      "Classified 12th with 2 of 5 laps completed." in page)
+check("story before the moto notes",
+      page.index('class="prose"') < page.index('class="moto-reports"'))
 check("forum results links", 'class="forum-results"' in page and page.count('class="forum-results"') == 1)
 check("no report, page still built", "Overall" in page)
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
@@ -296,7 +300,7 @@ check("moto section starts with the moto", dnf_sections and dnf_sections[0]["lab
 check("moto lead names the winner", dnf_sections and "Ace Rider won moto 1" in dnf_sections[0]["lead"])
 check("moto lead skips a DNF runner-up", dnf_sections and "over Out Rider" not in dnf_sections[0]["lead"])
 check("moto rider marks a DNF", dnf_riders.get("2. Out Rider", "").startswith("DNF"), dnf_riders)
-check("moto winner has no gap to a DNF", dnf_riders.get("1. Ace Rider") == "Won the moto.", dnf_riders)
+check("moto winner has no gap to a DNF", dnf_riders.get("1. Ace Rider") == "Won in 5:01.000.", dnf_riders)
 
 
 sweep = sample_event(
@@ -405,6 +409,59 @@ upset = sample_event(
 )
 check("recap upset", "Bo won motos 1 and 2 but finished fourth overall" in recap.text(upset), recap.text(upset))
 check("recap needs results", recap.paragraphs({"overall": []}) == [])
+
+# 13a2. Every note in the committed data matches its row.
+def note_problems(ev):
+    problems = []
+    sections = recap.moto_sections(ev)
+    if len(sections) != len(ev["motos"]):
+        problems.append("section count")
+    for section, moto in zip(sections, ev["motos"]):
+        rows = moto["results"]
+        if len(section["riders"]) != len(rows):
+            problems.append(f"{moto['label']} rider count")
+        if rows and f"{rows[0]['name']} won" not in section["lead"]:
+            problems.append(f"{moto['label']} lead winner")
+        best = min((row for row in rows if row.get("best_ms")),
+                   key=lambda row: row["best_ms"], default=None)
+        if best and recap._time(best["best_ms"]) not in section["lead"]:
+            problems.append(f"{moto['label']} lead best lap")
+        for rider, row in zip(section["riders"], rows):
+            note = rider["text"]
+            if rider["head"] != f"{row['pos']}. {row['name']}":
+                problems.append(f"{moto['label']} head {row['pos']}")
+            if not note.endswith("."):
+                problems.append(f"{moto['label']} end {row['name']}")
+            if row["pos"] == 1:
+                if not note.startswith("Won"):
+                    problems.append(f"{moto['label']} winner {row['name']}")
+            elif not row.get("laps"):
+                if not note.startswith("DNF"):
+                    problems.append(f"{moto['label']} dnf {row['name']}")
+            elif row["laps"] < moto["laps"]:
+                if f"of {moto['laps']} laps completed" not in note:
+                    problems.append(f"{moto['label']} laps {row['name']}")
+            elif row.get("gap_ms") is not None:
+                if f"{row['gap_ms'] / 1000:.3f}s behind the winner" not in note:
+                    problems.append(f"{moto['label']} gap {row['name']}")
+            if row.get("laps") and row.get("best_ms"):
+                if f"Best lap {recap._time(row['best_ms'])}" not in note:
+                    problems.append(f"{moto['label']} best {row['name']}")
+            penalty = row.get("penalty_ms") or 0
+            if penalty >= 100 and f"{penalty / 1000:.1f}s cut penalty" not in note:
+                problems.append(f"{moto['label']} penalty {row['name']}")
+            if penalty < 100 and "cut penalty" in note:
+                problems.append(f"{moto['label']} tiny penalty {row['name']}")
+            if "None" in note or "—" in note:
+                problems.append(f"{moto['label']} blank {row['name']}")
+    return problems
+
+
+for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
+    proven = json.load(open(data_path, encoding="utf-8"))
+    problems = note_problems(proven)
+    check(f"every note matches the data ({os.path.basename(data_path)})",
+          not problems, problems[:6])
 
 hostile = sample_event(
     [{"pos": 1, "name": "<script>alert(1)</script>", "moto_positions": [1], "total": 1}],

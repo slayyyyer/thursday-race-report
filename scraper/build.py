@@ -332,12 +332,20 @@ def moto_section(moto: dict) -> str:
     </section>"""
 
 
+def moto_links(motos: list[dict]) -> str:
+    """The per-moto source links, as the header and the report both show them."""
+    return " · ".join(
+        f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>'
+        if moto.get("url")
+        else esc(moto["label"])
+        for moto in motos
+    )
+
+
 def report_card(event: dict, report: dict | None = None) -> str:
     overall_list = esc(overall_listing(event))
     moto_html = moto_reports(event)
-    links = " · ".join(
-        f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in event["motos"]
-    )
+    links = moto_links(event["motos"])
     if report:
         paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
         body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
@@ -356,9 +364,9 @@ def report_card(event: dict, report: dict | None = None) -> str:
         <h2>Race report</h2>
         <span class="hint">{hint}</span>
       </div>
+      <div class="prose">{body}</div>
       <p class="forum-results"><span class="hint">Results:</span> {links}</p>
       <pre class="forum-listing">{overall_list}</pre>
-      <div class="prose">{body}</div>
       {moto_html}
       <p class="note">{note}</p>
     </section>"""
@@ -368,9 +376,7 @@ def render_event(event: dict, report: dict | None = None) -> str:
     motos = event["motos"]
     overall = event["overall"]
     report_section = report_card(event, report)
-    links = " · ".join(
-        f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in motos
-    )
+    links = moto_links(motos)
     fun = event.get("fun_race")
     fun_section = ""
     if fun:

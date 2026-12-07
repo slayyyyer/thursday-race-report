@@ -363,7 +363,7 @@ details[open] > summary::before { transform: rotate(90deg); }
   color: var(--ink);
 }
 
-.report .forum-results { margin: 0 0 10px; color: var(--ink-dim); font-size: 0.9rem; }
+.report .forum-results { margin: 18px 0 10px; color: var(--ink-dim); font-size: 0.9rem; }
 .report .forum-results a {
   color: var(--ink);
   text-decoration: none;

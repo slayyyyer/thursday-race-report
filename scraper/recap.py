@@ -321,18 +321,19 @@ def _rider_note(row: dict, moto: dict) -> str:
     pos = row["pos"]
     laps = row.get("laps") or 0
     total = moto.get("laps") or 0
-    second = moto["results"][1] if len(moto.get("results") or []) > 1 else None
+    total_time = _time(row.get("total_ms")) if row.get("total_ms") else ""
     if not laps:
         note = "DNF without completing a lap."
     elif pos == 1:
-        if second and second.get("laps") and second.get("gap_ms") is not None:
-            note = f"Won by {_gap(second['gap_ms'])} over {second['name']}."
-        else:
-            note = "Won the moto."
+        note = f"Won in {total_time}." if total_time else "Won the moto."
     elif total and laps < total:
-        note = f"Took {_place(pos)} with {laps} of {total} laps completed."
+        note = f"Classified {_place(pos)} with {laps} of {total} laps completed."
     elif row.get("gap_ms") is not None:
-        note = f"Finished {_place(pos)}, {_gap(row['gap_ms'])} behind the winner."
+        gap = _gap(row["gap_ms"])
+        if total_time:
+            note = f"Finished {_place(pos)} in {total_time}, {gap} behind the winner."
+        else:
+            note = f"Finished {_place(pos)}, {gap} behind the winner."
     else:
         note = f"Finished {_place(pos)}."
     if laps and row.get("best_ms"):
