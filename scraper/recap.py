@@ -71,6 +71,13 @@ def _time(ms: int | None) -> str:
     return f"{seconds}.{millis:03d}"
 
 
+def _gap(ms: int | None) -> str:
+    """A time behind the winner, in seconds."""
+    if ms is None:
+        return "—"
+    return f"{int(ms) / 1000:.3f}s"
+
+
 def _scores(entry: dict, count: int) -> str:
     return "/".join(str(position) for position in entry["moto_positions"][:count])
 
@@ -280,3 +287,80 @@ def paragraphs(event: dict) -> list[str]:
 def text(event: dict) -> str:
     """The recap as stored-page prose: paragraphs separated by blank lines."""
     return "\n\n".join(paragraphs(event))
+
+
+def _moto_lead(moto: dict) -> str:
+    """One short factual sentence or two about the moto as a whole."""
+    rows = moto.get("results") or []
+    if not rows:
+        return ""
+    winner = rows[0]
+    lead = f"{winner['name']} won {moto['label'].lower()}"
+    if len(rows) > 1 and rows[1].get("laps") and rows[1].get("gap_ms") is not None:
+        lead += f" by {_gap(rows[1]['gap_ms'])} over {rows[1]['name']}"
+    lead += "."
+    best = None
+    for row in rows:
+        if row.get("best_ms") and (best is None or row["best_ms"] < best["best_ms"]):
+            best = row
+    if best:
+        lap = f" on lap {best['best_lap']}" if best.get("best_lap") else ""
+        lead += (
+            f" The quickest lap of the moto was {_time(best['best_ms'])}, "
+            f"set by {best['name']}{lap}."
+        )
+    out = sum(1 for row in rows if not row.get("laps"))
+    if out:
+        noun = "rider" if out == 1 else "riders"
+        lead += f" {_count(out).capitalize()} {noun} did not complete a lap."
+    return lead
+
+
+def _rider_note(row: dict, moto: dict) -> str:
+    """The facts in one rider's moto: finish, gap, best lap, penalty, laps."""
+    pos = row["pos"]
+    laps = row.get("laps") or 0
+    total = moto.get("laps") or 0
+    second = moto["results"][1] if len(moto.get("results") or []) > 1 else None
+    if not laps:
+        note = "DNF without completing a lap."
+    elif pos == 1:
+        if second and second.get("laps") and second.get("gap_ms") is not None:
+            note = f"Won by {_gap(second['gap_ms'])} over {second['name']}."
+        else:
+            note = "Won the moto."
+    elif total and laps < total:
+        note = f"Took {_place(pos)} with {laps} of {total} laps completed."
+    elif row.get("gap_ms") is not None:
+        note = f"Finished {_place(pos)}, {_gap(row['gap_ms'])} behind the winner."
+    else:
+        note = f"Finished {_place(pos)}."
+    if laps and row.get("best_ms"):
+        lap = f" on lap {row['best_lap']}" if row.get("best_lap") else ""
+        note += f" Best lap {_time(row['best_ms'])}{lap}."
+    penalty = row.get("penalty_ms") or 0
+    if penalty >= 100:
+        note += f" A {penalty / 1000:.1f}s cut penalty."
+    return note
+
+
+def moto_sections(event: dict) -> list[dict]:
+    """One section per moto: a short lead and a note for every rider.
+
+    The format follows the forum's recap post, but every sentence comes from
+    the results. Nothing about passes, leads or track conditions is invented.
+    """
+    sections = []
+    for moto in event.get("motos") or []:
+        rows = moto.get("results") or []
+        if not rows:
+            continue
+        sections.append({
+            "label": moto["label"],
+            "lead": _moto_lead(moto),
+            "riders": [
+                {"head": f"{row['pos']}. {row['name']}", "text": _rider_note(row, moto)}
+                for row in rows
+            ],
+        })
+    return sections

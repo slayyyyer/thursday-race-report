@@ -277,28 +277,28 @@ def overall_listing(event: dict) -> str:
     return "\n".join(lines)
 
 
-def motos_listing(event: dict) -> str:
-    """Every moto in finishing order, rider by rider."""
-    lines = []
-    for moto in event["motos"]:
-        if lines:
-            lines.append("")
-        lines.append(f"{moto['label']}:")
-        for row in moto["results"]:
-            ident = row.get("uid") or row.get("number") or ""
-            head = f"{row['pos']}."
-            if ident:
-                head += f" {ident}"
-            line = f"{head} {row['name']}".rstrip()
-            if not row.get("laps"):
-                line += " (DNF)"
-            lines.append(line)
-    return "\n".join(lines)
-
-
-def forum_listing(event: dict) -> str:
-    """Both listings as one block, for pasting or checking."""
-    return overall_listing(event) + "\n\n" + motos_listing(event)
+def moto_reports(event: dict) -> str:
+    """The forum-style moto sections: a lead and a note for every rider."""
+    sections = recap.moto_sections(event)
+    if not sections:
+        return ""
+    blocks = []
+    for section in sections:
+        riders = "".join(
+            f"""<div class="rider-report">
+            <h4>{esc(rider['head'])}</h4>
+            <p>{esc(rider['text'])}</p>
+          </div>"""
+            for rider in section["riders"]
+        )
+        blocks.append(
+            f"""<section class="moto-report">
+          <h3>{esc(section['label'])}</h3>
+          <p class="moto-lead">{esc(section['lead'])}</p>
+          {riders}
+        </section>"""
+        )
+    return f'<div class="moto-reports">\n      {"".join(blocks)}\n    </div>'
 
 
 # --------------------------------------------------------------------------- #
@@ -334,7 +334,7 @@ def moto_section(moto: dict) -> str:
 
 def report_card(event: dict, report: dict | None = None) -> str:
     overall_list = esc(overall_listing(event))
-    motos_list = esc(motos_listing(event))
+    moto_html = moto_reports(event)
     links = " · ".join(
         f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in event["motos"]
     )
@@ -359,7 +359,7 @@ def report_card(event: dict, report: dict | None = None) -> str:
       <p class="forum-results"><span class="hint">Results:</span> {links}</p>
       <pre class="forum-listing">{overall_list}</pre>
       <div class="prose">{body}</div>
-      <pre class="forum-listing forum-motos">{motos_list}</pre>
+      {moto_html}
       <p class="note">{note}</p>
     </section>"""
 

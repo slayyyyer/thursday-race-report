@@ -245,10 +245,14 @@ check("recap is not model-labelled", "Written by" not in page)
 check("recap note", "Summarised from the tables" in page)
 check("recap before overall", page.index('class="card report"') < page.index(">Overall<"))
 check("forum listing has the overall", "1. (1,1,1) 20231 Tyler Mcguire | MF DOOM University" in page)
-check("forum listing has every moto", all(
-    f"{label}:\n1. 20231 Tyler Mcguire | MF DOOM University" in page
-    for label in ("Moto 1", "Moto 2", "Moto 3")
-))
+check("moto reports have every moto", all(f">{label}</h3>" in page for label in ("Moto 1", "Moto 2", "Moto 3")))
+check("moto reports have a rider note each", page.count('class="rider-report"') >= 40, page.count('class="rider-report"'))
+check("moto lead names the winner",
+      "Tyler Mcguire | MF DOOM University won moto 1 by 37.164s over EthanW." in page)
+check("rider note has the finish and gap",
+      "Finished second, 37.164s behind the winner." in page)
+check("rider note counts short laps",
+      "Took 12th with 2 of 5 laps completed." in page)
 check("forum results links", 'class="forum-results"' in page and page.count('class="forum-results"') == 1)
 check("no report, page still built", "Overall" in page)
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
@@ -286,10 +290,13 @@ dnf_event = sample_event(
     [{"pos": 1, "name": "Ace Rider", "moto_positions": [1], "total": 1}],
     [sample_moto("Moto 1", [sample_row(1, "Ace Rider"), dnf_row])],
 )
-dnf_listing = build.forum_listing(dnf_event)
-check("listing starts with the overall", dnf_listing.startswith("Overall:\n1. (1) "), dnf_listing)
-check("listing marks a DNF", "2. 999 Out Rider (DNF)" in dnf_listing, dnf_listing)
-check("listing has each moto rider by rider", "\n\nMoto 1:\n1. " in dnf_listing, dnf_listing)
+dnf_sections = recap.moto_sections(dnf_event)
+dnf_riders = {rider["head"]: rider["text"] for rider in dnf_sections[0]["riders"]}
+check("moto section starts with the moto", dnf_sections and dnf_sections[0]["label"] == "Moto 1")
+check("moto lead names the winner", dnf_sections and "Ace Rider won moto 1" in dnf_sections[0]["lead"])
+check("moto lead skips a DNF runner-up", dnf_sections and "over Out Rider" not in dnf_sections[0]["lead"])
+check("moto rider marks a DNF", dnf_riders.get("2. Out Rider", "").startswith("DNF"), dnf_riders)
+check("moto winner has no gap to a DNF", dnf_riders.get("1. Ace Rider") == "Won the moto.", dnf_riders)
 
 
 sweep = sample_event(
