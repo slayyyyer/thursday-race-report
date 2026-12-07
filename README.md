@@ -134,7 +134,8 @@ Every week page opens with a report in the shape of the series' forum post: the 
 links, every rider's overall with their moto finishes, the written story — who won the
 overall and how it was decided, the quickest lap and the 125 race — and then a short note
 for every rider in every moto: finish and time, gap to the winner and the rider
-behind, bike, where their best lap ranked in the moto, cut penalty, or DNF. Without a key the story is written by `scraper/recap.py` from the same numbers the
+behind, bike, where their best lap ranked in the moto, cut penalty, or DNF. Each
+moto lead also gives the field size, the finishers and the tightest gap ahead. Without a key the story is written by `scraper/recap.py` from the same numbers the
 tables show. With `LLM_API_KEY` set, a model writes it instead (`scraper/report.py`), and the
 text is stored in `data/reports/<date>.json` so a week is written once and then served with
 the archive.

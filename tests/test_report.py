@@ -264,6 +264,9 @@ check("rider note ranks the best lap",
 check("rider note ranks a second-best lap",
       "Best lap 2:04.015 on lap 4 was the second-quickest lap of the moto." in page)
 check("rider note shows a close gap", "0.359s ahead of Andy Hack" in page)
+check("bike article", "on an RM125" in page and "on a RM125" not in page)
+check("tightest gap named",
+      "The tightest gap between finishers was 0.039s, for seventh" in page)
 check("story before the moto notes",
       page.index('class="prose"') < page.index('class="moto-reports"'))
 check("forum results links", 'class="forum-results"' in page and page.count('class="forum-results"') == 1)
@@ -436,19 +439,26 @@ def note_problems(ev):
                    key=lambda row: row["best_ms"], default=None)
         if best and recap._time(best["best_ms"]) not in section["lead"]:
             problems.append(f"{moto['label']} lead best lap")
-        out = sum(1 for row in rows if not row.get("laps"))
-        if out:
-            noun = "rider" if out == 1 else "riders"
-            if f"{recap._count(out).capitalize()} {noun} did not complete a lap" not in section["lead"]:
-                problems.append(f"{moto['label']} lead dnf count")
+        started = moto.get("entry") or len(rows)
+        completed = sum(1 for row in rows if row.get("laps") == moto["laps"])
+        if completed == started:
+            if f"All {started} riders completed" not in section["lead"]:
+                problems.append(f"{moto['label']} lead field")
+        elif f"{started} riders started; {completed} completed" not in section["lead"]:
+            problems.append(f"{moto['label']} lead field")
         finishers = [row for row in rows if row.get("laps") == moto["laps"] and row.get("total_ms")]
         if len(finishers) > 1:
-            closest = min(
-                finishers[i + 1]["total_ms"] - finishers[i]["total_ms"]
-                for i in range(len(finishers) - 1)
+            pair = min(
+                (
+                    (finishers[i + 1]["total_ms"] - finishers[i]["total_ms"], finishers[i])
+                    for i in range(len(finishers) - 1)
+                ),
+                key=lambda item: item[0],
             )
-            if "holding off" not in section["lead"] or f"{closest / 1000:.3f}" not in section["lead"]:
+            if pair[1]["pos"] != 1 and "tightest gap" not in section["lead"]:
                 problems.append(f"{moto['label']} lead closest")
+            if pair[1]["pos"] == 1 and "tightest gap" in section["lead"]:
+                problems.append(f"{moto['label']} duplicate closest")
         for index, (rider, row) in enumerate(zip(section["riders"], rows)):
             note = rider["text"]
             if rider["head"] != f"{row['pos']}. {row['name']}":
@@ -471,7 +481,12 @@ def note_problems(ev):
                 if f"in {recap._time(row['total_ms'])}" not in note:
                     problems.append(f"{moto['label']} time {row['name']}")
             if row.get("laps") and row.get("bike"):
-                if recap._bike(row["bike"]) not in note:
+                bike = recap._bike(row["bike"])
+                article = (
+                    "a" if bike[:1].isdigit() or bike[:1].upper() not in "AEFHILMNORSX"
+                    else "an"
+                )
+                if f"{article} {bike}" not in note:
                     problems.append(f"{moto['label']} bike {row['name']}")
             if (row["pos"] != 1 and row.get("laps") == moto["laps"]
                     and index + 1 < len(rows)):

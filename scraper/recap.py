@@ -92,6 +92,15 @@ def _bike(raw: str) -> str:
     return f"{year} {name.upper()}" if year.isdigit() else name.upper()
 
 
+def _bike_article(bike: str) -> str:
+    """'a 2018 FC450', 'an RM125' — by how the first sound is said."""
+    if not bike:
+        return ""
+    if bike[0].isdigit():
+        return f"a {bike}"
+    return f"{'an' if bike[0].upper() in 'AEFHILMNORSX' else 'a'} {bike}"
+
+
 def _quickest_rank(moto: dict, ms: int) -> int:
     """Where a best lap sits in the moto, ties sharing a rank."""
     quicker = sum(
@@ -341,15 +350,19 @@ def _moto_lead(moto: dict) -> str:
             ),
             key=lambda item: item[0],
         )
-        stake = "the win" if ahead["pos"] == 1 else _place(ahead["pos"])
-        lead += (
-            f" The closest finish was {ahead['name']} holding off {behind['name']} "
-            f"by {_gap(gap)} for {stake}."
-        )
-    out = sum(1 for row in rows if not row.get("laps"))
-    if out:
-        noun = "rider" if out == 1 else "riders"
-        lead += f" {_count(out).capitalize()} {noun} did not complete a lap."
+        if ahead["pos"] != 1:
+            lead += (
+                f" The tightest gap between finishers was {_gap(gap)}, for "
+                f"{_place(ahead['pos'])}, where {ahead['name']} finished ahead of "
+                f"{behind['name']}."
+            )
+    started = moto.get("entry") or len(rows)
+    completed = sum(1 for row in rows if row.get("laps") == moto.get("laps"))
+    laps = moto.get("laps") or 0
+    if completed == started:
+        lead += f" All {started} riders completed the {laps} laps."
+    else:
+        lead += f" {started} riders started; {completed} completed the {laps} laps."
     return lead
 
 
@@ -361,7 +374,7 @@ def _rider_note(row: dict, moto: dict) -> str:
     total = moto.get("laps") or 0
     total_time = _time(row.get("total_ms")) if row.get("total_ms") else ""
     bike = _bike(row.get("bike"))
-    bike_tail = f" on a {bike}" if bike else ""
+    bike_tail = f" on {_bike_article(bike)}" if bike else ""
     second = rows[1] if len(rows) > 1 else None
     following = rows[pos] if pos < len(rows) else None
     if not laps:
