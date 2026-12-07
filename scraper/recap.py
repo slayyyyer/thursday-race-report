@@ -335,7 +335,11 @@ def _rider_note(row: dict, moto: dict) -> str:
         else:
             note = f"Finished {_place(pos)}, {gap} behind the winner."
     else:
-        note = f"Finished {_place(pos)}."
+        note = (
+            f"Finished {_place(pos)} in {total_time}."
+            if total_time
+            else f"Finished {_place(pos)}."
+        )
     if laps and row.get("best_ms"):
         lap = f" on lap {row['best_lap']}" if row.get("best_lap") else ""
         note += f" Best lap {_time(row['best_ms'])}{lap}."

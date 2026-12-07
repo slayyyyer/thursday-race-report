@@ -229,6 +229,8 @@ check("report text rendered", "Kyle Jensen took the overall" in page)
 check("script escaped", "&lt;script&gt;alert(1)&lt;/script&gt;" in page and "<script>alert(1)" not in page)
 check("paragraphs split", page.count("<p>") >= 4, page.count("<p>"))
 check("model named", "Written by gpt-4o-mini" in page)
+check("model card attributes the notes",
+      "the moto notes are generated from the results" in page)
 check("card before overall", page.index("Race report") < page.index(">Overall<"))
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows a report teaser", "Race report" in index and "Kyle Jensen took the overall" in index)
@@ -426,6 +428,11 @@ def note_problems(ev):
                    key=lambda row: row["best_ms"], default=None)
         if best and recap._time(best["best_ms"]) not in section["lead"]:
             problems.append(f"{moto['label']} lead best lap")
+        out = sum(1 for row in rows if not row.get("laps"))
+        if out:
+            noun = "rider" if out == 1 else "riders"
+            if f"{recap._count(out).capitalize()} {noun} did not complete a lap" not in section["lead"]:
+                problems.append(f"{moto['label']} lead dnf count")
         for rider, row in zip(section["riders"], rows):
             note = rider["text"]
             if rider["head"] != f"{row['pos']}. {row['name']}":
@@ -444,6 +451,9 @@ def note_problems(ev):
             elif row.get("gap_ms") is not None:
                 if f"{row['gap_ms'] / 1000:.3f}s behind the winner" not in note:
                     problems.append(f"{moto['label']} gap {row['name']}")
+            if row.get("laps") == moto["laps"] and row.get("total_ms"):
+                if f"in {recap._time(row['total_ms'])}" not in note:
+                    problems.append(f"{moto['label']} time {row['name']}")
             if row.get("laps") and row.get("best_ms"):
                 if f"Best lap {recap._time(row['best_ms'])}" not in note:
                     problems.append(f"{moto['label']} best {row['name']}")

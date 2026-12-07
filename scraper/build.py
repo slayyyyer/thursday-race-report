@@ -350,15 +350,18 @@ def report_card(event: dict, report: dict | None = None) -> str:
         paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
         body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
         model = report.get("model") or "a language model"
-        hint = f"forum format · written by {esc(model)}"
+        hint = f"forum format · story written by {esc(model)}"
         note = (
-            f"Written by {esc(model)} from the tables on this page; the tables are "
-            "the source of truth."
+            f"Written by {esc(model)} from the tables on this page; the moto notes are "
+            "generated from the results. The tables are the source of truth."
         )
     else:
         body = "".join(f"<p>{esc(part)}</p>" for part in recap.paragraphs(event))
         hint = "forum format · summarised from the results"
-        note = "Summarised from the tables on this page; they are the source of truth."
+        note = (
+            "Summarised from the tables on this page; the moto notes are generated from "
+            "the results. The tables are the source of truth."
+        )
     return f"""<section class="card report">
       <div class="card-head">
         <h2>Race report</h2>
