@@ -260,9 +260,9 @@ def lap_grid(rows: list[dict]) -> str:
     </details>"""
 
 
-def forum_listing(event: dict) -> str:
-    """The results in the shape of the series' forum post: every rider's
-    overall with their moto finishes, then every moto rider by rider."""
+def overall_listing(event: dict) -> str:
+    """The overall as the forum post writes it: one line per rider with
+    their finish in each moto."""
     moto_count = len(event["motos"])
     lines = ["Overall:"]
     for entry in event["overall"]:
@@ -274,8 +274,15 @@ def forum_listing(event: dict) -> str:
         if ident:
             head += f" {ident}"
         lines.append(f"{head} {entry['name']}".rstrip())
+    return "\n".join(lines)
+
+
+def motos_listing(event: dict) -> str:
+    """Every moto in finishing order, rider by rider."""
+    lines = []
     for moto in event["motos"]:
-        lines.append("")
+        if lines:
+            lines.append("")
         lines.append(f"{moto['label']}:")
         for row in moto["results"]:
             ident = row.get("uid") or row.get("number") or ""
@@ -287,6 +294,11 @@ def forum_listing(event: dict) -> str:
                 line += " (DNF)"
             lines.append(line)
     return "\n".join(lines)
+
+
+def forum_listing(event: dict) -> str:
+    """Both listings as one block, for pasting or checking."""
+    return overall_listing(event) + "\n\n" + motos_listing(event)
 
 
 # --------------------------------------------------------------------------- #
@@ -321,7 +333,8 @@ def moto_section(moto: dict) -> str:
 
 
 def report_card(event: dict, report: dict | None = None) -> str:
-    listing = esc(forum_listing(event))
+    overall_list = esc(overall_listing(event))
+    motos_list = esc(motos_listing(event))
     links = " · ".join(
         f'<a href="{esc(moto["url"])}">{esc(moto["label"])}</a>' for moto in event["motos"]
     )
@@ -343,9 +356,10 @@ def report_card(event: dict, report: dict | None = None) -> str:
         <h2>Race report</h2>
         <span class="hint">{hint}</span>
       </div>
-      <div class="prose">{body}</div>
       <p class="forum-results"><span class="hint">Results:</span> {links}</p>
-      <pre class="forum-listing">{listing}</pre>
+      <pre class="forum-listing">{overall_list}</pre>
+      <div class="prose">{body}</div>
+      <pre class="forum-listing forum-motos">{motos_list}</pre>
       <p class="note">{note}</p>
     </section>"""
 
