@@ -81,6 +81,13 @@ def _key(row: dict) -> tuple[str, str]:
     return ("uid", str(uid)) if uid else ("name", row["name"])
 
 
+def _same(left: dict, right: dict) -> bool:
+    """Compare two riders, using the uid only when both sides have one."""
+    if left.get("uid") and right.get("uid"):
+        return str(left["uid"]) == str(right["uid"])
+    return left["name"] == right["name"]
+
+
 def _moto_places(places: list[int]) -> str:
     numbers = [str(place) for place in places]
     if len(numbers) == 1:
@@ -97,7 +104,7 @@ def _motos(event: dict) -> list[dict]:
 def _winner_penalty(winner: dict, motos: list[dict]) -> str:
     for moto in motos:
         top = moto["results"][0]
-        if _key(top) == _key(winner) and top.get("penalty_ms"):
+        if _same(top, winner) and top.get("penalty_ms"):
             seconds = top["penalty_ms"] / 1000
             return (
                 f"The {moto['label'].lower()} win came with a "
@@ -107,19 +114,22 @@ def _winner_penalty(winner: dict, motos: list[dict]) -> str:
 
 
 def _outside_winner(overall: list[dict], motos: list[dict]) -> str:
-    podium = {_key(entry) for entry in overall[:3]}
+    podium = overall[:3]
     won: dict[tuple[str, str], list[int]] = {}
     names: dict[tuple[str, str], str] = {}
+    rows: dict[tuple[str, str], dict] = {}
     for index, moto in enumerate(motos, 1):
         top = moto["results"][0]
+        if any(_same(top, entry) for entry in podium):
+            continue
         key = _key(top)
-        if key not in podium:
-            won.setdefault(key, []).append(index)
-            names[key] = top["name"]
+        won.setdefault(key, []).append(index)
+        names[key] = top["name"]
+        rows[key] = top
     if not won:
         return ""
     key, places = next(iter(won.items()))
-    position = next((entry["pos"] for entry in overall if _key(entry) == key), None)
+    position = next((entry["pos"] for entry in overall if _same(entry, rows[key])), None)
     if position is None:
         return ""
     return f"{names[key]} won {_moto_places(places)} but finished {_place(position)} overall."
@@ -188,17 +198,22 @@ def paragraphs(event: dict) -> list[str]:
 
     second = None
     if len(overall) > 1:
-        second = overall[1]
-        margin = second["total"] - winner["total"]
+        candidate = overall[1]
+        margin = candidate["total"] - winner["total"]
+        if margin < 0:
+            # Hand-edited data: say nothing rather than a negative margin.
+            margin = None
         if margin == 0:
             lead += (
-                f" {second['name']} finished level on {second['total']} and lost "
+                f" {candidate['name']} finished level on {candidate['total']} and lost "
                 "the last-moto tiebreak."
             )
         elif margin == 1:
-            lead += f" {second['name']} was second by a single position."
-        else:
-            lead += f" {second['name']} was second, {margin} positions back."
+            lead += f" {candidate['name']} was second by a single position."
+        elif margin is not None:
+            lead += f" {candidate['name']} was second, {margin} positions back."
+        if margin is not None:
+            second = candidate
 
     if second is not None and len(overall) > 2:
         tied = [entry for entry in overall[1:] if entry["total"] == second["total"]]

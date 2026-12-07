@@ -319,6 +319,39 @@ duplicate_text = recap.text(duplicate)
 check("recap disambiguates duplicate tags",
       "Same (#1)" in duplicate_text and "Same (#2)" in duplicate_text, duplicate_text)
 
+mixed = {
+    "slug": "2026-01-02", "track": "TestTrack", "riders": 2, "fun_race": None,
+    "overall": [
+        {"pos": 1, "name": "Ace", "moto_positions": [1], "total": 1},
+        {"pos": 2, "name": "Bo", "moto_positions": [2], "total": 2},
+    ],
+    "motos": [{
+        "label": "Moto 1", "entry": 2, "laps": 5,
+        "results": [
+            {"pos": 1, "name": "Ace", "uid": "a", "number": "1", "laps": 5,
+             "total_ms": 300000, "gap_ms": 0, "best_ms": 60000, "best_lap": 1,
+             "penalty_ms": 2000, "lap_times": []},
+            {"pos": 2, "name": "Bo", "uid": "b", "number": "2", "laps": 5,
+             "total_ms": 301000, "gap_ms": 1000, "best_ms": 61000, "best_lap": 1,
+             "penalty_ms": 0, "lap_times": []},
+        ],
+    }],
+}
+check("recap matches a missing uid by name",
+      "The moto 1 win came with a 2.0s cut penalty" in recap.text(mixed), recap.text(mixed))
+
+broken = {
+    "slug": "2026-01-03", "track": "TestTrack", "riders": 2, "fun_race": None,
+    "overall": [
+        {"pos": 1, "name": "Ace", "moto_positions": [1], "total": 5},
+        {"pos": 2, "name": "Bo", "moto_positions": [2], "total": 4},
+    ],
+    "motos": [{"label": "Moto 1", "entry": 2, "laps": 5, "results": [
+        sample_row(1, "Ace"), sample_row(2, "Bo", gap=1000),
+    ]}],
+}
+check("recap skips a negative margin", "second, -" not in recap.text(broken), recap.text(broken))
+
 tie = sample_event(
     [
         {"pos": 1, "name": "Ace", "moto_positions": [2, 1], "total": 3},
