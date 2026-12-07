@@ -256,7 +256,9 @@ check("rider note has the finish and gap",
       "Finished second in 11:13.007 on a 2018 FC450, 37.164s behind the winner "
       "and 19.368s ahead of Kyle Jensen." in page)
 check("rider note has the winner's time",
-      "Won in 10:35.843 on a 2018 FC450, 37.164s clear of EthanW." in page)
+      "Won in 10:35.843 on a 2018 FC450." in page)
+check("winner note leaves the margin to the lead",
+      "37.164s" not in recap.moto_sections(event())[0]["riders"][0]["text"])
 check("rider note counts short laps",
       "Classified 12th on a 2018 CRF450 with 2 of 5 laps completed." in page)
 check("rider note ranks the best lap",
@@ -314,6 +316,26 @@ check("moto lead skips a DNF runner-up", dnf_sections and "over Out Rider" not i
 check("moto rider marks a DNF", dnf_riders.get("2. Out Rider", "").startswith("DNF"), dnf_riders)
 check("moto winner has no gap to a DNF",
       dnf_riders.get("1. Ace Rider") == "Won in 5:01.000 on a 2018 FC450.", dnf_riders)
+
+skewed = sample_event(
+    [
+        {"pos": 1, "name": "Ace Rider", "moto_positions": [1], "total": 1},
+        {"pos": 2, "name": "Bo Racer", "moto_positions": [2], "total": 2},
+        {"pos": 3, "name": "Cy Young", "moto_positions": [3], "total": 3},
+    ],
+    [sample_moto("Moto 1", [
+        sample_row(1, "Ace Rider"),
+        sample_row(2, "Bo Racer", gap=1000),
+        sample_row(3, "Cy Young", gap=2000),
+    ])],
+)
+skewed["motos"][0]["results"][2]["total_ms"] = 301500
+skewed_notes = {
+    rider["head"]: rider["text"]
+    for rider in recap.moto_sections(skewed)[0]["riders"]
+}
+check("a lower next total never reads as ahead",
+      "ahead of" not in skewed_notes["2. Bo Racer"], skewed_notes)
 
 
 sweep = sample_event(
@@ -439,6 +461,10 @@ def note_problems(ev):
                    key=lambda row: row["best_ms"], default=None)
         if best and recap._time(best["best_ms"]) not in section["lead"]:
             problems.append(f"{moto['label']} lead best lap")
+        if best and best["name"] not in section["lead"]:
+            problems.append(f"{moto['label']} lead best rider")
+        if best and best.get("best_lap") and f"on lap {best['best_lap']}" not in section["lead"]:
+            problems.append(f"{moto['label']} lead best rider lap")
         started = moto.get("entry") or len(rows)
         completed = sum(1 for row in rows if row.get("laps") == moto["laps"])
         if completed == started:
@@ -450,14 +476,23 @@ def note_problems(ev):
         if len(finishers) > 1:
             pair = min(
                 (
-                    (finishers[i + 1]["total_ms"] - finishers[i]["total_ms"], finishers[i])
+                    (
+                        finishers[i + 1]["total_ms"] - finishers[i]["total_ms"],
+                        finishers[i],
+                        finishers[i + 1],
+                    )
                     for i in range(len(finishers) - 1)
                 ),
                 key=lambda item: item[0],
             )
-            if pair[1]["pos"] != 1 and "tightest gap" not in section["lead"]:
-                problems.append(f"{moto['label']} lead closest")
-            if pair[1]["pos"] == 1 and "tightest gap" in section["lead"]:
+            gap, ahead, behind = pair
+            if ahead["pos"] != 1:
+                if ("tightest gap" not in section["lead"]
+                        or f"{gap / 1000:.3f}s" not in section["lead"]
+                        or ahead["name"] not in section["lead"]
+                        or behind["name"] not in section["lead"]):
+                    problems.append(f"{moto['label']} lead closest")
+            if ahead["pos"] == 1 and "tightest gap" in section["lead"]:
                 problems.append(f"{moto['label']} duplicate closest")
         for index, (rider, row) in enumerate(zip(section["riders"], rows)):
             note = rider["text"]
@@ -494,8 +529,10 @@ def note_problems(ev):
                 if (nxt.get("laps") == moto["laps"] and row.get("total_ms")
                         and nxt.get("total_ms")):
                     ahead = nxt["total_ms"] - row["total_ms"]
-                    if f"{ahead / 1000:.3f}s ahead of {nxt['name']}" not in note:
+                    if ahead > 0 and f"{ahead / 1000:.3f}s ahead of {nxt['name']}" not in note:
                         problems.append(f"{moto['label']} ahead {row['name']}")
+                    if ahead <= 0 and "ahead of" in note:
+                        problems.append(f"{moto['label']} negative ahead {row['name']}")
             if row.get("laps") and row.get("best_ms"):
                 if f"Best lap {recap._time(row['best_ms'])}" not in note:
                     problems.append(f"{moto['label']} best {row['name']}")
@@ -524,6 +561,13 @@ for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
     problems = note_problems(proven)
     check(f"every note matches the data ({os.path.basename(data_path)})",
           not problems, problems[:6])
+
+bare_moto = sample_moto("Moto 1", [sample_row(1, "Ace Rider")])
+bare_moto.pop("url")
+bare_moto.pop("entry")
+bare_html = build.moto_section(bare_moto)
+check("moto section without a source",
+      "source" not in bare_html and "1 rider · 5 laps" in bare_html, bare_html[:200])
 
 hostile = sample_event(
     [{"pos": 1, "name": "<script>alert(1)</script>", "moto_positions": [1], "total": 1}],

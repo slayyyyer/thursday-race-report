@@ -260,23 +260,6 @@ def lap_grid(rows: list[dict]) -> str:
     </details>"""
 
 
-def overall_listing(event: dict) -> str:
-    """The overall as the forum post writes it: one line per rider with
-    their finish in each moto."""
-    moto_count = len(event["motos"])
-    lines = ["Overall:"]
-    for entry in event["overall"]:
-        scores = ",".join(
-            str(position) for position in entry["moto_positions"][:moto_count]
-        )
-        ident = entry.get("uid") or entry.get("number") or ""
-        head = f"{entry['pos']}. ({scores})"
-        if ident:
-            head += f" {ident}"
-        lines.append(f"{head} {entry['name']}".rstrip())
-    return "\n".join(lines)
-
-
 def moto_reports(event: dict) -> str:
     """The forum-style moto sections: a lead and a note for every rider."""
     sections = recap.moto_sections(event)
@@ -306,7 +289,7 @@ def moto_reports(event: dict) -> str:
 # --------------------------------------------------------------------------- #
 
 def moto_section(moto: dict) -> str:
-    rows = moto["results"]
+    rows = moto.get("results") or []
     winner = rows[0] if rows else None
     winner_line = ""
     if winner:
@@ -314,11 +297,16 @@ def moto_section(moto: dict) -> str:
             f'<p class="winner">Won by <strong>{esc(winner["name"])}</strong> '
             f'({esc(fmt_time(winner["total_ms"]))})</p>'
         )
+    entry = moto.get("entry") or len(rows)
+    laps = moto.get("laps") or 0
+    source = (
+        f' · <a href="{esc(moto["url"])}">source</a>' if moto.get("url") else ""
+    )
+    rider_noun = "rider" if entry == 1 else "riders"
     return f"""<section class="card moto">
       <div class="card-head">
         <h2>{esc(moto['label'])}</h2>
-        <span class="hint">{moto['entry']} riders · {moto['laps']} laps ·
-          <a href="{esc(moto['url'])}">source</a></span>
+        <span class="hint">{entry} {rider_noun} · {laps} laps{source}</span>
       </div>
       {winner_line}
       {moto_table(rows)}
@@ -343,7 +331,7 @@ def moto_links(motos: list[dict]) -> str:
 
 
 def report_card(event: dict, report: dict | None = None) -> str:
-    overall_list = esc(overall_listing(event))
+    overall_list = esc(recap.overall_listing(event))
     moto_html = moto_reports(event)
     links = moto_links(event["motos"])
     if report:

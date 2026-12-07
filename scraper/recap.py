@@ -366,24 +366,22 @@ def _moto_lead(moto: dict) -> str:
     return lead
 
 
-def _rider_note(row: dict, moto: dict) -> str:
+def _rider_note(row: dict, moto: dict, following: dict | None = None) -> str:
     """A short paragraph on one rider's moto, every sentence from the results."""
-    rows = moto.get("results") or []
     pos = row["pos"]
     laps = row.get("laps") or 0
     total = moto.get("laps") or 0
     total_time = _time(row.get("total_ms")) if row.get("total_ms") else ""
     bike = _bike(row.get("bike"))
     bike_tail = f" on {_bike_article(bike)}" if bike else ""
-    second = rows[1] if len(rows) > 1 else None
-    following = rows[pos] if pos < len(rows) else None
     if not laps:
         note = "DNF without completing a lap."
     elif pos == 1:
-        note = f"Won in {total_time}{bike_tail}" if total_time else "Won the moto"
-        if second and second.get("laps") and second.get("gap_ms") is not None:
-            note += f", {_gap(second['gap_ms'])} clear of {second['name']}"
-        note += "."
+        note = (
+            f"Won in {total_time}{bike_tail}."
+            if total_time
+            else "Won the moto."
+        )
     elif total and laps < total:
         note = f"Classified {_place(pos)}{bike_tail} with {laps} of {total} laps completed."
     elif row.get("gap_ms") is not None:
@@ -401,7 +399,8 @@ def _rider_note(row: dict, moto: dict) -> str:
             and row.get("total_ms")
         ):
             ahead = following["total_ms"] - row["total_ms"]
-            note += f" and {_gap(ahead)} ahead of {following['name']}"
+            if ahead > 0:
+                note += f" and {_gap(ahead)} ahead of {following['name']}"
         note += "."
     else:
         note = (
@@ -439,8 +438,30 @@ def moto_sections(event: dict) -> list[dict]:
             "label": moto["label"],
             "lead": _moto_lead(moto),
             "riders": [
-                {"head": f"{row['pos']}. {row['name']}", "text": _rider_note(row, moto)}
-                for row in rows
+                {
+                    "head": f"{row['pos']}. {row['name']}",
+                    "text": _rider_note(
+                        row, moto, rows[i + 1] if i + 1 < len(rows) else None
+                    ),
+                }
+                for i, row in enumerate(rows)
             ],
         })
     return sections
+
+
+def overall_listing(event: dict) -> str:
+    """The overall as the forum post writes it: one line per rider with
+    their finish in each moto."""
+    moto_count = len(event["motos"])
+    lines = ["Overall:"]
+    for entry in event["overall"]:
+        scores = ",".join(
+            str(position) for position in entry["moto_positions"][:moto_count]
+        )
+        ident = entry.get("uid") or entry.get("number") or ""
+        head = f"{entry['pos']}. ({scores})"
+        if ident:
+            head += f" {ident}"
+        lines.append(f"{head} {entry['name']}".rstrip())
+    return "\n".join(lines)
