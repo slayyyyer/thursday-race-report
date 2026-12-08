@@ -540,8 +540,7 @@ def race_log(moto: dict) -> str:
             )
         items.append(f"<li>{line}</li>")
     for event in events:
-        lap = event.get("lap") or 0
-        when = "opening lap" if lap <= 0 else f"lap {lap}"
+        when = recap.stage_name(event.get("lap") or 0, moto.get("laps") or 0)
         if event.get("type") == "pass":
             others = " and ".join(esc(name) for name in event.get("others") or [])
             from_ms = event.get("from_ms")
@@ -557,11 +556,12 @@ def race_log(moto: dict) -> str:
                 f'{esc(ordinal(event.get("pos")))}.</li>'
             )
         elif event.get("type") == "off":
-            until = (
-                f" to {fmt_time(event['until_ms'])}"
-                if event.get("until_ms") is not None
-                else ""
-            )
+            until = ""
+            if event.get("until_ms") is not None:
+                if recap.off_seconds(event) is None:
+                    until = f"; no checkpoint until {fmt_time(event['until_ms'])}"
+                else:
+                    until = f" to {fmt_time(event['until_ms'])}"
             items.append(
                 f'<li><span class="rl-time">{esc(fmt_time(event["ms"]))}</span> '
                 f'<span class="rl-when">{esc(when)}</span> '
@@ -574,6 +574,141 @@ def race_log(moto: dict) -> str:
       <ol>{"".join(items)}</ol>
       <p class="note">Track order at each checkpoint, before penalties. Times are race time.</p>
     </details>"""
+
+
+def key_moments(moto: dict) -> str:
+    """The few moves that decided a race, above the full checkpoint log.
+
+    Every line is read from the stored replay: the holeshot and start order,
+    each new leader, the winner's grid spot, the biggest mover, the longest
+    off-track excursion and any penalty that changed the result.  The log
+    below still carries every checkpoint.
+    """
+    note = moto.get("play_by_play") or {}
+    events = note.get("events") or []
+    rows = moto.get("results") or []
+    laps = moto.get("laps") or 0
+    start = note.get("start") or []
+    if not note.get("holeshot") and not events:
+        return ""
+
+    items: list[str] = []
+    holeshot = note.get("holeshot")
+    if holeshot:
+        tail = ""
+        if len(start) >= 3:
+            tail = f" {esc(start[1])} and {esc(start[2])} were next through."
+        items.append(f"<strong>{esc(holeshot)}</strong> took the holeshot.{tail}")
+
+    # Every new leader, in order, from the checkpoint replay.  A pass for the
+    # same rider already leading is a re-take at a later checkpoint, not a
+    # change of leader, so it is left to the full log.
+    leader = start[0] if start else None
+    changes = []
+    for event in events:
+        if event.get("type") != "pass" or event.get("pos") != 1:
+            continue
+        if event.get("rider") == leader:
+            continue
+        leader = event["rider"]
+        changes.append(event)
+    if len(changes) == 1:
+        event = changes[0]
+        items.append(
+            f"{esc(event['rider'])} took the lead on "
+            f"{esc(recap.stage_name(event.get('lap') or 0, laps))} at "
+            f"{esc(fmt_time(event['ms']))}."
+        )
+    elif 1 < len(changes) <= 4:
+        parts = [
+            f"{esc(event['rider'])} at {esc(fmt_time(event['ms']))}"
+            for event in changes
+        ]
+        items.append(
+            f"The lead changed hands {recap.times_word(len(changes))}: "
+            + ", ".join(parts[:-1])
+            + f" and {parts[-1]}."
+        )
+    elif changes:
+        # The full log below carries every change; name only the last two so
+        # a busy race reads as a story rather than a list.
+        parts = [
+            f"{esc(event['rider'])} at {esc(fmt_time(event['ms']))}"
+            for event in changes[-2:]
+        ]
+        items.append(
+            f"The lead changed hands {recap.times_word(len(changes))}; "
+            f"the last two were {parts[0]} and {parts[1]}."
+        )
+
+    if rows:
+        winner = rows[0]
+        if winner["name"] in start:
+            grid = start.index(winner["name"]) + 1
+            if grid >= 4:
+                items.append(
+                    f"{esc(winner['name'])} came from {esc(ordinal(grid))} "
+                    "on the grid to win."
+                )
+
+        # A penalty can hand the win to the rider who crossed the line next.
+        road = [
+            (row["total_ms"] - (row.get("penalty_ms") or 0), row)
+            for row in rows
+            if row.get("laps") == laps and row.get("total_ms")
+        ]
+        if road:
+            _, first = min(road, key=lambda item: item[0])
+            if (
+                first["name"] != winner["name"]
+                and (first.get("penalty_ms") or 0) >= 1000
+            ):
+                items.append(
+                    f"{esc(first['name'])} crossed the line first, but a "
+                    f"{first['penalty_ms'] / 1000:.1f}s penalty gave the win "
+                    f"to {esc(winner['name'])}."
+                )
+        if (winner.get("penalty_ms") or 0) >= 2000:
+            items.append(
+                f"{esc(winner['name'])} won with a "
+                f"{winner['penalty_ms'] / 1000:.1f}s penalty."
+            )
+
+        gains = []
+        for row in rows:
+            if row["name"] not in start or row is winner:
+                continue
+            was = start.index(row["name"]) + 1
+            if was - row["pos"] >= 4:
+                gains.append((was - row["pos"], -row["pos"], was, row["pos"], row))
+        if gains:
+            _, _, was, now, row = max(gains)
+            items.append(
+                f"{esc(row['name'])} came from {esc(ordinal(was))} to "
+                f"{esc(ordinal(now))}."
+            )
+
+    offs = []
+    for event in events:
+        if event.get("type") != "off":
+            continue
+        seconds = recap.off_seconds(event)
+        if seconds is not None:
+            offs.append((seconds, event))
+    if offs:
+        seconds, event = max(offs, key=lambda item: item[0])
+        if seconds >= 15:
+            items.append(
+                f"{esc(event['rider'])} went off for {seconds:.1f}s on "
+                f"{esc(recap.stage_name(event.get('lap') or 0, laps))}."
+            )
+
+    if not items:
+        return ""
+    return f"""<div class="key-moments">
+      <h3>Key moments</h3>
+      <ol>{"".join(f"<li>{item}</li>" for item in items)}</ol>
+    </div>"""
 
 
 def moto_section(moto: dict) -> str:
@@ -597,6 +732,7 @@ def moto_section(moto: dict) -> str:
         <span class="hint">{entry} {rider_noun} · {laps} laps{source}</span>
       </div>
       {winner_line}
+      {key_moments(moto)}
       {moto_table(rows)}
       {position_chart(moto)}
       <div class="moto-extras">
@@ -630,10 +766,21 @@ def report_card(event: dict, report: dict | None = None) -> str:
     )
     if report:
         paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
-        body = "".join(f"<p>{esc(' '.join(part.split()))}</p>" for part in paragraphs)
-        model = report.get("model") or "a language model"
-        hint = f"forum format · story written by {esc(model)}"
-        note = f"Written by {esc(model)} from the tables on this page; {caveat}"
+        body_parts = []
+        for part in paragraphs:
+            line = " ".join(part.split())
+            if line.startswith("## "):
+                body_parts.append(f"<h3>{esc(line[3:])}</h3>")
+            else:
+                body_parts.append(f"<p>{esc(line)}</p>")
+        body = "".join(body_parts)
+        if report.get("source") == "editor":
+            hint = "forum format · written from the checkpoint log"
+            note = f"Written from the checkpoint log and tables on this page; {caveat}"
+        else:
+            model = report.get("model") or "a language model"
+            hint = f"forum format · story written by {esc(model)}"
+            note = f"Written by {esc(model)} from the tables on this page; {caveat}"
     else:
         body = "".join(f"<p>{esc(part)}</p>" for part in recap.paragraphs(event))
         hint = "forum format · written from the results and lap times"
@@ -676,6 +823,7 @@ def render_event(event: dict, report: dict | None = None) -> str:
       </summary>
       <p class="note">The all-125 race that closes out the night. It is what the
         scraper looks for to find the three motos before it.</p>
+      {key_moments(fun)}
       {moto_table(fun_results)}
       {position_chart(fun)}
       {lap_grid(fun_results)}
@@ -752,7 +900,11 @@ def render_index(events: list[dict], reports: dict[str, dict] | None = None) -> 
     latest = events[0]
     report = (reports or {}).get(latest["slug"])
     if report:
-        hint = f"written by {report.get('model') or 'a language model'}"
+        hint = (
+            "written from the checkpoint log"
+            if report.get("source") == "editor"
+            else f"written by {report.get('model') or 'a language model'}"
+        )
         teaser = report_teaser(report.get("text", ""), hint, latest)
     else:
         teaser = report_teaser(recap.text(latest), "summarised from the results", latest)

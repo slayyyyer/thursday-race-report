@@ -169,9 +169,21 @@ had a clean lap; a lap missing from `lap_times` was cut, so the note then says o
 the order changed. Moves come from the lap chart, so they are track order before penalties.
 
 Without a key the story is written by `scraper/recap.py` from the same numbers the tables
-show. Every moto also carries a collapsed Race log built from the same checkpoints: the
-holeshot, the start order and every pass and off-track with its race time. The 125 race has
-one too. With `LLM_API_KEY` set, a model can draft the story instead (`scraper/report.py`), and
+show. Every moto also carries a short **Key moments** block above a collapsed Race log, both
+built from the same checkpoints. Key moments gives the holeshot and start order, the new
+leaders (or just the last two when there are more than four), the winner's grid spot, the
+biggest mover, the longest off-track excursion and any penalty that changed the winner. An
+off longer than two minutes is treated as a lost lap or disconnect and left to the full log,
+which keeps every pass and off with its race time. The 125 race has both too.
+
+The 2026-12-03 page carries a hand-written long-form report (about 980 words, with `##`
+section headings) instead of a model draft. Its file has `"source": "editor"` and
+`"reviewed": true`, so the page labels it "written from the checkpoint log" rather than
+naming a model. It is the worked example of the review gate: every sentence was checked
+against the checkpoint log, the result tables and the clock times the tests extract from
+them.
+
+With `LLM_API_KEY` set, a model can draft the story instead (`scraper/report.py`), and
 the text is stored in `data/reports/<date>.json` as a draft (`"reviewed": false`). A draft
 is never shown on the site until a person reads it against the tables and sets
 `"reviewed": true`; the page keeps the generated recap until then.
@@ -193,10 +205,12 @@ pass, early or start-to-finish lead, position sum, podium, last place, or a cham
 is skipped when the site is built, so
 fresh tables never sit beside bad prose; that week falls back to the generated summary
 until the next model pass. The guard is a first filter, not a guarantee, so an unreviewed
-draft is never published even when it passes. Without a key, or if the
+draft is never published even when it passes. It accepts up to 1,400 words so a hand-written
+long-form report can pass; the model prompt still asks for 220 to 320. Without a key, or if the
 model fails, a week with no stored report keeps the summary written from the results and
 the run stays green. A model report is
-labelled with the model's name, and the tables beside it are the source of truth. The index
+labelled with the model's name, a hand-written report says it came from the checkpoint log,
+and the tables beside either are the source of truth. The index
 shows the latest reviewed report's opening paragraph, each week page carries the full text,
 and the workflow writes at most four drafts per run so a long archive catches up over a few
 runs.
@@ -204,10 +218,16 @@ runs.
 The digest sent to the provider is the same public results the site already shows — track,
 names, positions, gaps and lap times — plus the server page's checkpoint play-by-play: the
 holeshot, the full start order, lead changes, top-five passes and a few off-track excursions,
-with the race time and lap. The page's Race log keeps every pass and off; the digest is
-focused so the model is not buried in backmarker moves. The scraper stores that log in each
-race's `play_by_play`, so the model can write about the opening lap instead of inferring it
-from the end of each lap.
+with the race time and lap. The page's Key moments highlights the decisive moves and its Race
+log keeps every pass and off; the digest is focused so the model is not buried in backmarker
+moves. The scraper stores that log in each race's `play_by_play`, so the model can write about
+the opening lap instead of inferring it from the end of each lap.
+
+The replay counts completed laps rather than the lap being raced: stage 0 is the opening lap,
+stage 1 is the second lap, and the finish-line crossing is the last lap. `recap.stage_name`
+turns that into the label the page prints, so a move at 3:15 in a five-lap race says "lap 2",
+not "lap 1". Before this, the page and the model digest were one lap early for every
+mid-race move; the two-decimal times were always right, but the lap name was not.
 
 ## Censorship
 

@@ -144,6 +144,14 @@ check("play-by-play first pass",
       and first["pos"] == 1
       and first["from_ms"] == 7476
       and first["ms"] == 10445, first)
+check("checkpoint stage names the opening lap", recap.stage_name(0, 5) == "the opening lap")
+check("checkpoint stage names the second lap", recap.stage_name(1, 5) == "lap 2")
+check("checkpoint stage names the final lap", recap.stage_name(5, 5) == "the final lap")
+check("times word", recap.times_word(7) == "seven times")
+check("a normal off is measured",
+      recap.off_seconds({"ms": 1000, "until_ms": 21000}) == 20.0)
+check("a lost lap is not one off",
+      recap.off_seconds({"ms": 44968, "until_ms": 771296}) is None)
 check("play-by-play off-track",
       any(item["rider"] == "EthanW" and item["until_ms"] > item["ms"] for item in offs))
 masked_event = {
@@ -164,7 +172,8 @@ check("newlines flattened", "Bad Name" in report.facts(newline_event)
 # 2. Validation.
 check("empty rejected", report.check("") != "")
 check("short rejected", report.check("Too short.") != "")
-check("long rejected", report.check("word " * 900) != "")
+check("long-form accepted", report.check("word " * 1000) == "")
+check("long rejected", report.check("word " * 1600) != "")
 check("good accepted", report.check(REPLY) == "", report.check(REPLY))
 check("good accepted with results", report.check(REPLY, event()) == "",
       report.check(REPLY, event()))
@@ -232,11 +241,67 @@ check("fabricated position sum rejected",
                    event_for("2026-11-12")) != "")
 check("championship rejected",
       report.check(REPLY + " It decided the championship.", event()) != "")
-for slug in ("2026-12-03", "2026-11-12"):
+for slug in ("2026-11-12", "2026-11-19"):
     stored = json.load(open(os.path.join(ROOT, "data", "reports", f"{slug}.json"),
                             encoding="utf-8"))
     check(f"bad stored report rejected ({slug})",
           report.check(stored["text"], event_for(slug)) != "")
+
+# 2a. The reviewed 2026-12-03 report, and every clock time it prints.
+published_path = os.path.join(ROOT, "data", "reports", "2026-12-03.json")
+published = json.load(open(published_path, encoding="utf-8"))
+published_text = published.get("text", "")
+check("published 12-03 report is reviewed", published.get("reviewed") is True)
+check("published 12-03 report is current",
+      published.get("source_hash") == report.source_hash(event()))
+check("published 12-03 report passes the guard",
+      report.check(published_text, event()) == "",
+      report.check(published_text, event()))
+check("published 12-03 report is long-form", len(published_text.split()) >= 900,
+      len(published_text.split()))
+check("published 12-03 report has sections",
+      all(f"## {label}" in published_text
+          for label in ("Moto 1", "Moto 2", "Moto 3", "The 125", "The night")))
+
+known_times = set()
+for race in event()["motos"] + [event()["fun_race"]]:
+    for row in race["results"]:
+        for key in ("total_ms", "gap_ms", "best_ms", "penalty_ms"):
+            if row.get(key):
+                known_times.add(report._time(row[key]))
+        for _, ms in row.get("lap_cum") or []:
+            known_times.add(report._time(ms))
+    for move in (race.get("play_by_play") or {}).get("events") or []:
+        for key in ("ms", "from_ms", "until_ms"):
+            if move.get(key) is not None:
+                known_times.add(report._time(move[key]))
+clock_re = re.compile(r"\b(?:\d+:\d{2}\.\d{3}|\d+\.\d{3})\b")
+unknown_times = sorted(
+    {value for value in clock_re.findall(published_text) if value not in known_times}
+)
+check("every clock time in the published report is in the data",
+      not unknown_times, unknown_times)
+
+
+def published_row(race, name):
+    return next(row for row in race["results"] if row["name"] == name)
+
+
+moto1, moto2, moto3 = event()["motos"]
+fun = event()["fun_race"]
+check("published report matches the overall top three",
+      [row["total"] for row in event()["overall"][:3]] == [3, 6, 11])
+check("published report matches the Moto 1 margin",
+      published_row(moto1, "EthanW")["gap_ms"] == 37164)
+check("published report matches the Moto 2 runner-up",
+      published_row(moto2, "EthanW")["gap_ms"] == 37046
+      and published_row(moto2, "EthanW")["penalty_ms"] == 5390)
+check("published report matches the fastest lap of the night",
+      published_row(moto3, "Tyler Mcguire | MF DOOM University")["best_ms"] == 119898)
+check("published report matches the 125 penalty",
+      published_row(fun, "Tyler Mcguire | MF DOOM University")["penalty_ms"] == 7093)
+check("published report matches the 125 margin",
+      published_row(fun, "Tyler Mcguire | MF DOOM University")["gap_ms"] == 3664)
 
 # 3. Clean-up masks and keeps the name.
 tidy = report.tidy("```text\n" + REPLY + "\n```")
@@ -378,6 +443,24 @@ page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").rea
 check("unreviewed report is withheld", "Kyle Jensen took the overall" not in page)
 check("unreviewed week falls back to the results", "Summarised from the tables" in page)
 
+# 12c. A reviewed report is not replaced by a model draft when results change.
+reviewed_copy = json.loads(json.dumps(published))
+reviewed_copy["source_hash"] = "0" * 64
+open(path, "w", encoding="utf-8").write(json.dumps(reviewed_copy))
+kept = open(path, encoding="utf-8").read()
+CALLS.clear()
+code = report.main(["--data-dir", tmp])
+check("stale reviewed report exits 0", code == 0, code)
+check("stale reviewed report is kept", open(path, encoding="utf-8").read() == kept)
+check("stale reviewed report makes no request", len(CALLS) == 0, len(CALLS))
+check("stale reviewed report stays reviewed",
+      json.load(open(path, encoding="utf-8")).get("reviewed") is True)
+CALLS.clear()
+report.main(["--data-dir", tmp, "--force"])
+check("force replaces a reviewed report", len(CALLS) == 1, len(CALLS))
+check("force writes an unreviewed draft",
+      json.load(open(path, encoding="utf-8")).get("reviewed") is False)
+
 # 13. A week without a model report still gets the written recap.
 os.unlink(path)
 build.main()
@@ -417,6 +500,27 @@ check("forum results links", 'class="forum-results"' in page and page.count('cla
 check("no report, page still built", "Overall" in page)
 index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows the recap teaser", 'class="card report teaser"' in index and "Tyler Mcguire" in index)
+
+# 13d. The reviewed long-form report is rendered, with its key moments above
+# the full checkpoint log.
+shutil.copyfile(os.path.join(ROOT, "data", "2026-12-03.json"),
+                os.path.join(tmp, "2026-12-03.json"))
+os.makedirs(os.path.join(tmp, "reports"), exist_ok=True)
+shutil.copyfile(published_path, os.path.join(tmp, "reports", "2026-12-03.json"))
+build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("reviewed report is rendered",
+      "Tyler Mcguire | MF DOOM University won all three motos" in page)
+check("report sections are rendered",
+      "<h3>Moto 1</h3>" in page and "<h3>The 125</h3>" in page)
+check("editor report is attributed to the log",
+      "Written from the checkpoint log" in page and "story written by" not in page)
+check("key moments render for every race", page.count('class="key-moments"') == 4,
+      page.count('class="key-moments"'))
+check("key moments sit above the full log",
+      page.index('class="key-moments"') < page.index('class="race-log"'))
+index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
+check("index teases the reviewed report", "written from the checkpoint log" in index)
 
 # 13a. The recap writer itself, on synthetic events.
 def sample_row(pos, name, best=None, gap=0, penalty=0, uid=None):
@@ -1692,6 +1796,60 @@ check("week page carries a race log for every race",
 check("race log shows a checkpoint pass",
       "7.476 to 10.445" in page_with_charts
       and "passed Daisy Baker | Spitfire" in page_with_charts)
+check("race log names the lap being raced",
+      '<span class="rl-when">lap 2</span> Daisy Baker | Spitfire passed Kyle Jensen for 3rd.'
+      in page_with_charts)
+
+moto_moments = build.key_moments(event()["motos"][0])
+check("key moments name the holeshot",
+      "<strong>Zach N x SpitFire</strong> took the holeshot." in moto_moments)
+check("key moments name the lead change",
+      "Tyler Mcguire | MF DOOM University took the lead on the opening lap at 10.445."
+      in moto_moments)
+check("key moments name the biggest mover", "Andy Hack came from 12th to 6th." in moto_moments)
+check("key moments name the longest off",
+      "ThisGuy95 went off for 22.5s on the opening lap." in moto_moments)
+check("key moments are deterministic",
+      moto_moments == build.key_moments(event()["motos"][0]))
+check("a race without a replay has no key moments",
+      build.key_moments(lap_moto("Moto 1", [lap_row(1, "Ace", [100000, 200000])], 2)) == "")
+check("key moments put a penalised leader second",
+      "crossed the line first, but a 7.1s penalty gave the win to Jcraig."
+      in build.key_moments(event()["fun_race"]))
+check("a lost lap is not called a long off",
+      "726.3s" not in build.key_moments(event_for("2026-11-19")["fun_race"]))
+check("a long lead-change list is compressed",
+      "The lead changed hands eight times; the last two were"
+      in build.key_moments(event_for("2026-11-12")["fun_race"]))
+page_1119 = build.render_event(event_for("2026-11-19"))
+check("a lost lap is not printed as a continuous off",
+      "no checkpoint until 12:51.296" in page_1119
+      and "went off the track to 12:51.296" not in page_1119)
+check("the digest does not claim a lost lap as one off",
+      "no checkpoint until 12:51.296"
+      in report.play_by_play(event_for("2026-11-19"))
+      and "went off the track to 12:51.296"
+      not in report.play_by_play(event_for("2026-11-19")))
+check("a penalty win names the winner",
+      "Doug Bauer | GWR won with a 4.9s penalty."
+      in build.key_moments(event_for("2026-11-19")["fun_race"]))
+
+for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
+    proven = json.load(open(data_path, encoding="utf-8"))
+    problems = []
+    for race in proven["motos"] + ([proven["fun_race"]] if proven.get("fun_race") else []):
+        html = build.key_moments(race)
+        for seconds in re.findall(r"went off for ([\d.]+)s", html):
+            if float(seconds) > recap.MAX_OFF_SECONDS:
+                problems.append(f"{race['label']} claims a {seconds}s off")
+        if html.count("<li>") > 6:
+            problems.append(f"{race['label']} has {html.count('<li>')} items")
+        for item in re.findall(r"<li>(.*?)</li>", html):
+            words = len(re.sub(r"<[^>]+>", "", item).split())
+            if words > 60:
+                problems.append(f"{race['label']} has a {words}-word item")
+    check(f"key moments stay plausible and short ({os.path.basename(data_path)})",
+          not problems, problems)
 
 for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
     proven = json.load(open(data_path, encoding="utf-8"))

@@ -43,7 +43,7 @@ import llm
 import recap
 
 MIN_WORDS = 80
-MAX_WORDS = 700
+MAX_WORDS = 1400
 OFF_VALUES = frozenset({"0", "off", "false", "no"})
 
 SYSTEM_PROMPT = """You write the race report for a weekly motocross series run
@@ -237,8 +237,9 @@ def _play_notes(label: str, race: dict) -> list[str]:
     if len(selected) < len(events):
         lines.append("Other passes and offs are omitted; do not assume they did not happen.")
     for event in selected:
-        lap = event.get("lap") or 0
-        when = "the opening lap" if lap <= 0 else f"lap {lap}"
+        when = recap.stage_name(
+            event.get("lap") or 0, race.get("laps") or 0
+        )
         if event.get("type") == "pass":
             others = " and ".join(_one_line(name) for name in event["others"])
             from_ms = event.get("from_ms")
@@ -252,11 +253,12 @@ def _play_notes(label: str, race: dict) -> list[str]:
                 f"{others} for {_place(event.get('pos'))}."
             )
         elif event.get("type") == "off":
-            until = (
-                f" to {_time(event['until_ms'])}"
-                if event.get("until_ms") is not None
-                else ""
-            )
+            until = ""
+            if event.get("until_ms") is not None:
+                if recap.off_seconds(event) is None:
+                    until = f"; no checkpoint until {_time(event['until_ms'])}"
+                else:
+                    until = f" to {_time(event['until_ms'])}"
             lines.append(
                 f"{_time(event['ms'])} ({when}): {_one_line(event['rider'])} went off "
                 f"the track{until}."
@@ -692,7 +694,7 @@ def check(text: str, event: dict | None = None) -> str:
         return f"was only {words} words"
     if words > MAX_WORDS:
         return f"was {words} words, longer than a report should be"
-    if text.count("\n\n") > 8:
+    if text.count("\n\n") > 24:
         return "had too many paragraphs"
     return _fact_problem(text, event)
 
@@ -800,17 +802,33 @@ def main(argv: list[str] | None = None) -> int:
     # the request budget on.
     pending: list[tuple[dict, Path]] = []
     current = 0
+    held = 0
     for _path, event in events:
         slug = event["slug"]
         target = data_dir / "reports" / f"{slug}.json"
         if not args.force:
             existing = read_report(target)
-            if (
+            fresh = (
                 existing
                 and existing.get("source_hash") == source_hash(event)
                 and isinstance(existing.get("text"), str)
                 and not check(existing["text"], event)
-            ):
+            )
+            if existing and existing.get("reviewed") is True:
+                # A person approved this text.  Changing the results must not
+                # silently replace it with an unreviewed draft; leave the file
+                # for another review, and let --force ask for a new draft.
+                if fresh:
+                    print(f"  = {slug}: report is current", file=sys.stderr)
+                    current += 1
+                else:
+                    print(
+                        f"  ! {slug}: reviewed report is stale; leaving it for review",
+                        file=sys.stderr,
+                    )
+                    held += 1
+                continue
+            if fresh:
                 print(f"  = {slug}: report is current", file=sys.stderr)
                 current += 1
                 continue
@@ -851,7 +869,8 @@ def main(argv: list[str] | None = None) -> int:
         written += 1
         print(f"  + {slug}: {len(text.split())} words", file=sys.stderr)
 
-    print(f"{written} report(s) written, {current} already current.")
+    tail = f", {held} reviewed report(s) left for review" if held else ""
+    print(f"{written} report(s) written, {current} already current{tail}.")
     return 0
 
 

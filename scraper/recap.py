@@ -36,6 +36,30 @@ def _times(value: int) -> str:
     return f"{_count(value)} times"
 
 
+def times_word(value: int) -> str:
+    """'once', 'twice', 'seven times' for prose outside this module."""
+    return _times(value)
+
+
+MAX_OFF_SECONDS = 120.0
+
+
+def off_seconds(event: dict) -> float | None:
+    """A single off-track excursion, or None for a lost lap or disconnect.
+
+    The next checkpoint after an off can be a lap or more away when a rider
+    loses the bike or drops out.  That gap is not one long excursion, so the
+    page and the model digest leave it to the full log rather than claiming it.
+    """
+    until = event.get("until_ms")
+    if until is None:
+        return None
+    seconds = (until - (event.get("ms") or 0)) / 1000
+    if seconds <= 0 or seconds > MAX_OFF_SECONDS:
+        return None
+    return seconds
+
+
 def _ordinal(value: int) -> str:
     if 10 <= value % 100 <= 20:
         suffix = "th"
@@ -299,6 +323,20 @@ def _lap_name(lap: int, laps: int) -> str:
     if laps and lap >= laps:
         return "the final lap"
     return f"lap {lap}"
+
+
+def stage_name(completed: int, laps: int) -> str:
+    """The lap a checkpoint move happened on.
+
+    ``play_by_play`` counts completed laps: 0 is the opening lap, 1 is the
+    second lap, and the finish-line crossing is the last lap.  Naming the
+    stage from that count keeps the log from calling the second lap the first.
+    """
+    if completed <= 0:
+        return "the opening lap"
+    if laps and completed >= laps:
+        return "the final lap"
+    return f"lap {completed + 1}"
 
 
 def _penalty_text(ms: int) -> str:
