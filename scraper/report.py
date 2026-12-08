@@ -40,6 +40,7 @@ from pathlib import Path
 
 import censor
 import llm
+import recap
 
 MIN_WORDS = 80
 MAX_WORDS = 700
@@ -281,7 +282,210 @@ def tidy(text: str) -> str:
     return censor.clean(text).strip()
 
 
-def check(text: str) -> str:
+def _riders(event: dict) -> list[str]:
+    return [
+        row["name"]
+        for row in event.get("overall") or []
+        if row.get("name")
+    ]
+
+
+def _penalties(event: dict) -> dict[str, list[float]]:
+    found: dict[str, list[float]] = {}
+    for moto in event.get("motos") or []:
+        for row in moto.get("results") or []:
+            if (row.get("penalty_ms") or 0) >= 100:
+                found.setdefault(row["name"], []).append(row["penalty_ms"] / 1000)
+    return found
+
+
+def _sentences(text: str) -> list[str]:
+    return [
+        part.strip()
+        for part in re.split(r"(?<=[.?])\s+", text)
+        if part.strip()
+    ]
+
+
+def _aliases(event: dict) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    for name in _riders(event):
+        base = name.split("|")[0].strip()
+        forms = {name, base}
+        tokens = base.split()
+        if len(tokens) > 1:
+            forms.add(tokens[0])
+            forms.add(tokens[-1])
+        elif tokens:
+            forms.add(tokens[0])
+        found[name] = sorted(
+            (form for form in forms if len(form) > 2), key=len, reverse=True
+        )
+    return found
+
+
+def _mentions(sentence: str, aliases: dict[str, list[str]]) -> list[tuple[int, str]]:
+    found: list[tuple[int, str]] = []
+    for name, forms in aliases.items():
+        for form in forms:
+            match = re.search(rf"\b{re.escape(form)}\b", sentence)
+            if match:
+                found.append((match.start(), name))
+                break
+    return found
+
+
+def _closest(sentence: str, index: int, aliases: dict[str, list[str]]) -> str:
+    """The rider a claim is about: the nearest name, preferring one before it."""
+    best: tuple[int, str] | None = None
+    for name, forms in aliases.items():
+        for form in forms:
+            for match in re.finditer(rf"\b{re.escape(form)}\b", sentence):
+                distance = index - match.start()
+                if distance < 0:
+                    distance = -distance + 40
+                if best is None or distance < best[0]:
+                    best = (distance, name)
+    return best[1] if best else ""
+
+
+def _motos(event: dict) -> list[dict]:
+    motos = list(event.get("motos") or [])
+    fun = event.get("fun_race")
+    if fun:
+        motos.append(fun)
+    return motos
+
+
+def _led_in(moto: dict, name: str, strict_start: bool) -> bool:
+    pb = moto.get("play_by_play") or {}
+    if strict_start:
+        start = pb.get("start") or []
+        if not start or start[0] != name:
+            return False
+        return not any(
+            event.get("type") == "pass"
+            and event.get("pos") == 1
+            and event.get("rider") != name
+            for event in pb.get("events") or []
+        )
+    chart = recap.running_order(moto)
+    if not chart:
+        return False
+    return all(order and order[0].get("name") == name for order in chart)
+
+
+def _led_claim(event: dict, name: str, phrase: str, near: str) -> bool:
+    label = re.search(r"Moto\s+(\d+)", near, re.I)
+    motos = _motos(event)
+    if label:
+        index = int(label.group(1)) - 1
+        if index < 0 or index >= len(motos):
+            return False
+        motos = [motos[index]]
+    strict = any(
+        word in phrase.lower()
+        for word in ("start to finish", "throughout", "wire to wire")
+    )
+    return any(_led_in(moto, name, strict) for moto in motos)
+
+
+def _fact_problem(text: str, event: dict | None) -> str:
+    """Catch the claims the tables can disprove, before they are published.
+
+    This is deliberately narrow: a penalty amount, a position sum, a
+    start-to-finish lead, a podium run, a last place, or a championship.  A
+    false claim here is worse than no model report, so anything it flags is
+    left for another attempt.
+    """
+    if not event:
+        return ""
+    aliases = _aliases(event)
+    if not aliases:
+        return ""
+    if re.search(r"\b(championship|title)\b", text, re.I):
+        return "called the weekly result a championship or title"
+
+    penalties = _penalties(event)
+    motos = event.get("motos") or []
+    totals = {
+        row["name"]: row.get("total")
+        for row in event.get("overall") or []
+        if row.get("name")
+    }
+    positions = {
+        row["name"]: row.get("moto_positions") or []
+        for row in event.get("overall") or []
+        if row.get("name")
+    }
+    fields = [len(moto.get("results") or []) for moto in _motos(event)]
+
+    for sentence in _sentences(text):
+        low = sentence.lower()
+        for match in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s\b|seconds?\b)", sentence):
+            if "penalt" not in low:
+                continue
+            name = _closest(sentence, match.start(), aliases)
+            if name and not any(
+                abs(float(match.group(1)) - value) <= 0.05
+                for value in penalties.get(name, [])
+            ):
+                return f"gave {name} a {match.group(0)} penalty the results do not list"
+
+        if "penalt" in low:
+            for phrase in ("all three motos", "every moto"):
+                if phrase not in low:
+                    continue
+                name = _closest(sentence, low.index(phrase), aliases)
+                if not name:
+                    continue
+                count = sum(
+                    1
+                    for moto in motos
+                    if any(
+                        row["name"] == name and (row.get("penalty_ms") or 0) >= 100
+                        for row in moto.get("results") or []
+                    )
+                )
+                if count < len(motos):
+                    return f"said {name} was penalised in all three motos when the results do not show it"
+
+        for phrase in ("from start to finish", "start to finish", "throughout", "every lap", "wire to wire"):
+            if phrase not in low:
+                continue
+            name = _closest(sentence, low.index(phrase), aliases)
+            if name and not _led_claim(event, name, phrase, sentence):
+                return f"said {name} led {phrase} when the checkpoints do not show it"
+
+        for match in re.finditer(r"position sum of (\d+)", sentence, re.I):
+            amount = int(match.group(1))
+            mentioned = [name for _, name in _mentions(sentence, aliases)]
+            if mentioned and any(totals.get(name) != amount for name in mentioned):
+                return f"gave a position sum of {amount} to riders the results do not support"
+
+        for match in re.finditer(r"first (two|three) motos", sentence, re.I):
+            if "podium" not in low:
+                continue
+            count = 2 if match.group(1).lower() == "two" else 3
+            name = _closest(sentence, low.index("podium"), aliases)
+            if not name:
+                continue
+            places = positions.get(name) or []
+            if len(places) < count or any(place > 3 for place in places[:count]):
+                return f"said {name} had podium finishes the results do not show"
+
+        for match in re.finditer(r"last in (?:all three|every) (?:main )?motos?", sentence, re.I):
+            for _, name in _mentions(sentence, aliases):
+                places = positions.get(name) or []
+                if len(places) < len(fields) or any(
+                    place != field for place, field in zip(places, fields)
+                ):
+                    return f"said {name} finished last in every moto when the results show otherwise"
+
+    return ""
+
+
+def check(text: str, event: dict | None = None) -> str:
     """Return why ``text`` is not publishable, or an empty string."""
     words = len(text.split())
     if not text:
@@ -292,7 +496,7 @@ def check(text: str) -> str:
         return f"was {words} words, longer than a report should be"
     if text.count("\n\n") > 8:
         return "had too many paragraphs"
-    return ""
+    return _fact_problem(text, event)
 
 
 def generate(event: dict, cfg: tuple[str, str, str]) -> str:
@@ -406,7 +610,7 @@ def main(argv: list[str] | None = None) -> int:
                 existing
                 and existing.get("source_hash") == source_hash(event)
                 and isinstance(existing.get("text"), str)
-                and not check(existing["text"])
+                and not check(existing["text"], event)
             ):
                 print(f"  = {slug}: report is current", file=sys.stderr)
                 current += 1
@@ -428,7 +632,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             continue
 
-        problem = check(text)
+        problem = check(text, event)
         if problem:
             print(f"::warning::No report for {slug}: the answer {problem}.", file=sys.stderr)
             continue

@@ -99,6 +99,10 @@ def event():
     return json.load(open(os.path.join(ROOT, "data", "2026-12-03.json"), encoding="utf-8"))
 
 
+def event_for(slug):
+    return json.load(open(os.path.join(ROOT, "data", f"{slug}.json"), encoding="utf-8"))
+
+
 # 1. The digest carries the facts and nothing huge.
 digest = report.digest(event())
 check("digest names the track", "StarryPinesMx" in digest)
@@ -155,6 +159,28 @@ check("empty rejected", report.check("") != "")
 check("short rejected", report.check("Too short.") != "")
 check("long rejected", report.check("word " * 900) != "")
 check("good accepted", report.check(REPLY) == "", report.check(REPLY))
+check("good accepted with results", report.check(REPLY, event()) == "",
+      report.check(REPLY, event()))
+check("fabricated penalty rejected",
+      report.check(REPLY + " Tyler Mcguire carried a 5.0s penalty.", event()) != "")
+check("real penalty accepted",
+      report.check(REPLY + " EthanW carried a 5.0s penalty.", event()) == "")
+check("fabricated podium rejected",
+      report.check(REPLY + " Daisy Baker had podium finishes in the first two motos.",
+                   event()) != "")
+check("fabricated lead rejected",
+      report.check(REPLY + " Tyler Mcguire led from start to finish in Moto 2.",
+                   event()) != "")
+check("fabricated position sum rejected",
+      report.check(REPLY + " JAMMER and PizzaChet each had a position sum of 21.",
+                   event_for("2026-11-12")) != "")
+check("championship rejected",
+      report.check(REPLY + " It decided the championship.", event()) != "")
+for slug in ("2026-12-03", "2026-11-12"):
+    stored = json.load(open(os.path.join(ROOT, "data", "reports", f"{slug}.json"),
+                            encoding="utf-8"))
+    check(f"bad stored report rejected ({slug})",
+          report.check(stored["text"], event_for(slug)) != "")
 
 # 3. Clean-up masks and keeps the name.
 tidy = report.tidy("```text\n" + REPLY + "\n```")

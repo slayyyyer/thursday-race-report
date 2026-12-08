@@ -184,9 +184,11 @@ py -3 scraper/report.py --dry-run            # print it, write nothing
 ```
 
 A model report is rewritten only when its week's results change (the file stores a hash of
-the event), so a normal run makes no requests. A stored report whose hash no longer matches
-is skipped when the site is built, so fresh tables never sit beside stale prose; that week
-falls back to the generated summary until the next model pass. Without a key, or if the
+the event), so a normal run makes no requests. A stored report whose hash no longer matches,
+or whose prose makes a claim the tables disprove (a penalty amount, position sum, podium,
+start-to-finish lead, last place, or a championship), is skipped when the site is built, so
+fresh tables never sit beside bad prose; that week falls back to the generated summary
+until the next model pass. Without a key, or if the
 model fails, a week with no stored report keeps the summary written from the results and
 the run stays green. A model report is
 labelled with the model's name, and the tables beside it are the source of truth. The index

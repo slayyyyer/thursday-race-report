@@ -14,6 +14,7 @@ from typing import NamedTuple
 
 import censor
 import recap
+from report import check as report_check
 from report import source_hash as report_hash
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -789,11 +790,13 @@ def main() -> int:
         report = found.get(event["slug"])
         if report is None:
             continue
-        if report.get("source_hash") != report_hash(event):
-            # The results changed after this report was written.  Do not put
-            # stale prose beside fresh tables: wait for the next model pass.
+        problem = report_check(report.get("text", ""), event)
+        if report.get("source_hash") != report_hash(event) or problem:
+            # The results changed, or the prose makes a claim they disprove.
+            # Do not put bad prose beside fresh tables: wait for another pass.
+            reason = problem or "the results changed"
             print(
-                f"Skipping stale report for {event['slug']} (the results changed).",
+                f"Skipping report for {event['slug']}: {reason}.",
                 file=sys.stderr,
             )
             continue
