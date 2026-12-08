@@ -10,6 +10,7 @@ import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 import censor
 import recap
@@ -260,6 +261,227 @@ def lap_grid(rows: list[dict]) -> str:
     </details>"""
 
 
+# --------------------------------------------------------------------------- #
+# Lap chart
+# --------------------------------------------------------------------------- #
+
+CHART_W = 620
+CHART_H = 336
+CHART_LEFT = 30
+CHART_RIGHT = 30
+CHART_TOP = 16
+CHART_BOTTOM = 26
+
+
+def _chart_x(lap: int, laps: int) -> float:
+    """Horizontal position of a lap checkpoint."""
+    span = CHART_W - CHART_LEFT - CHART_RIGHT
+    return CHART_LEFT + (lap - 1) * span / (laps - 1)
+
+
+def _chart_y(place: int, field: int) -> float:
+    """Vertical position of a place: first is at the top."""
+    span = CHART_H - CHART_TOP - CHART_BOTTOM
+    return CHART_TOP + (place - 1) * span / (field - 1)
+
+
+def _chart_id(label: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", (label or "").lower()).strip("-")
+    return f"chart-{slug or 'moto'}"
+
+
+def _chart_tone(place: int) -> str:
+    """The style suffix: podium places keep their medal, the rest are muted."""
+    return f"p{place}" if place <= 3 else "rest"
+
+
+def _chart_runs(points: list[tuple[int, int]]) -> list[list[tuple[int, int]]]:
+    """Split a rider's checkpoints wherever a lap has no crossing."""
+    runs: list[list[tuple[int, int]]] = []
+    for lap, place in points:
+        if runs and lap == runs[-1][-1][0] + 1:
+            runs[-1].append((lap, place))
+        else:
+            runs.append([(lap, place)])
+    return runs
+
+
+def _chart_number(row: dict) -> str:
+    """'#38 ' for a rider with a number, nothing for one without."""
+    return f"#{row['number']} " if row.get("number") else ""
+
+
+def _chart_title(row: dict, points: list[tuple[int, int]]) -> str:
+    places = ", ".join(f"lap {lap} P{place}" for lap, place in points)
+    return (
+        f"{_chart_number(row)}{row['name']}: {places}; "
+        f"finished P{row.get('pos')}."
+    )
+
+
+def _chart_dot(x: float, y: float, tone: str, title: str = "") -> str:
+    """One checkpoint dot, with a tooltip only where the line cannot carry one."""
+    note = f"<title>{title}</title>" if title else ""
+    return (
+        f'<circle class="dot {tone}" cx="{x:.1f}" cy="{y:.1f}" r="2.4">'
+        f"{note}</circle>"
+    )
+
+
+class ChartData(NamedTuple):
+    """What a chart is drawn from: the rows, the lap count and every line."""
+
+    rows: list[dict]
+    laps: int
+    field: int
+    tracks: list[tuple[dict, list[tuple[int, int]]]]
+
+
+def _chart_data(moto: dict) -> ChartData | None:
+    """The rows, laps and lines a chart draws from, or None for no chart.
+
+    One lap, one rider, or a moto whose results carry no lap crossing cannot
+    show a running order.  This is the one place that decides, so the page and
+    the archive test cannot disagree about a week with no chart.
+    """
+    rows = [row for row in moto.get("results") or [] if row.get("pos")]
+    laps = moto.get("laps") or 0
+    order = recap.running_order(moto) if laps > 1 else []
+    if len(rows) < 2 or not any(order):
+        return None
+    field = max(row["pos"] for row in rows)
+    if field < 2:
+        return None
+
+    places = recap.lap_ranks(order)
+    tracks = []
+    for row in sorted(rows, key=lambda item: item["pos"]):
+        points = [
+            (lap, rank[row["pos"]])
+            for lap, rank in enumerate(places, 1)
+            if row["pos"] in rank
+        ]
+        if points:
+            tracks.append((row, points))
+    if not tracks:
+        return None
+    return ChartData(rows, laps, field, tracks)
+
+
+def position_chart(moto: dict) -> str:
+    """An inline SVG of the running order at the end of every lap.
+
+    Drawn from ``lap_cum``, the crossings the report itself reads, and ranked
+    by the same helper, so the chart and the prose cannot disagree.  A rider
+    with no crossing for a lap is not plotted there: the line breaks rather
+    than claiming a place, and a rider who never crossed one has no line.
+    """
+    data = _chart_data(moto)
+    if data is None:
+        return ""
+    rows, laps, field, tracks = data
+
+    left, right = CHART_LEFT, CHART_W - CHART_RIGHT
+    top, bottom = CHART_TOP, CHART_H - CHART_BOTTOM
+
+    grid, axis = [], []
+    for lap in range(1, laps + 1):
+        x = _chart_x(lap, laps)
+        grid.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{bottom}" />')
+        axis.append(
+            f'<text class="axis-x" x="{x:.1f}" y="{bottom + 16}" '
+            f'text-anchor="middle">{lap}</text>'
+        )
+    for place in range(1, field + 1):
+        y = _chart_y(place, field)
+        grid.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" />')
+        axis.append(
+            f'<text class="axis-y" x="{left - 8}" y="{y:.1f}" dy=".35em" '
+            f'text-anchor="end">{place}</text>'
+        )
+        # Repeated at the right edge, so the scale stays visible when a narrow
+        # screen scrolls the later laps into view.
+        axis.append(
+            f'<text class="axis-y right" x="{right + 8}" y="{y:.1f}" dy=".35em" '
+            f'text-anchor="start">{place}</text>'
+        )
+
+    lines, dots = [], []
+    # Slowest first, so the leaders are drawn on top of the rest.
+    for row, points in sorted(tracks, key=lambda item: item[0]["pos"], reverse=True):
+        place = row["pos"]
+        tone = _chart_tone(place)
+        title = esc(_chart_title(row, points))
+        for run in _chart_runs(points):
+            pairs = [
+                (_chart_x(lap, laps), _chart_y(spot, field)) for lap, spot in run
+            ]
+            if len(pairs) == 1:
+                dots.append(_chart_dot(*pairs[0], tone, title))
+                continue
+            coords = " ".join(f"{x:.1f},{y:.1f}" for x, y in pairs)
+            lines.append(
+                f'<polyline class="line {tone}" points="{coords}">'
+                f"<title>{title}</title></polyline>"
+            )
+            if place <= 3:
+                for x, y in pairs:
+                    dots.append(_chart_dot(x, y, tone))
+        # A line that stops mid-race is marked where it stops, so a dropout
+        # reads as a rider leaving the chart rather than a line fading out.
+        if place > 3 and len(points) > 1:
+            lap, spot = points[-1]
+            dots.append(
+                _chart_dot(_chart_x(lap, laps), _chart_y(spot, field), tone)
+            )
+
+    key = []
+    for row, points in tracks[:3]:
+        place = row["pos"]
+        road = points[-1][1]
+        where = "on the road" if row.get("laps") == laps else "at their last lap"
+        moved = (
+            f'<span class="key-road">P{road} {where}</span>'
+            if road != place
+            else ""
+        )
+        key.append(
+            f'<li><span class="key-swatch {_chart_tone(place)}"></span>'
+            f'<span class="key-pos">P{place}</span>'
+            f"{esc(_chart_number(row))}{esc(row['name'])}{moved}</li>"
+        )
+    if len(tracks) > 3:
+        key.append('<li><span class="key-swatch rest"></span>every other rider</li>')
+
+    label = moto.get("label") or "Moto"
+    anchor = _chart_id(label)
+    summary = (
+        f"{label}: the running order at the end of each of {laps} laps, "
+        f"{len(rows)} riders. Position 1 is at the top. A line stops where a "
+        "rider has no lap crossing, and a rider with none is not drawn."
+    )
+    return f"""<figure class="chart">
+      <figcaption class="chart-head">
+        <h3>Position by lap</h3>
+        <span class="hint">track order at the end of every lap, before penalties</span>
+      </figcaption>
+      <div class="chart-scroll" tabindex="0" role="group"
+           aria-label="{esc(label)} position by lap">
+        <svg class="lap-chart" viewBox="0 0 {CHART_W} {CHART_H}" role="img"
+             aria-labelledby="{anchor}-title">
+          <title id="{anchor}-title">{esc(label)} running order by lap</title>
+          <desc>{esc(summary)}</desc>
+          <g class="grid">{"".join(grid)}</g>
+          <g class="axis">{"".join(axis)}</g>
+          <g class="lines">{"".join(lines)}</g>
+          <g class="dots">{"".join(dots)}</g>
+        </svg>
+      </div>
+      <p class="chart-hint">Scroll the chart sideways to see every lap.</p>
+      <ul class="chart-key">{"".join(key)}</ul>
+    </figure>"""
+
+
 def moto_reports(event: dict) -> str:
     """The forum-style moto sections: a lead and a note for every rider."""
     sections = recap.moto_sections(event)
@@ -310,6 +532,7 @@ def moto_section(moto: dict) -> str:
       </div>
       {winner_line}
       {moto_table(rows)}
+      {position_chart(moto)}
       <div class="moto-extras">
         <div>
           <h3>Fastest laps</h3>
@@ -387,6 +610,7 @@ def render_event(event: dict, report: dict | None = None) -> str:
       <p class="note">The all-125 race that closes out the night. It is what the
         scraper looks for to find the three motos before it.</p>
       {moto_table(fun_results)}
+      {position_chart(fun)}
       {lap_grid(fun_results)}
       {fun_source}
     </details>"""

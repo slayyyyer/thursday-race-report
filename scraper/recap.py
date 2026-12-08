@@ -149,7 +149,7 @@ def _motos(event: dict) -> list[dict]:
 # Lap by lap
 # --------------------------------------------------------------------------- #
 
-def _chart(moto: dict) -> list[list[dict]]:
+def running_order(moto: dict) -> list[list[dict]]:
     """The order riders ran at the end of every lap.
 
     ``lap_cum`` is elapsed race time at each lap crossing, cut laps included,
@@ -191,7 +191,8 @@ def _clean_move(event: dict) -> bool:
     )
 
 
-def _ranks(chart: list[list[dict]]) -> list[dict[int, int]]:
+def lap_ranks(chart: list[list[dict]]) -> list[dict[int, int]]:
+    """Where each rider ran on every lap, keyed by results position."""
     return [
         {row.get("pos"): place for place, row in enumerate(order, start=1)}
         for order in chart
@@ -245,8 +246,8 @@ def _moves(chart: list[list[dict]], ranks: list[dict[int, int]]) -> dict[int, li
 
 
 def _shape(moto: dict) -> dict:
-    chart = _chart(moto)
-    ranks = _ranks(chart)
+    chart = running_order(moto)
+    ranks = lap_ranks(chart)
     return {
         "ranks": ranks,
         "runs": _runs(chart),

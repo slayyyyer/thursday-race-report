@@ -5,8 +5,8 @@ Automatically published results for the Thursday night **Track of the Week** rac
 
 A GitHub Actions workflow runs every Friday morning, scrapes the week's races from
 <https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/>, and publishes a
-static site to GitHub Pages: a written race report, overall standings, each moto, fastest
-laps, every lap time and the all-125 race.
+static site to GitHub Pages: a written race report, a lap-by-lap position chart for every
+race, overall standings, each moto, fastest laps, every lap time and the all-125 race.
 
 ## How the event is found
 
@@ -112,6 +112,9 @@ writes only to temp directories. Nothing outside the repo is needed except the n
 the live scrape at the end of `test_censor.py`; that part is skipped when the host cannot be
 reached, or always with `LIVE_SCRAPE=0` (`61` checks instead of `69`).
 
+The workflow runs all three before the scrape step, with `LIVE_SCRAPE=0`, so a failing check
+stops the run before anything is published or a model request is spent.
+
 ## Where the numbers come from
 
 Each race page embeds a `resultslines` array that the site's own `racestats.js` decodes in the
@@ -125,6 +128,12 @@ cut laps included. It is not a lap time and is not shown as one. The report sort
 rebuild the running order at the end of every lap, which is how it knows moves, passes,
 lead changes and laps led. A rider with no crossing for a lap is left out of that lap's
 order, so a rider dropping out never looks like a rider being passed.
+
+Every moto and the all-125 race draw that same order as an inline SVG: one line per rider, a
+point at the end of every lap, position 1 at the top. A line breaks where a rider has no
+crossing and a rider with none is not drawn, so a dropout is never drawn as a pass; the
+chart is track order before penalties, like the prose beside it. The legend names the top
+three, and the title on each line carries that rider's place at every lap and their finish.
 
 Checked against the server's own decoder: `racestats.js` was run over all 16 race pages behind
 the archived events, and its positions, total times, laps completed and best laps match this

@@ -53,6 +53,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run tests
+        # Offline checks for the reports, the word list and the censor cache.
+        # They run before the scrape so a broken build never publishes, and
+        # before the model passes spend a request.
+        env:
+          LIVE_SCRAPE: "0"
+        run: |
+          python tests/test_report.py
+          python tests/test_censor.py
+          python tests/test_rules.py
+
       - name: Scrape results
         env:
           WEEKS: ${{ inputs.weeks || '2' }}

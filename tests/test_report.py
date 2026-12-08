@@ -70,6 +70,8 @@ def configure(key=None, base=None, model=None):
         os.environ["LLM_BASE_URL"] = base
     if model:
         os.environ["LLM_MODEL"] = model
+    # These checks are offline: the optional model censor must not reach out.
+    os.environ["CENSOR_LLM"] = "0"
     llm_censor_reset()
 
 
@@ -1104,7 +1106,7 @@ def pass_problems(ev):
             problems.append(f"{moto['label']} lead start")
         elif not lead[winner_end:].startswith((".", ", ")):
             problems.append(f"{moto['label']} lead punctuation")
-        chart = recap._chart(moto)
+        chart = recap.running_order(moto)
         complete = (
             len(chart) == laps
             and all(chart)
@@ -1274,7 +1276,7 @@ def pass_problems(ev):
     clean_led = {}
     total_laps = 0
     for moto in ev["motos"]:
-        chart = recap._chart(moto)
+        chart = recap.running_order(moto)
         for lap, order in enumerate(chart, 1):
             if not order:
                 continue
@@ -1397,6 +1399,173 @@ try:
 finally:
     server.shutdown()
     server.server_close()
+
+# 13a5. The inline position chart, drawn from the same lap chart.
+chart_moto = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000, 300000]),
+    lap_row(2, "Bo", [101000, 199000, 301000]),
+    lap_row(3, "Cy", [102000, 202000, 303000]),
+], 3)
+chart_svg = build.position_chart(chart_moto)
+check("chart is a figure",
+      chart_svg.startswith('<figure class="chart">') and chart_svg.endswith("</figure>"),
+      chart_svg[:80])
+check("chart is one svg", chart_svg.count("<svg") == 1 and chart_svg.count("</svg>") == 1)
+check("chart draws a line per rider", chart_svg.count("<polyline") == 3,
+      chart_svg.count("<polyline"))
+check("chart colours the winner", chart_svg.count('class="line p1"') == 1)
+check("chart colours the runner-up", chart_svg.count('class="line p2"') == 1)
+check("chart numbers every lap", chart_svg.count('class="axis-x"') == 3,
+      chart_svg.count('class="axis-x"'))
+check("chart numbers every position on both edges",
+      chart_svg.count('class="axis-y') == 6, chart_svg.count('class="axis-y'))
+check("chart describes itself",
+      "running order by lap" in chart_svg and "Position 1 is at the top" in chart_svg)
+check("a clean chart carries no road note",
+      "on the road" not in chart_svg and "key-road" not in chart_svg,
+      chart_svg[:200])
+check("chart is deterministic", chart_svg == build.position_chart(chart_moto))
+
+
+def chart_points(name):
+    match = re.search(
+        rf'<polyline class="line p\d+" points="([^"]+)">'
+        rf"<title>#\d+ {re.escape(name)}:",
+        chart_svg,
+    )
+    if not match:
+        return []
+    return [
+        tuple(float(value) for value in pair.split(","))
+        for pair in match.group(1).split()
+    ]
+
+
+ace_points = chart_points("Ace")
+check("chart plots every lap", len(ace_points) == 3, ace_points)
+check("chart runs left to right",
+      len(ace_points) == 3
+      and all(a[0] < b[0] for a, b in zip(ace_points, ace_points[1:])),
+      ace_points)
+check("chart starts at the first lap",
+      bool(ace_points) and ace_points[0][0] == build.CHART_LEFT, ace_points)
+check("chart ends at the final lap",
+      bool(ace_points) and ace_points[-1][0] == build.CHART_W - build.CHART_RIGHT,
+      ace_points)
+check("chart puts the leader at the top",
+      bool(ace_points) and ace_points[0][1] == build.CHART_TOP, ace_points)
+check("chart drops the leader and brings them back",
+      len(ace_points) == 3 and ace_points[0][1] == ace_points[2][1] < ace_points[1][1],
+      ace_points)
+
+gapped = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000, 300000]),
+    lap_row(2, "Bo", [101000, 201000, 301000]),
+    lap_row(3, "Cy", [102000, 202000, 302000]),
+], 3)
+gapped["results"][2]["lap_cum"] = [[1, 102000], [3, 302000]]
+gapped_svg = build.position_chart(gapped)
+check("a missing lap breaks the line", gapped_svg.count("<polyline") == 2,
+      gapped_svg.count("<polyline"))
+check("a missing lap keeps both crossings", gapped_svg.count('class="dot p3"') == 2,
+      gapped_svg.count('class="dot p3"'))
+
+penalty_chart = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000]),
+    lap_row(2, "Bo", [99000, 199000], penalty=5000),
+], 2)
+penalty_svg = build.position_chart(penalty_chart)
+penalty_line = re.search(r'<polyline class="line p1" points="([^"]+)">', penalty_svg)
+penalty_last = (
+    tuple(float(value) for value in penalty_line.group(1).split()[-1].split(","))
+    if penalty_line
+    else None
+)
+check("chart admits a penalty moved the winner down the road",
+      "P2 on the road" in penalty_svg and "key-road" in penalty_svg,
+      penalty_svg[:300])
+check("chart keeps the road leader on the top row",
+      penalty_last is not None and penalty_last[1] == build.CHART_H - build.CHART_BOTTOM,
+      penalty_last)
+
+stopped_chart = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000, 300000]),
+    lap_row(2, "Bo", [101000, 201000, 301000]),
+    lap_row(3, "Cy", [99000]),
+], 3)
+stopped_svg = build.position_chart(stopped_chart)
+check("chart explains a top-three rider who stopped early",
+      "P1 at their last lap" in stopped_svg and "key-road" in stopped_svg,
+      stopped_svg[:300])
+
+dropout_chart = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000, 300000]),
+    lap_row(2, "Bo", [101000, 201000, 301000]),
+    lap_row(3, "Cy", [102000, 202000, 302000]),
+    lap_row(4, "Dee", [103000, 203000]),
+], 3)
+dropout_svg = build.position_chart(dropout_chart)
+check("a stopped line is marked where it ends",
+      dropout_svg.count('class="dot rest"') == 1,
+      dropout_svg.count('class="dot rest"'))
+
+check("a one-lap race draws no chart",
+      build.position_chart(lap_moto("Moto 1", [lap_row(1, "Ace", [100000])], 1)) == "")
+check("a one-rider field draws no chart",
+      build.position_chart(
+          lap_moto("Moto 1", [lap_row(1, "Ace", [100000, 200000])], 2)
+      ) == "")
+
+uncrossed = lap_moto("Moto 1", [
+    lap_row(1, "Ace", [100000, 200000]),
+    lap_row(2, "Bo", [101000, 201000]),
+], 2)
+for row in uncrossed["results"]:
+    row["lap_cum"] = []
+check("a moto without lap crossings draws no chart",
+      build.position_chart(uncrossed) == "")
+
+hostile_chart = lap_moto("Moto 1", [
+    lap_row(1, "<script>alert(1)</script>", [100000, 200000]),
+    lap_row(2, "Bo", [101000, 201000]),
+], 2)
+hostile_chart_svg = build.position_chart(hostile_chart)
+check("chart escapes rider names",
+      "<script>" not in hostile_chart_svg and "&lt;script&gt;" in hostile_chart_svg,
+      hostile_chart_svg[:200])
+
+moto_page = build.moto_section(event()["motos"][0])
+check("chart sits after its table and before the notes",
+      moto_page.index("</table>") < moto_page.index('<figure class="chart">')
+      < moto_page.index("moto-extras"), moto_page[:120])
+
+page_with_charts = build.render_event(event())
+anchors = re.findall(r'aria-labelledby="([^"]+)"', page_with_charts)
+check("week page draws a chart for every moto",
+      page_with_charts.count('<figure class="chart">') == len(event()["motos"]) + 1,
+      page_with_charts.count('<figure class="chart">'))
+check("week page chart ids are unique", len(anchors) == len(set(anchors)), anchors)
+check("chart labels itself for screen readers",
+      all(f'id="{anchor}"' in page_with_charts for anchor in anchors), anchors)
+
+for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
+    proven = json.load(open(data_path, encoding="utf-8"))
+    problems = []
+    for moto in proven["motos"]:
+        chart = build.position_chart(moto)
+        if chart:
+            if "None" in chart:
+                problems.append(f"{moto['label']} blank")
+            continue
+        # A chart is absent only when the race is too small to draw one: one
+        # lap, one rider, or no lap crossings (a backfilled week).  Restated
+        # here from the data alone, so this gate never fails a good week.
+        rows = [row for row in moto.get("results") or [] if row.get("pos")]
+        crossed = any(row.get("lap_cum") for row in rows)
+        if (moto.get("laps") or 0) > 1 and len(rows) > 1 and crossed:
+            problems.append(f"{moto['label']} missing")
+    check(f"every archived moto draws a sound chart ({os.path.basename(data_path)})",
+          not problems, problems)
 
 print(f"\n{PASS} checks passed")
 if FAIL:

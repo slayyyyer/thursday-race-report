@@ -298,7 +298,8 @@ table.results tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
   border-top: 1px solid var(--line-soft);
 }
 
-.moto-extras h3 {
+.moto-extras h3,
+.chart-head h3 {
   margin: 0 0 8px;
   font-size: 0.68rem;
   font-weight: 700;
@@ -411,6 +412,108 @@ details[open] > summary::before { transform: rotate(90deg); }
 }
 
 .lapgrid td, .lapgrid th { font-size: 0.84rem; }
+
+/* ---------------------------------------------------------------- lap chart */
+
+.chart {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.chart-head h3 { margin: 0; }
+
+.chart-scroll { overflow-x: auto; scrollbar-width: thin; }
+
+.lap-chart {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  max-width: 720px;
+  height: auto;
+}
+
+.chart-hint {
+  display: none;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .chart-hint { display: block; }
+}
+
+.lap-chart .grid line { stroke: var(--line-soft); stroke-width: 1; }
+
+.lap-chart .axis text {
+  fill: var(--ink-dim);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+@media (min-width: 701px) {
+  .lap-chart .axis-y.right { display: none; }
+}
+
+.lap-chart .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.lap-chart .line.rest { stroke: rgba(169, 186, 198, 0.32); stroke-width: 1.3; }
+.lap-chart .line.p3 { stroke: var(--bronze); stroke-width: 2; }
+.lap-chart .line.p2 { stroke: var(--silver); stroke-width: 2.2; }
+.lap-chart .line.p1 { stroke: var(--gold); stroke-width: 2.6; }
+
+.lap-chart .dot.rest { fill: rgba(169, 186, 198, 0.5); }
+.lap-chart .dot.p3 { fill: var(--bronze); }
+.lap-chart .dot.p2 { fill: var(--silver); }
+.lap-chart .dot.p1 { fill: var(--gold); }
+
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.chart-key li { display: flex; align-items: center; gap: 6px; }
+
+.key-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(169, 186, 198, 0.32);
+}
+
+.key-swatch.p3 { background: var(--bronze); }
+.key-swatch.p2 { background: var(--silver); }
+.key-swatch.p1 { background: var(--gold); }
+
+.key-pos {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.key-road {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.key-road::before { content: "· "; }
 
 /* ----------------------------------------------------------------- buttons */
 
