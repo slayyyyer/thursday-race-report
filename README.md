@@ -129,8 +129,8 @@ rebuild the running order at the end of every lap, which is how it knows moves, 
 lead changes and laps led. A rider with no crossing for a lap is left out of that lap's
 order, so a rider dropping out never looks like a rider being passed.
 
-Every moto and the all-125 race draw that same order as an inline SVG: one line per rider, a
-point at the end of every lap, position 1 at the top. A line breaks where a rider has no
+Every race with at least two laps, two placed riders and lap crossings draws that same order
+as an inline SVG: one line per rider, a point at the end of every lap, position 1 at the top. A line breaks where a rider has no
 crossing and a rider with none is not drawn, so a dropout is never drawn as a pass; the
 chart is track order before penalties, like the prose beside it. The legend names the top
 three, and the title on each line carries that rider's place at every lap and their finish.
