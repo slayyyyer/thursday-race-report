@@ -241,11 +241,18 @@ check("fabricated position sum rejected",
                    event_for("2026-11-12")) != "")
 check("championship rejected",
       report.check(REPLY + " It decided the championship.", event()) != "")
-for slug in ("2026-11-12", "2026-11-19"):
-    stored = json.load(open(os.path.join(ROOT, "data", "reports", f"{slug}.json"),
+stored_1112 = json.load(open(os.path.join(ROOT, "data", "reports", "2026-11-12.json"),
                             encoding="utf-8"))
-    check(f"bad stored report rejected ({slug})",
-          report.check(stored["text"], event_for(slug)) != "")
+check("bad stored report rejected (2026-11-12)",
+      report.check(stored_1112["text"], event_for("2026-11-12")) != "")
+# The 11-19 draft can change; test the guard with a fixed false claim instead of
+# assuming the stored file stays bad.
+bad_1119 = (
+    "Josh Vanderhoof took the holeshot. Doug Bauer | GWR won with a 4.9s penalty. "
+    "The lead changed twice. "
+) * 5 + "Doug Bauer | GWR led from start to finish in the 125."
+check("bad archive report rejected (2026-11-19)",
+      report.check(bad_1119, event_for("2026-11-19")) != "")
 
 # 2a. The reviewed 2026-12-03 report, and every clock time it prints.
 published_path = os.path.join(ROOT, "data", "reports", "2026-12-03.json")
