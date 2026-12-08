@@ -347,6 +347,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11179,
             "ms": 12765,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -392,6 +393,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 47460,
             "ms": 49593,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -402,6 +404,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 51523,
             "ms": 53757,
             "rider": "sully",
             "others": [
@@ -413,6 +416,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 49609,
             "ms": 55664,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -444,6 +448,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 94164,
             "ms": 95609,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -454,6 +459,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 95632,
             "ms": 97601,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -464,6 +470,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 100546,
             "ms": 102140,
             "rider": "sully",
             "others": [
@@ -488,6 +495,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 126492,
             "ms": 127992,
             "rider": "sully",
             "others": [
@@ -505,6 +513,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 148312,
             "ms": 149679,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -522,6 +531,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 159984,
             "ms": 161148,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -581,6 +591,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 258460,
             "ms": 259914,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -619,6 +630,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 314390,
             "ms": 315765,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -629,6 +641,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 317515,
             "ms": 319585,
             "rider": "sully",
             "others": [
@@ -639,6 +652,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 323078,
             "ms": 324328,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -656,6 +670,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 345937,
             "ms": 349007,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -666,6 +681,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 365109,
             "ms": 366421,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -676,6 +692,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 406023,
             "ms": 407773,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -700,6 +717,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 466039,
             "ms": 467085,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -717,6 +735,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 493289,
             "ms": 494656,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -727,6 +746,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 495632,
             "ms": 496695,
             "rider": "sully",
             "others": [
@@ -772,6 +792,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 595265,
             "ms": 597257,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -789,6 +810,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 607312,
             "ms": 608335,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -799,6 +821,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 617617,
             "ms": 618828,
             "rider": "sully",
             "others": [
@@ -1202,6 +1225,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 6570,
             "ms": 7945,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1212,6 +1236,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11390,
             "ms": 12664,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -1222,6 +1247,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 17000,
             "ms": 18843,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1232,6 +1258,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 18328,
             "ms": 19382,
             "rider": "sully",
             "others": [
@@ -1242,6 +1269,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 21453,
             "ms": 22781,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -1252,6 +1280,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 23460,
             "ms": 25000,
             "rider": "sully",
             "others": [
@@ -1262,6 +1291,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 24492,
             "ms": 26289,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -1272,6 +1302,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 52101,
             "ms": 53421,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -1282,6 +1313,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 56781,
             "ms": 58039,
             "rider": "sully",
             "others": [
@@ -1292,6 +1324,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 58039,
             "ms": 59710,
             "rider": "sully",
             "others": [
@@ -1302,6 +1335,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 59156,
             "ms": 60921,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1319,6 +1353,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 79625,
             "ms": 82421,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1329,6 +1364,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 90054,
             "ms": 91445,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -1381,6 +1417,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 190937,
             "ms": 192531,
             "rider": "sully",
             "others": [
@@ -1391,6 +1428,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 198945,
             "ms": 200851,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1429,6 +1467,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 278070,
             "ms": 279437,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1439,6 +1478,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 283390,
             "ms": 284640,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -1449,6 +1489,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 285320,
             "ms": 286523,
             "rider": "sully",
             "others": [
@@ -1466,6 +1507,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 307140,
             "ms": 308156,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1483,6 +1525,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 344710,
             "ms": 347804,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1500,6 +1543,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 356500,
             "ms": 357710,
             "rider": "BIG R. | Privateer",
             "others": [
@@ -1510,6 +1554,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 360523,
             "ms": 362203,
             "rider": "sully",
             "others": [
@@ -1541,6 +1586,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 388187,
             "ms": 391718,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1551,6 +1597,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 398609,
             "ms": 400890,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -1561,6 +1608,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 401281,
             "ms": 404312,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1592,6 +1640,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 475812,
             "ms": 479085,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -1630,6 +1679,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 553414,
             "ms": 554750,
             "rider": "sully",
             "others": [
@@ -2050,6 +2100,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 6578,
             "ms": 8210,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2060,6 +2111,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 9335,
             "ms": 10554,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2070,6 +2122,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 10554,
             "ms": 11632,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2080,6 +2133,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 10625,
             "ms": 11757,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2090,6 +2144,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 13429,
             "ms": 14718,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2100,6 +2155,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 22054,
             "ms": 23187,
             "rider": "sully",
             "others": [
@@ -2110,6 +2166,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 23085,
             "ms": 24203,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2120,6 +2177,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 24953,
             "ms": 26273,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2130,6 +2188,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 27062,
             "ms": 28179,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2140,6 +2199,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 27515,
             "ms": 28734,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2150,6 +2210,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 31734,
             "ms": 33296,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2160,6 +2221,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 35359,
             "ms": 36882,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2170,6 +2232,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 37437,
             "ms": 39539,
             "rider": "Zinc",
             "others": [
@@ -2180,6 +2243,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 49703,
             "ms": 51320,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2190,6 +2254,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 52945,
             "ms": 55359,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2214,6 +2279,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 56703,
             "ms": 58585,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2231,6 +2297,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 65625,
             "ms": 68101,
             "rider": "Zinc",
             "others": [
@@ -2262,6 +2329,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 74390,
             "ms": 78789,
             "rider": "Zinc",
             "others": [
@@ -2272,6 +2340,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 80937,
             "ms": 82578,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2296,6 +2365,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 104445,
             "ms": 105609,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2327,6 +2397,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 134742,
             "ms": 136023,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2337,6 +2408,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 138851,
             "ms": 140054,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2361,6 +2433,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 155953,
             "ms": 157351,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2378,6 +2451,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 168093,
             "ms": 169421,
             "rider": "Zinc",
             "others": [
@@ -2388,6 +2462,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 168765,
             "ms": 171093,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2398,6 +2473,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 171242,
             "ms": 173046,
             "rider": "sully",
             "others": [
@@ -2422,6 +2498,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 212117,
             "ms": 214804,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2460,6 +2537,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 253414,
             "ms": 255546,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -2477,6 +2555,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 258742,
             "ms": 260078,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2508,6 +2587,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 282750,
             "ms": 285125,
             "rider": "sully",
             "others": [
@@ -2588,6 +2668,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 425187,
             "ms": 426820,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2598,6 +2679,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 437500,
             "ms": 439367,
             "rider": "Zinc",
             "others": [
@@ -2685,6 +2767,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 554023,
             "ms": 555554,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2695,6 +2778,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 570570,
             "ms": 573242,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -2719,6 +2803,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 602195,
             "ms": 603687,
             "rider": "Doug Bauer | GWR",
             "others": [
@@ -3346,6 +3431,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 5789,
           "ms": 6875,
           "rider": "Doug Bauer | GWR",
           "others": [
@@ -3356,6 +3442,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 11375,
           "ms": 13171,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -3367,6 +3454,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 11648,
           "ms": 13335,
           "rider": "Zach N x SpitFire",
           "others": [
@@ -3377,6 +3465,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 12140,
           "ms": 16757,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3394,6 +3483,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 17757,
           "ms": 19210,
           "rider": "BC318 I CBK RACING",
           "others": [
@@ -3404,6 +3494,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 20343,
           "ms": 22828,
           "rider": "Zinc",
           "others": [
@@ -3414,6 +3505,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 21757,
           "ms": 23523,
           "rider": "Zach N x SpitFire",
           "others": [
@@ -3425,6 +3517,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 26828,
           "ms": 28460,
           "rider": "Zinc",
           "others": [
@@ -3443,6 +3536,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 20289,
           "ms": 29843,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -3453,6 +3547,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 27203,
           "ms": 34578,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3463,6 +3558,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 34445,
           "ms": 35906,
           "rider": "BC318 I CBK RACING",
           "others": [
@@ -3474,6 +3570,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 33992,
           "ms": 36265,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -3484,6 +3581,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 38960,
           "ms": 40859,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3522,6 +3620,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 61679,
           "ms": 63093,
           "rider": "Zinc",
           "others": [
@@ -3532,6 +3631,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 74429,
           "ms": 76109,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3549,6 +3649,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 96632,
           "ms": 98617,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -3559,6 +3660,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 108078,
           "ms": 109718,
           "rider": "Zinc",
           "others": [
@@ -3569,6 +3671,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 133890,
           "ms": 135507,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -3579,6 +3682,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 137460,
           "ms": 138687,
           "rider": "Zinc",
           "others": [
@@ -3603,6 +3707,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 162289,
           "ms": 164109,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -3613,6 +3718,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 169968,
           "ms": 171539,
           "rider": "Zinc",
           "others": [
@@ -3630,6 +3736,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 185250,
           "ms": 187273,
           "rider": "sully 118",
           "others": [
@@ -3640,6 +3747,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 187398,
           "ms": 189078,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -3650,6 +3758,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 190609,
           "ms": 191968,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3660,6 +3769,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 196304,
           "ms": 198023,
           "rider": "sully 118",
           "others": [
@@ -3670,6 +3780,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 210265,
           "ms": 211695,
           "rider": "CP 18 I CBK RACING",
           "others": [
@@ -3680,6 +3791,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 231437,
           "ms": 233218,
           "rider": "Zach N x SpitFire",
           "others": [

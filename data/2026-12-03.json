@@ -581,6 +581,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 7476,
             "ms": 10445,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -592,6 +593,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 7664,
             "ms": 10820,
             "rider": "EthanW",
             "others": [
@@ -602,6 +604,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8031,
             "ms": 11195,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -614,6 +617,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8476,
             "ms": 11492,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -627,6 +631,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8492,
             "ms": 11531,
             "rider": "Saucy417",
             "others": [
@@ -640,6 +645,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8109,
             "ms": 11671,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -652,6 +658,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8890,
             "ms": 11875,
             "rider": "Andy Hack",
             "others": [
@@ -664,6 +671,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8890,
             "ms": 12078,
             "rider": "ThisGuy95",
             "others": [
@@ -676,6 +684,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 10820,
             "ms": 14703,
             "rider": "EthanW",
             "others": [
@@ -686,6 +695,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11195,
             "ms": 15046,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -696,6 +706,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11531,
             "ms": 15328,
             "rider": "Saucy417",
             "others": [
@@ -706,6 +717,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11875,
             "ms": 15750,
             "rider": "Andy Hack",
             "others": [
@@ -717,6 +729,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11671,
             "ms": 15921,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -734,6 +747,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15328,
             "ms": 17789,
             "rider": "Saucy417",
             "others": [
@@ -745,6 +759,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16000,
             "ms": 18468,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -764,6 +779,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16343,
             "ms": 18859,
             "rider": "ThisGuy95",
             "others": [
@@ -776,6 +792,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15921,
             "ms": 18914,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -787,6 +804,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15750,
             "ms": 22828,
             "rider": "Andy Hack",
             "others": [
@@ -797,6 +815,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 21320,
             "ms": 23531,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -814,6 +833,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 22289,
             "ms": 24265,
             "rider": "Kyle Jensen",
             "others": [
@@ -824,6 +844,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 27585,
             "ms": 30351,
             "rider": "Kyle Jensen",
             "others": [
@@ -848,6 +869,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 44796,
             "ms": 47296,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -865,6 +887,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 43109,
             "ms": 47671,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -875,6 +898,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50984,
             "ms": 53664,
             "rider": "Andy Hack",
             "others": [
@@ -885,6 +909,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50585,
             "ms": 55085,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -895,6 +920,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50296,
             "ms": 55250,
             "rider": "Kyle Jensen",
             "others": [
@@ -906,6 +932,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50289,
             "ms": 65937,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -916,6 +943,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 53679,
             "ms": 67390,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -927,6 +955,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 53664,
             "ms": 68398,
             "rider": "Andy Hack",
             "others": [
@@ -937,6 +966,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 78984,
             "ms": 84164,
             "rider": "Kyle Jensen",
             "others": [
@@ -948,6 +978,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 84195,
             "ms": 89085,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -958,6 +989,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 83062,
             "ms": 89195,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -975,6 +1007,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 93578,
             "ms": 97843,
             "rider": "ThisGuy95",
             "others": [
@@ -985,6 +1018,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 92226,
             "ms": 98093,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -995,6 +1029,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 93093,
             "ms": 98343,
             "rider": "Andy Hack",
             "others": [
@@ -1005,6 +1040,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 98343,
             "ms": 102179,
             "rider": "Andy Hack",
             "others": [
@@ -1016,6 +1052,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 98093,
             "ms": 103585,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1026,6 +1063,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 132406,
             "ms": 136968,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1036,6 +1074,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 131492,
             "ms": 137343,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1046,6 +1085,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 189507,
             "ms": 195203,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1063,6 +1103,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 200265,
             "ms": 203437,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1073,6 +1114,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 204085,
             "ms": 208578,
             "rider": "Andy Hack",
             "others": [
@@ -1083,6 +1125,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 208578,
             "ms": 213546,
             "rider": "Andy Hack",
             "others": [
@@ -1093,6 +1136,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 207640,
             "ms": 213593,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1103,6 +1147,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 217164,
             "ms": 218750,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -1120,6 +1165,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 232976,
             "ms": 238570,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -1131,6 +1177,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 234062,
             "ms": 239304,
             "rider": "ThisGuy95",
             "others": [
@@ -1142,6 +1189,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 234632,
             "ms": 239843,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1152,6 +1200,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 239843,
             "ms": 244132,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1163,6 +1212,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 242742,
             "ms": 247187,
             "rider": "Andy Hack",
             "others": [
@@ -1174,6 +1224,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 258289,
             "ms": 262367,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -1184,6 +1235,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 261921,
             "ms": 265359,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1208,6 +1260,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 323781,
             "ms": 330882,
             "rider": "Saucy417",
             "others": [
@@ -1218,6 +1271,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 328937,
             "ms": 334515,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -1228,6 +1282,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 367203,
             "ms": 371757,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -1252,6 +1307,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 401023,
             "ms": 407039,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -1269,6 +1325,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 424375,
             "ms": 425992,
             "rider": "Kyle Jensen",
             "others": [
@@ -1279,6 +1336,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 435781,
             "ms": 442148,
             "rider": "EthanW",
             "others": [
@@ -1303,6 +1361,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 542468,
             "ms": 547460,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -1327,6 +1386,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 633242,
             "ms": 637585,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -1337,6 +1397,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 634132,
             "ms": 638718,
             "rider": "ThisGuy95",
             "others": [
@@ -1347,6 +1408,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 650835,
             "ms": 656882,
             "rider": "Andy Hack",
             "others": [
@@ -1357,6 +1419,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 688710,
             "ms": 692367,
             "rider": "Kyle Jensen",
             "others": [
@@ -2136,6 +2199,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 7570,
             "ms": 10867,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -2146,6 +2210,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 7945,
             "ms": 10953,
             "rider": "Saucy417",
             "others": [
@@ -2157,6 +2222,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8476,
             "ms": 12000,
             "rider": "plug.co",
             "others": [
@@ -2167,6 +2233,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 9328,
             "ms": 12500,
             "rider": "Jcraig",
             "others": [
@@ -2177,6 +2244,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11140,
             "ms": 14992,
             "rider": "Kyle Jensen",
             "others": [
@@ -2187,6 +2255,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16351,
             "ms": 18789,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2198,6 +2267,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15976,
             "ms": 18789,
             "rider": "plug.co",
             "others": [
@@ -2208,6 +2278,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16640,
             "ms": 18968,
             "rider": "Jcraig",
             "others": [
@@ -2218,6 +2289,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16882,
             "ms": 20226,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -2228,6 +2300,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 18078,
             "ms": 20289,
             "rider": "Andy Hack",
             "others": [
@@ -2238,6 +2311,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 18140,
             "ms": 22132,
             "rider": "Saucy417",
             "others": [
@@ -2248,6 +2322,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 18789,
             "ms": 22343,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2258,6 +2333,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 18968,
             "ms": 22804,
             "rider": "Jcraig",
             "others": [
@@ -2268,6 +2344,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 19234,
             "ms": 23367,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2278,6 +2355,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 23117,
             "ms": 26460,
             "rider": "plug.co",
             "others": [
@@ -2288,6 +2366,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 24929,
             "ms": 26914,
             "rider": "EthanW",
             "others": [
@@ -2298,6 +2377,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 30171,
             "ms": 33031,
             "rider": "EthanW",
             "others": [
@@ -2308,6 +2388,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 26515,
             "ms": 34117,
             "rider": "Jcraig",
             "others": [
@@ -2318,6 +2399,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 28125,
             "ms": 34812,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -2329,6 +2411,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 27632,
             "ms": 35242,
             "rider": "Andy Hack",
             "others": [
@@ -2339,6 +2422,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33031,
             "ms": 39210,
             "rider": "EthanW",
             "others": [
@@ -2349,6 +2433,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33585,
             "ms": 40625,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2366,6 +2451,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 43843,
             "ms": 46531,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -2383,6 +2469,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 43437,
             "ms": 47992,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2400,6 +2487,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50492,
             "ms": 53351,
             "rider": "plug.co",
             "others": [
@@ -2417,6 +2505,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 52992,
             "ms": 55812,
             "rider": "tallon",
             "others": [
@@ -2434,6 +2523,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 52937,
             "ms": 57398,
             "rider": "Andy Hack",
             "others": [
@@ -2445,6 +2535,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 55992,
             "ms": 60468,
             "rider": "EthanW",
             "others": [
@@ -2456,6 +2547,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 58679,
             "ms": 62835,
             "rider": "plug.co",
             "others": [
@@ -2467,6 +2559,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 60109,
             "ms": 63210,
             "rider": "ThisGuy95",
             "others": [
@@ -2478,6 +2571,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 58937,
             "ms": 63554,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2495,6 +2589,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 65562,
             "ms": 70578,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2505,6 +2600,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 66625,
             "ms": 72429,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2515,6 +2611,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 67476,
             "ms": 73187,
             "rider": "ThisGuy95",
             "others": [
@@ -2525,6 +2622,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 69554,
             "ms": 75320,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2536,6 +2634,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 72125,
             "ms": 77593,
             "rider": "Jcraig",
             "others": [
@@ -2547,6 +2646,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 83070,
             "ms": 87750,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2557,6 +2657,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 82906,
             "ms": 89093,
             "rider": "Kyle Jensen",
             "others": [
@@ -2567,6 +2668,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 86710,
             "ms": 92351,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2577,6 +2679,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 88640,
             "ms": 93929,
             "rider": "ThisGuy95",
             "others": [
@@ -2587,6 +2690,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 89687,
             "ms": 95320,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2597,6 +2701,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 91015,
             "ms": 95929,
             "rider": "Kyle Jensen",
             "others": [
@@ -2607,6 +2712,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 91296,
             "ms": 96507,
             "rider": "Jcraig",
             "others": [
@@ -2617,6 +2723,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 95929,
             "ms": 99453,
             "rider": "Kyle Jensen",
             "others": [
@@ -2627,6 +2734,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 97914,
             "ms": 102351,
             "rider": "ThisGuy95",
             "others": [
@@ -2637,6 +2745,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 99453,
             "ms": 103937,
             "rider": "Kyle Jensen",
             "others": [
@@ -2647,6 +2756,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 99226,
             "ms": 104250,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -2657,6 +2767,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 100382,
             "ms": 105125,
             "rider": "Jcraig",
             "others": [
@@ -2668,6 +2779,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 99953,
             "ms": 105164,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2678,6 +2790,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 101351,
             "ms": 106398,
             "rider": "Saucy417",
             "others": [
@@ -2688,6 +2801,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 102539,
             "ms": 106859,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -2698,6 +2812,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 105164,
             "ms": 109203,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2708,6 +2823,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 104835,
             "ms": 111007,
             "rider": "plug.co",
             "others": [
@@ -2718,6 +2834,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 106796,
             "ms": 112796,
             "rider": "EthanW",
             "others": [
@@ -2735,6 +2852,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 120796,
             "ms": 126390,
             "rider": "Kyle Jensen",
             "others": [
@@ -2745,6 +2863,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 124718,
             "ms": 128382,
             "rider": "Tallons tight little p****",
             "others": [
@@ -2755,6 +2874,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 123539,
             "ms": 129578,
             "rider": "Saucy417",
             "others": [
@@ -2765,6 +2885,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 126398,
             "ms": 130523,
             "rider": "ThisGuy95",
             "others": [
@@ -2775,6 +2896,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 129273,
             "ms": 132218,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2785,6 +2907,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 128515,
             "ms": 132382,
             "rider": "tallon",
             "others": [
@@ -2795,6 +2918,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 129578,
             "ms": 132390,
             "rider": "Saucy417",
             "others": [
@@ -2805,6 +2929,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 129875,
             "ms": 132632,
             "rider": "Jcraig",
             "others": [
@@ -2815,6 +2940,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 129898,
             "ms": 132773,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -2825,6 +2951,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 132773,
             "ms": 136406,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -2835,6 +2962,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 136070,
             "ms": 138765,
             "rider": "Saucy417",
             "others": [
@@ -2845,6 +2973,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 137328,
             "ms": 141375,
             "rider": "Kyle Jensen",
             "others": [
@@ -2855,6 +2984,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 144085,
             "ms": 148460,
             "rider": "Kyle Jensen",
             "others": [
@@ -2872,6 +3002,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 138359,
             "ms": 151875,
             "rider": "Tallons tight little p****",
             "others": [
@@ -2889,6 +3020,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 170492,
             "ms": 174242,
             "rider": "Saucy417",
             "others": [
@@ -2906,6 +3038,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 172476,
             "ms": 180132,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -2916,6 +3049,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 177343,
             "ms": 184070,
             "rider": "Saucy417",
             "others": [
@@ -2926,6 +3060,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 177687,
             "ms": 184656,
             "rider": "plug.co",
             "others": [
@@ -2936,6 +3071,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 179992,
             "ms": 187023,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -2946,6 +3082,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 182109,
             "ms": 188054,
             "rider": "Kyle Jensen",
             "others": [
@@ -2956,6 +3093,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 186632,
             "ms": 190992,
             "rider": "Andy Hack",
             "others": [
@@ -2966,6 +3104,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 196242,
             "ms": 198570,
             "rider": "plug.co",
             "others": [
@@ -2976,6 +3115,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 196648,
             "ms": 199468,
             "rider": "Kyle Jensen",
             "others": [
@@ -2986,6 +3126,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 197796,
             "ms": 202085,
             "rider": "tallon",
             "others": [
@@ -2996,6 +3137,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 205960,
             "ms": 210554,
             "rider": "plug.co",
             "others": [
@@ -3006,6 +3148,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 206976,
             "ms": 213242,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3016,6 +3159,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 209132,
             "ms": 214539,
             "rider": "Saucy417",
             "others": [
@@ -3026,6 +3170,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 215664,
             "ms": 218320,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -3036,6 +3181,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 218937,
             "ms": 222867,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3046,6 +3192,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 217656,
             "ms": 223265,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3056,6 +3203,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 221242,
             "ms": 226171,
             "rider": "Tallons tight little p****",
             "others": [
@@ -3066,6 +3214,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 233359,
             "ms": 238343,
             "rider": "Saucy417",
             "others": [
@@ -3076,6 +3225,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 264507,
             "ms": 270195,
             "rider": "Tallons tight little p****",
             "others": [
@@ -3086,6 +3236,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 276695,
             "ms": 280187,
             "rider": "Kyle Jensen",
             "others": [
@@ -3103,6 +3254,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 303906,
             "ms": 307046,
             "rider": "Kyle Jensen",
             "others": [
@@ -3113,6 +3265,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 307375,
             "ms": 309960,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3123,6 +3276,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 309703,
             "ms": 316421,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -3133,6 +3287,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 321593,
             "ms": 325195,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3143,6 +3298,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 325382,
             "ms": 327632,
             "rider": "Tallons tight little p****",
             "others": [
@@ -3153,6 +3309,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 326343,
             "ms": 328765,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -3163,6 +3320,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 332101,
             "ms": 337523,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -3173,6 +3331,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 334734,
             "ms": 341593,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3183,6 +3342,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 338601,
             "ms": 341718,
             "rider": "Kyle Jensen",
             "others": [
@@ -3200,6 +3360,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 352921,
             "ms": 356328,
             "rider": "plug.co",
             "others": [
@@ -3210,6 +3371,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 365554,
             "ms": 371476,
             "rider": "ThisGuy95",
             "others": [
@@ -3241,6 +3403,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 438835,
             "ms": 442757,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3251,6 +3414,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 439257,
             "ms": 442921,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3261,6 +3425,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 452750,
             "ms": 456484,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3271,6 +3436,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 489000,
             "ms": 492062,
             "rider": "Kyle Jensen",
             "others": [
@@ -3281,6 +3447,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 492062,
             "ms": 496679,
             "rider": "Kyle Jensen",
             "others": [
@@ -3291,6 +3458,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 492765,
             "ms": 498929,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3315,6 +3483,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 511015,
             "ms": 517421,
             "rider": "Jcraig",
             "others": [
@@ -3332,6 +3501,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 523375,
             "ms": 526750,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -3349,6 +3519,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 566554,
             "ms": 568125,
             "rider": "Kyle Jensen",
             "others": [
@@ -3359,6 +3530,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 564609,
             "ms": 570046,
             "rider": "Tallons tight little p****",
             "others": [
@@ -3369,6 +3541,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 572054,
             "ms": 578679,
             "rider": "Kyle Jensen",
             "others": [
@@ -3379,6 +3552,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 587093,
             "ms": 589890,
             "rider": "ThisGuy95",
             "others": [
@@ -3396,6 +3570,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 607601,
             "ms": 614031,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3406,6 +3581,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 614320,
             "ms": 618796,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3416,6 +3592,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 619007,
             "ms": 623460,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3426,6 +3603,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 632890,
             "ms": 638500,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -3436,6 +3614,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 634570,
             "ms": 640562,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -3453,6 +3632,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 665531,
             "ms": 669664,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -3470,6 +3650,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 748367,
             "ms": 751375,
             "rider": "Tallons tight little p****",
             "others": [
@@ -4321,6 +4502,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 7742,
             "ms": 10687,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -4332,6 +4514,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8000,
             "ms": 10921,
             "rider": "EthanW",
             "others": [
@@ -4343,6 +4526,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 8382,
             "ms": 11187,
             "rider": "Tallons tight little p****",
             "others": [
@@ -4354,6 +4538,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 9867,
             "ms": 12570,
             "rider": "Michael Hauserman",
             "others": [
@@ -4364,6 +4549,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11078,
             "ms": 14734,
             "rider": "Kyle Jensen",
             "others": [
@@ -4375,6 +4561,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11390,
             "ms": 15523,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -4385,6 +4572,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 11406,
             "ms": 15593,
             "rider": "Jcraig",
             "others": [
@@ -4402,6 +4590,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 14734,
             "ms": 16781,
             "rider": "Kyle Jensen",
             "others": [
@@ -4412,6 +4601,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15593,
             "ms": 17695,
             "rider": "Jcraig",
             "others": [
@@ -4423,6 +4613,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 15523,
             "ms": 17710,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -4433,6 +4624,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 17375,
             "ms": 19539,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -4443,6 +4635,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 17742,
             "ms": 19726,
             "rider": "Andy Hack",
             "others": [
@@ -4453,6 +4646,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 16828,
             "ms": 20328,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -4463,6 +4657,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 17203,
             "ms": 20570,
             "rider": "EthanW",
             "others": [
@@ -4473,6 +4668,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 17710,
             "ms": 21250,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -4483,6 +4679,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 19242,
             "ms": 21445,
             "rider": "Wallo Fausto",
             "others": [
@@ -4493,6 +4690,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 20968,
             "ms": 23593,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -4503,6 +4701,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 22390,
             "ms": 24578,
             "rider": "tallon",
             "others": [
@@ -4513,6 +4712,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 23859,
             "ms": 26007,
             "rider": "Saucy417",
             "others": [
@@ -4523,6 +4723,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 24906,
             "ms": 27195,
             "rider": "ThisGuy95",
             "others": [
@@ -4533,6 +4734,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 24312,
             "ms": 30359,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -4543,6 +4745,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 25109,
             "ms": 31359,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -4553,6 +4756,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 27023,
             "ms": 33695,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -4563,6 +4767,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 32281,
             "ms": 36265,
             "rider": "Jcraig",
             "others": [
@@ -4573,6 +4778,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33992,
             "ms": 38101,
             "rider": "EthanW",
             "others": [
@@ -4583,6 +4789,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 31445,
             "ms": 38539,
             "rider": "tallon",
             "others": [
@@ -4593,6 +4800,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33695,
             "ms": 38718,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -4603,6 +4811,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 34500,
             "ms": 39593,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -4613,6 +4822,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 35257,
             "ms": 40000,
             "rider": "Andy Hack",
             "others": [
@@ -4623,6 +4833,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33507,
             "ms": 41023,
             "rider": "ThisGuy95",
             "others": [
@@ -4634,6 +4845,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 35609,
             "ms": 41187,
             "rider": "Wallo Fausto",
             "others": [
@@ -4644,6 +4856,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 33492,
             "ms": 41500,
             "rider": "Saucy417",
             "others": [
@@ -4654,6 +4867,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 38539,
             "ms": 43460,
             "rider": "tallon",
             "others": [
@@ -4664,6 +4878,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 41023,
             "ms": 45703,
             "rider": "ThisGuy95",
             "others": [
@@ -4674,6 +4889,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 41500,
             "ms": 46132,
             "rider": "Saucy417",
             "others": [
@@ -4684,6 +4900,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 47734,
             "ms": 49914,
             "rider": "Andy Hack",
             "others": [
@@ -4694,6 +4911,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 44296,
             "ms": 50281,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -4704,6 +4922,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 47351,
             "ms": 51531,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -4714,6 +4933,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 48640,
             "ms": 51632,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -4724,6 +4944,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 45992,
             "ms": 53625,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -4734,6 +4955,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50968,
             "ms": 54171,
             "rider": "Wallo Fausto",
             "others": [
@@ -4745,6 +4967,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50562,
             "ms": 55421,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -4755,6 +4978,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 50117,
             "ms": 56328,
             "rider": "Jcraig",
             "others": [
@@ -4766,6 +4990,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 51648,
             "ms": 56898,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -4778,6 +5003,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 55203,
             "ms": 58257,
             "rider": "ThisGuy95",
             "others": [
@@ -4789,6 +5015,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 57273,
             "ms": 60273,
             "rider": "Tallons tight little p****",
             "others": [
@@ -4799,6 +5026,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 55421,
             "ms": 61445,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -4812,6 +5040,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 57054,
             "ms": 61476,
             "rider": "Saucy417",
             "others": [
@@ -4823,6 +5052,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 58257,
             "ms": 62734,
             "rider": "ThisGuy95",
             "others": [
@@ -4834,6 +5064,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 62609,
             "ms": 65460,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -4844,6 +5075,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 64570,
             "ms": 66093,
             "rider": "Jet | ball so hard university",
             "others": [
@@ -4854,6 +5086,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 61578,
             "ms": 66703,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -4864,6 +5097,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 61476,
             "ms": 66773,
             "rider": "Saucy417",
             "others": [
@@ -4874,6 +5108,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 62734,
             "ms": 67593,
             "rider": "ThisGuy95",
             "others": [
@@ -4884,6 +5119,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 62648,
             "ms": 68851,
             "rider": "Andy Hack",
             "others": [
@@ -4894,6 +5130,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 66804,
             "ms": 70437,
             "rider": "Josh Vanderhoof",
             "others": [
@@ -4904,6 +5141,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 70578,
             "ms": 71968,
             "rider": "ThisGuy95",
             "others": [
@@ -4914,6 +5152,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 70898,
             "ms": 72507,
             "rider": "Kyle Jensen",
             "others": [
@@ -4924,6 +5163,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 72507,
             "ms": 79007,
             "rider": "Kyle Jensen",
             "others": [
@@ -4934,6 +5174,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 80820,
             "ms": 82421,
             "rider": "Tallons tight little p****",
             "others": [
@@ -4944,6 +5185,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 77218,
             "ms": 83703,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -4955,6 +5197,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 79648,
             "ms": 85812,
             "rider": "Wallo Fausto",
             "others": [
@@ -4968,6 +5211,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 78585,
             "ms": 86218,
             "rider": "Andy Hack",
             "others": [
@@ -4980,6 +5224,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 72539,
             "ms": 86273,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -4997,6 +5242,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 82421,
             "ms": 88554,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5008,6 +5254,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 85648,
             "ms": 89257,
             "rider": "Kyle Jensen",
             "others": [
@@ -5018,6 +5265,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 82531,
             "ms": 89421,
             "rider": "tallon",
             "others": [
@@ -5029,6 +5277,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 87617,
             "ms": 93750,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5040,6 +5289,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 77382,
             "ms": 94007,
             "rider": "Saucy417",
             "others": [
@@ -5050,6 +5300,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 90664,
             "ms": 95625,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5062,6 +5313,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 91570,
             "ms": 97367,
             "rider": "tallon",
             "others": [
@@ -5074,6 +5326,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 88468,
             "ms": 104757,
             "rider": "Andy Hack",
             "others": [
@@ -5084,6 +5337,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 102906,
             "ms": 109101,
             "rider": "JAMMER | Team HAVOC Racing",
             "others": [
@@ -5101,6 +5355,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 124507,
             "ms": 129601,
             "rider": "ThisGuy95",
             "others": [
@@ -5118,6 +5373,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 126218,
             "ms": 130500,
             "rider": "Wallo Fausto",
             "others": [
@@ -5128,6 +5384,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 126718,
             "ms": 130828,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5138,6 +5395,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 127445,
             "ms": 133757,
             "rider": "Saucy417",
             "others": [
@@ -5148,6 +5406,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 129601,
             "ms": 134007,
             "rider": "ThisGuy95",
             "others": [
@@ -5165,6 +5424,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 149437,
             "ms": 152000,
             "rider": "ThisGuy95",
             "others": [
@@ -5175,6 +5435,7 @@
           {
             "type": "pass",
             "lap": 0,
+            "from_ms": 156445,
             "ms": 160546,
             "rider": "Andy Hack",
             "others": [
@@ -5185,6 +5446,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 165546,
             "ms": 172265,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5195,6 +5457,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 172367,
             "ms": 176867,
             "rider": "Wallo Fausto",
             "others": [
@@ -5205,6 +5468,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 174726,
             "ms": 177726,
             "rider": "ThisGuy95",
             "others": [
@@ -5229,6 +5493,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 183320,
             "ms": 187718,
             "rider": "Kyle Jensen",
             "others": [
@@ -5240,6 +5505,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 196703,
             "ms": 201140,
             "rider": "ThisGuy95",
             "others": [
@@ -5250,6 +5516,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 198351,
             "ms": 203054,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5260,6 +5527,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 202476,
             "ms": 207156,
             "rider": "Andy Hack",
             "others": [
@@ -5270,6 +5538,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 210476,
             "ms": 213546,
             "rider": "ThisGuy95",
             "others": [
@@ -5280,6 +5549,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 205992,
             "ms": 213601,
             "rider": "tallon",
             "others": [
@@ -5290,6 +5560,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 213921,
             "ms": 219890,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -5300,6 +5571,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 215437,
             "ms": 220296,
             "rider": "Tyler Mcguire | MF DOOM University",
             "others": [
@@ -5310,6 +5582,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 217148,
             "ms": 222843,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5320,6 +5593,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 219992,
             "ms": 224906,
             "rider": "Andy Hack",
             "others": [
@@ -5330,6 +5604,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 225804,
             "ms": 229515,
             "rider": "PizzaChet | Team HAVOC Racing",
             "others": [
@@ -5340,6 +5615,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 227937,
             "ms": 232250,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5350,6 +5626,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 230445,
             "ms": 233617,
             "rider": "Kyle Jensen",
             "others": [
@@ -5360,6 +5637,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 232492,
             "ms": 233945,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5370,6 +5648,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 233226,
             "ms": 234859,
             "rider": "Andy Hack",
             "others": [
@@ -5380,6 +5659,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 232593,
             "ms": 238109,
             "rider": "tallon",
             "others": [
@@ -5390,6 +5670,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 242140,
             "ms": 246632,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5400,6 +5681,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 243679,
             "ms": 248515,
             "rider": "Andy Hack",
             "others": [
@@ -5410,6 +5692,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 246867,
             "ms": 251945,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5420,6 +5703,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 258195,
             "ms": 262710,
             "rider": "ThisGuy95",
             "others": [
@@ -5430,6 +5714,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 263750,
             "ms": 268375,
             "rider": "Wallo Fausto",
             "others": [
@@ -5447,6 +5732,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 272359,
             "ms": 277312,
             "rider": "Wallo Fausto",
             "others": [
@@ -5457,6 +5743,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 280593,
             "ms": 284875,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5467,6 +5754,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 282929,
             "ms": 286843,
             "rider": "Andy Hack",
             "others": [
@@ -5477,6 +5765,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 286843,
             "ms": 289335,
             "rider": "Andy Hack",
             "others": [
@@ -5487,6 +5776,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 292312,
             "ms": 296773,
             "rider": "Saucy417",
             "others": [
@@ -5497,6 +5787,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 293960,
             "ms": 297703,
             "rider": "Wallo Fausto",
             "others": [
@@ -5508,6 +5799,7 @@
           {
             "type": "pass",
             "lap": 1,
+            "from_ms": 285398,
             "ms": 298070,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5518,6 +5810,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 326781,
             "ms": 330710,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5528,6 +5821,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 328289,
             "ms": 332437,
             "rider": "tallon",
             "others": [
@@ -5545,6 +5839,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 340125,
             "ms": 343648,
             "rider": "Wallo Fausto",
             "others": [
@@ -5555,6 +5850,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 342898,
             "ms": 346664,
             "rider": "ThisGuy95",
             "others": [
@@ -5565,6 +5861,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 354867,
             "ms": 359273,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -5575,6 +5872,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 364781,
             "ms": 366929,
             "rider": "Wallo Fausto",
             "others": [
@@ -5585,6 +5883,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 368429,
             "ms": 370218,
             "rider": "Andy Hack",
             "others": [
@@ -5602,6 +5901,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 377085,
             "ms": 383429,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5612,6 +5912,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 385460,
             "ms": 390265,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5622,6 +5923,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 386210,
             "ms": 390867,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -5632,6 +5934,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 403046,
             "ms": 407039,
             "rider": "Andy Hack",
             "others": [
@@ -5656,6 +5959,7 @@
           {
             "type": "pass",
             "lap": 2,
+            "from_ms": 454984,
             "ms": 457781,
             "rider": "tallon",
             "others": [
@@ -5673,6 +5977,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 483210,
             "ms": 486765,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5690,6 +5995,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 493710,
             "ms": 497484,
             "rider": "tallon",
             "others": [
@@ -5700,6 +6006,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 495015,
             "ms": 499468,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -5710,6 +6017,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 499492,
             "ms": 502453,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5720,6 +6028,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 508578,
             "ms": 512796,
             "rider": "ThisGuy95",
             "others": [
@@ -5730,6 +6039,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 509617,
             "ms": 515164,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -5740,6 +6050,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 514875,
             "ms": 520281,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5764,6 +6075,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 528789,
             "ms": 530242,
             "rider": "Zach N x SpitFire",
             "others": [
@@ -5774,6 +6086,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 531523,
             "ms": 533031,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5784,6 +6097,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 534554,
             "ms": 540843,
             "rider": "Daisy Baker | Spitfire",
             "others": [
@@ -5808,6 +6122,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 562757,
             "ms": 566625,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5818,6 +6133,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 590476,
             "ms": 595039,
             "rider": "Jcraig",
             "others": [
@@ -5828,6 +6144,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 626570,
             "ms": 630187,
             "rider": "Wallo Fausto",
             "others": [
@@ -5838,6 +6155,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 635789,
             "ms": 639320,
             "rider": "tallon",
             "others": [
@@ -5848,6 +6166,7 @@
           {
             "type": "pass",
             "lap": 4,
+            "from_ms": 669578,
             "ms": 675882,
             "rider": "tallon",
             "others": [
@@ -5865,6 +6184,7 @@
           {
             "type": "pass",
             "lap": 5,
+            "from_ms": 753554,
             "ms": 756703,
             "rider": "Tallons tight little p****",
             "others": [
@@ -5875,6 +6195,7 @@
           {
             "type": "pass",
             "lap": 3,
+            "from_ms": 779929,
             "ms": 784007,
             "rider": "Michael Hauserman",
             "others": [
@@ -6975,6 +7296,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 8328,
           "ms": 11382,
           "rider": "Zach N x SpitFire",
           "others": [
@@ -6985,6 +7307,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 8679,
           "ms": 11453,
           "rider": "jflock",
           "others": [
@@ -6996,6 +7319,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 9382,
           "ms": 12468,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -7006,6 +7330,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 9460,
           "ms": 12500,
           "rider": "Kyle Jensen",
           "others": [
@@ -7017,6 +7342,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 10007,
           "ms": 13109,
           "rider": "ThisGuy95",
           "others": [
@@ -7030,6 +7356,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 9500,
           "ms": 13156,
           "rider": "Jcraig",
           "others": [
@@ -7041,6 +7368,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 9390,
           "ms": 13171,
           "rider": "tallon",
           "others": [
@@ -7051,6 +7379,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 10015,
           "ms": 13500,
           "rider": "Michael Hauserman",
           "others": [
@@ -7062,6 +7391,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 9679,
           "ms": 13828,
           "rider": "Tyler Mcguire | MF DOOM University",
           "others": [
@@ -7079,6 +7409,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 11539,
           "ms": 15382,
           "rider": "n********",
           "others": [
@@ -7090,6 +7421,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 11453,
           "ms": 15468,
           "rider": "jflock",
           "others": [
@@ -7100,6 +7432,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 12500,
           "ms": 16421,
           "rider": "Kyle Jensen",
           "others": [
@@ -7110,6 +7443,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 13156,
           "ms": 17054,
           "rider": "Jcraig",
           "others": [
@@ -7120,6 +7454,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 13171,
           "ms": 17500,
           "rider": "tallon",
           "others": [
@@ -7130,6 +7465,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 13953,
           "ms": 18164,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7140,6 +7476,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 17054,
           "ms": 19218,
           "rider": "Jcraig",
           "others": [
@@ -7164,6 +7501,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 17773,
           "ms": 21585,
           "rider": "jflock",
           "others": [
@@ -7174,6 +7512,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 22929,
           "ms": 25492,
           "rider": "deegs on 4fatty",
           "others": [
@@ -7184,6 +7523,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 23601,
           "ms": 27296,
           "rider": "tallon",
           "others": [
@@ -7194,6 +7534,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 26421,
           "ms": 34132,
           "rider": "Zach N x SpitFire",
           "others": [
@@ -7204,6 +7545,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 27296,
           "ms": 35031,
           "rider": "tallon",
           "others": [
@@ -7214,6 +7556,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 27554,
           "ms": 35203,
           "rider": "Tyler Mcguire | MF DOOM University",
           "others": [
@@ -7224,6 +7567,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 28390,
           "ms": 36039,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7235,6 +7579,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 30710,
           "ms": 38328,
           "rider": "Saucy417",
           "others": [
@@ -7247,6 +7592,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 29875,
           "ms": 39203,
           "rider": "Michael Hauserman",
           "others": [
@@ -7258,6 +7604,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 35203,
           "ms": 39757,
           "rider": "Tyler Mcguire | MF DOOM University",
           "others": [
@@ -7270,6 +7617,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 35062,
           "ms": 40468,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -7281,6 +7629,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 36039,
           "ms": 40695,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7292,6 +7641,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 33250,
           "ms": 41742,
           "rider": "deegs on 4fatty",
           "others": [
@@ -7303,6 +7653,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 38828,
           "ms": 43492,
           "rider": "n********",
           "others": [
@@ -7313,6 +7664,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 39203,
           "ms": 44070,
           "rider": "Michael Hauserman",
           "others": [
@@ -7324,6 +7676,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 37062,
           "ms": 45062,
           "rider": "johnny zyns",
           "others": [
@@ -7334,6 +7687,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 41773,
           "ms": 46195,
           "rider": "Jcraig",
           "others": [
@@ -7346,6 +7700,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 41742,
           "ms": 46734,
           "rider": "deegs on 4fatty",
           "others": [
@@ -7357,6 +7712,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 45062,
           "ms": 49828,
           "rider": "johnny zyns",
           "others": [
@@ -7369,6 +7725,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 45203,
           "ms": 50312,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -7381,6 +7738,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 38328,
           "ms": 50445,
           "rider": "Saucy417",
           "others": [
@@ -7391,6 +7749,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 41828,
           "ms": 50476,
           "rider": "ThisGuy95",
           "others": [
@@ -7401,6 +7760,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 48804,
           "ms": 51195,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7418,6 +7778,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 49820,
           "ms": 52937,
           "rider": "Tyler Mcguire | MF DOOM University",
           "others": [
@@ -7436,6 +7797,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 50476,
           "ms": 55625,
           "rider": "ThisGuy95",
           "others": [
@@ -7446,6 +7808,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 50664,
           "ms": 55796,
           "rider": "tallon",
           "others": [
@@ -7456,6 +7819,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 55625,
           "ms": 58656,
           "rider": "ThisGuy95",
           "others": [
@@ -7473,6 +7837,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 56226,
           "ms": 61632,
           "rider": "JAMMER | Team HAVOC Racing",
           "others": [
@@ -7483,6 +7848,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 57664,
           "ms": 62648,
           "rider": "Tyler Mcguire | MF DOOM University",
           "others": [
@@ -7493,6 +7859,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 61945,
           "ms": 67328,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -7503,6 +7870,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 68492,
           "ms": 71695,
           "rider": "Saucy417",
           "others": [
@@ -7515,6 +7883,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 71695,
           "ms": 73250,
           "rider": "Kyle Jensen",
           "others": [
@@ -7525,6 +7894,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 62414,
           "ms": 74734,
           "rider": "tallon",
           "others": [
@@ -7542,6 +7912,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 75226,
           "ms": 81812,
           "rider": "johnny zyns",
           "others": [
@@ -7553,6 +7924,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 74734,
           "ms": 82250,
           "rider": "tallon",
           "others": [
@@ -7563,6 +7935,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 87726,
           "ms": 91007,
           "rider": "tallon",
           "others": [
@@ -7573,6 +7946,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 90789,
           "ms": 94921,
           "rider": "Jcraig",
           "others": [
@@ -7583,6 +7957,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 93765,
           "ms": 100796,
           "rider": "ThisGuy95",
           "others": [
@@ -7594,6 +7969,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 98476,
           "ms": 104820,
           "rider": "Saucy417",
           "others": [
@@ -7605,6 +7981,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 108242,
           "ms": 112484,
           "rider": "ThisGuy95",
           "others": [
@@ -7615,6 +7992,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 117101,
           "ms": 121218,
           "rider": "johnny zyns",
           "others": [
@@ -7625,6 +8003,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 124218,
           "ms": 126750,
           "rider": "Jcraig",
           "others": [
@@ -7635,6 +8014,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 122523,
           "ms": 127468,
           "rider": "tallon",
           "others": [
@@ -7645,6 +8025,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 129179,
           "ms": 132015,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -7655,6 +8036,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 130234,
           "ms": 132953,
           "rider": "deegs on 4fatty",
           "others": [
@@ -7665,6 +8047,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 132281,
           "ms": 134968,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7675,6 +8058,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 131742,
           "ms": 137085,
           "rider": "Saucy417",
           "others": [
@@ -7685,6 +8069,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 137492,
           "ms": 143039,
           "rider": "tallon",
           "others": [
@@ -7695,6 +8080,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 140523,
           "ms": 146687,
           "rider": "johnny zyns",
           "others": [
@@ -7712,6 +8098,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 172539,
           "ms": 176156,
           "rider": "Jcraig",
           "others": [
@@ -7722,6 +8109,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 176929,
           "ms": 180656,
           "rider": "tallon",
           "others": [
@@ -7732,6 +8120,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 177554,
           "ms": 181226,
           "rider": "deegs on 4fatty",
           "others": [
@@ -7742,6 +8131,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 179562,
           "ms": 183281,
           "rider": "johnny zyns",
           "others": [
@@ -7752,6 +8142,7 @@
         {
           "type": "pass",
           "lap": 0,
+          "from_ms": 179023,
           "ms": 183656,
           "rider": "JAMMER | Team HAVOC Racing",
           "others": [
@@ -7776,6 +8167,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 197429,
           "ms": 200960,
           "rider": "tallon",
           "others": [
@@ -7786,6 +8178,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 199554,
           "ms": 202257,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7796,6 +8189,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 200117,
           "ms": 203703,
           "rider": "johnny zyns",
           "others": [
@@ -7806,6 +8200,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 202273,
           "ms": 204781,
           "rider": "Josh Vanderhoof",
           "others": [
@@ -7816,6 +8211,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 202843,
           "ms": 206875,
           "rider": "Saucy417",
           "others": [
@@ -7826,6 +8222,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 203117,
           "ms": 208398,
           "rider": "n********",
           "others": [
@@ -7836,6 +8233,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 213578,
           "ms": 219882,
           "rider": "jflock",
           "others": [
@@ -7846,6 +8244,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 215757,
           "ms": 220960,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7856,6 +8255,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 220960,
           "ms": 223781,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -7866,6 +8266,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 225687,
           "ms": 228179,
           "rider": "tallon",
           "others": [
@@ -7876,6 +8277,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 227578,
           "ms": 229953,
           "rider": "johnny zyns",
           "others": [
@@ -7886,6 +8288,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 231882,
           "ms": 234070,
           "rider": "Saucy417",
           "others": [
@@ -7896,6 +8299,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 241062,
           "ms": 247578,
           "rider": "Kyle Jensen",
           "others": [
@@ -7906,6 +8310,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 245664,
           "ms": 252773,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -7917,6 +8322,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 254437,
           "ms": 260062,
           "rider": "Saucy417",
           "others": [
@@ -7927,6 +8333,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 262875,
           "ms": 265515,
           "rider": "Jcraig",
           "others": [
@@ -7944,6 +8351,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 267476,
           "ms": 275156,
           "rider": "PizzaChet | Team HAVOC Racing",
           "others": [
@@ -7954,6 +8362,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 270539,
           "ms": 277921,
           "rider": "ThisGuy95",
           "others": [
@@ -7964,6 +8373,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 284664,
           "ms": 288210,
           "rider": "Jcraig",
           "others": [
@@ -7974,6 +8384,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 310070,
           "ms": 313781,
           "rider": "ThisGuy95",
           "others": [
@@ -7991,6 +8402,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 340906,
           "ms": 343476,
           "rider": "Bryan Hedge | Moto Mods",
           "others": [
@@ -8001,6 +8413,7 @@
         {
           "type": "pass",
           "lap": 1,
+          "from_ms": 328343,
           "ms": 343789,
           "rider": "Saucy417",
           "others": [
@@ -8011,6 +8424,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 344750,
           "ms": 349710,
           "rider": "jflock",
           "others": [
@@ -8021,6 +8435,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 350929,
           "ms": 357148,
           "rider": "n********",
           "others": [
@@ -8031,6 +8446,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 366609,
           "ms": 368070,
           "rider": "Zach N x SpitFire",
           "others": [
@@ -8041,6 +8457,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 381812,
           "ms": 385734,
           "rider": "n********",
           "others": [
@@ -8065,6 +8482,7 @@
         {
           "type": "pass",
           "lap": 2,
+          "from_ms": 517179,
           "ms": 519015,
           "rider": "Saucy417",
           "others": [
@@ -8075,6 +8493,7 @@
         {
           "type": "pass",
           "lap": 3,
+          "from_ms": 522882,
           "ms": 530031,
           "rider": "ThisGuy95",
           "others": [
@@ -8085,6 +8504,7 @@
         {
           "type": "pass",
           "lap": 3,
+          "from_ms": 531328,
           "ms": 538085,
           "rider": "johnny zyns",
           "others": [
@@ -8095,6 +8515,7 @@
         {
           "type": "pass",
           "lap": 3,
+          "from_ms": 530109,
           "ms": 540687,
           "rider": "Saucy417",
           "others": [
@@ -8105,6 +8526,7 @@
         {
           "type": "pass",
           "lap": 4,
+          "from_ms": 564625,
           "ms": 568429,
           "rider": "Jcraig",
           "others": [
@@ -8115,6 +8537,7 @@
         {
           "type": "pass",
           "lap": 3,
+          "from_ms": 606843,
           "ms": 609617,
           "rider": "ThisGuy95",
           "others": [
@@ -8125,6 +8548,7 @@
         {
           "type": "pass",
           "lap": 3,
+          "from_ms": 631476,
           "ms": 637031,
           "rider": "Saucy417",
           "others": [
@@ -8135,6 +8559,7 @@
         {
           "type": "pass",
           "lap": 4,
+          "from_ms": 634718,
           "ms": 637429,
           "rider": "tallon",
           "others": [
@@ -8145,6 +8570,7 @@
         {
           "type": "pass",
           "lap": 4,
+          "from_ms": 656546,
           "ms": 659414,
           "rider": "deegs on 4fatty",
           "others": [
@@ -8169,6 +8595,7 @@
         {
           "type": "pass",
           "lap": 4,
+          "from_ms": 783367,
           "ms": 788320,
           "rider": "ThisGuy95",
           "others": [
@@ -8179,6 +8606,7 @@
         {
           "type": "pass",
           "lap": 4,
+          "from_ms": 807953,
           "ms": 813609,
           "rider": "Saucy417",
           "others": [

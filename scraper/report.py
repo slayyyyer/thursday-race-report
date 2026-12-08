@@ -57,9 +57,9 @@ pass, a start position, a holeshot, weather or a quote. If the digest does not
 say why something happened, do not explain it.
 
 Facts you must not add:
-- A penalty exists only where the play-by-play lists one for that rider in
-  that moto. Never say a rider was penalised in a moto where no penalty is
-  listed for them.
+- A penalty exists only where the results tables in the digest list one for
+  that rider in that moto. Never say a rider was penalised in a moto where no
+  penalty is listed for them.
 - There is no championship, title or points table. The overall is this week's
   result, decided by combined finishing positions. Never call it a
   championship or a title, and never call the position sum points.
@@ -160,7 +160,7 @@ def facts(event: dict) -> str:
         lines += ["", f"{moto['label']}: {moto['entry']} riders, {moto['laps']} laps"]
         for row in rows:
             detail = f"{row['pos']}. {_one_line(row['name'])} - {_total(row)} - {_gap(row)}"
-            if row.get("penalty_ms"):
+            if (row.get("penalty_ms") or 0) >= 100:
                 detail += f" - {row['penalty_ms'] / 1000:.1f}s penalty"
             if row.get("best_ms"):
                 detail += f" - best {_time(row['best_ms'])} on lap {row['best_lap']}"
@@ -221,8 +221,14 @@ def _play_notes(label: str, race: dict) -> list[str]:
         when = "the opening lap" if lap <= 0 else f"lap {lap}"
         if event.get("type") == "pass":
             others = " and ".join(_one_line(name) for name in event["others"])
+            from_ms = event.get("from_ms")
+            span = (
+                f"{_time(from_ms)} to {_time(event['ms'])}"
+                if from_ms is not None
+                else _time(event["ms"])
+            )
             lines.append(
-                f"{_time(event['ms'])} ({when}): {_one_line(event['rider'])} passed "
+                f"{span} ({when}): {_one_line(event['rider'])} passed "
                 f"{others} for {_place(event.get('pos'))}."
             )
         elif event.get("type") == "off":
@@ -243,9 +249,6 @@ def play_by_play(event: dict) -> str:
     lines: list[str] = []
     for moto in event.get("motos") or []:
         lines += _play_notes(moto.get("label") or "Moto", moto)
-    fun = event.get("fun_race") or {}
-    if fun:
-        lines += _play_notes(fun.get("label") or "All-125 race", fun)
     return "\n".join(lines)
 
 

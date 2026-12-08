@@ -823,6 +823,9 @@ def _moto_lead(moto: dict, shape: dict) -> str:
         lead += f" All {started} {noun} completed the {laps} laps."
     else:
         lead += f" {started} {noun} started; {completed} completed the {laps} laps."
+    holeshot = (moto.get("play_by_play") or {}).get("holeshot")
+    if holeshot:
+        lead += f" {holeshot} took the holeshot."
     return lead
 
 
@@ -830,6 +833,10 @@ def _rider_note(
     row: dict, moto: dict, shape: dict, following: dict | None = None
 ) -> str:
     """A short paragraph on one rider's moto, every sentence from the results."""
+    start = (moto.get("play_by_play") or {}).get("start") or []
+    prefix = ""
+    if row["name"] in start:
+        prefix = f"Started {_ordinal(start.index(row['name']) + 1)}. "
     pos = row["pos"]
     laps = row.get("laps") or 0
     total = moto.get("laps") or 0
@@ -884,7 +891,7 @@ def _rider_note(
         )
         lap = f" on lap {row['best_lap']}" if row.get("best_lap") else ""
         note += f" Best lap {_time(row['best_ms'])}{lap} was {rank_text}."
-    return note
+    return prefix + note
 
 
 def moto_sections(event: dict) -> list[dict]:

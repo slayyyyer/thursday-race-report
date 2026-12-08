@@ -14,6 +14,7 @@ from typing import NamedTuple
 
 import censor
 import recap
+from report import source_hash as report_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -782,7 +783,21 @@ def load_reports() -> dict[str, dict]:
 
 def main() -> int:
     events = load_events()
-    reports = load_reports()
+    found = load_reports()
+    reports: dict[str, dict] = {}
+    for event in events:
+        report = found.get(event["slug"])
+        if report is None:
+            continue
+        if report.get("source_hash") != report_hash(event):
+            # The results changed after this report was written.  Do not put
+            # stale prose beside fresh tables: wait for the next model pass.
+            print(
+                f"Skipping stale report for {event['slug']} (the results changed).",
+                file=sys.stderr,
+            )
+            continue
+        reports[event["slug"]] = report
 
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)

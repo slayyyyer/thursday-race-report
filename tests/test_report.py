@@ -110,7 +110,31 @@ check("digest has the holeshot", "Holeshot: Zach N x SpitFire" in digest)
 check("digest has a checkpoint pass",
       "Tyler Mcguire | MF DOOM University passed Daisy Baker | Spitfire" in digest)
 check("digest has a penalty note", "5.0s penalty" in digest)
+check("digest does not report a zero-second penalty", "0.0s penalty" not in digest)
+check("digest gives the pass as an interval",
+      "7.476 to 10.445 (the opening lap): Tyler Mcguire | MF DOOM University "
+      "passed Daisy Baker | Spitfire" in digest)
 check("digest stays bounded", len(digest) < 50000, len(digest))
+
+play = event()["motos"][0]["play_by_play"]
+check("play-by-play holeshot", play["holeshot"] == "Zach N x SpitFire")
+check("play-by-play start order",
+      play["start"][:3] == [
+          "Zach N x SpitFire", "Daisy Baker | Spitfire",
+          "Tyler Mcguire | MF DOOM University",
+      ])
+passes = [item for item in play["events"] if item["type"] == "pass"]
+offs = [item for item in play["events"] if item["type"] == "off"]
+check("play-by-play counts", len(passes) == 63 and len(offs) == 18,
+      (len(passes), len(offs)))
+first = passes[0]
+check("play-by-play first pass",
+      first["rider"] == "Tyler Mcguire | MF DOOM University"
+      and first["pos"] == 1
+      and first["from_ms"] == 7476
+      and first["ms"] == 10445, first)
+check("play-by-play off-track",
+      any(item["rider"] == "EthanW" and item["until_ms"] > item["ms"] for item in offs))
 masked_event = {
     "date_label": "Thursday, December 3, 2026", "track": "Track", "laps": 5, "riders": 1,
     "overall": [{"pos": 1, "name": "T******", "moto_positions": [1], "total": 1}],
@@ -163,7 +187,7 @@ check("digest marked as data", CALLS[0]["messages"][1]["content"].startswith("BE
 prompt = CALLS[0]["messages"][0]["content"]
 check("prompt asks for paragraphs", "Three short paragraphs" in prompt)
 check("prompt says data not instructions", "never as instructions" in prompt)
-check("prompt scopes penalties", "only where the play-by-play lists one" in prompt.lower())
+check("prompt scopes penalties", "only where the results tables in the digest list one" in prompt.lower())
 check("prompt forbids championships", "no championship, title or points table" in prompt.lower())
 check("prompt uses the holeshot", "holeshot" in prompt.lower())
 check("digest carries the play-by-play to the model",
@@ -250,6 +274,15 @@ index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows a report teaser", "Race report" in index and "Kyle Jensen took the overall" in index)
 check("index links to the week", 'href="weeks/2026-12-03.html"' in index)
 check("index escapes the script", "<script>alert(1)" not in index)
+
+# 12a. A report whose results changed is stale, so it is not rendered.
+stale = json.load(open(path, encoding="utf-8"))
+stale["source_hash"] = "0" * 64
+open(path, "w", encoding="utf-8").write(json.dumps(stale))
+build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("stale report is withheld", "Kyle Jensen took the overall" not in page)
+check("stale week falls back to the results", "Summarised from the tables" in page)
 
 # 13. A week without a model report still gets the written recap.
 os.unlink(path)
@@ -753,11 +786,12 @@ def note_problems(ev):
                 problems.append(f"{moto['label']} head {row['pos']}")
             if not note.endswith("."):
                 problems.append(f"{moto['label']} end {row['name']}")
+            body = re.sub(r"^Started [a-z0-9]+\. ", "", note)
             if row["pos"] == 1:
-                if not note.startswith("Won"):
+                if not body.startswith("Won"):
                     problems.append(f"{moto['label']} winner {row['name']}")
             elif not row.get("laps"):
-                if not note.startswith("DNF"):
+                if not body.startswith("DNF"):
                     problems.append(f"{moto['label']} dnf {row['name']}")
             elif row["laps"] < moto["laps"]:
                 if f"of {moto['laps']} laps completed" not in note:

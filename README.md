@@ -132,7 +132,8 @@ order, so a rider dropping out never looks like a rider being passed.
 The race page also carries a time at every checkpoint, not only every lap. `mxsim.play_by_play`
 replays those the way the server's own `racestats.js` does, and `scrape.py` stores the holeshot,
 the start order and every pass or off-track in each race's `play_by_play`. That is what the
-report digest gives the model; the page's own moto notes still come from the lap chart.
+report digest gives the model; the page's moto notes use the lap chart for the moves and the
+play-by-play for the holeshot and each rider's start position.
 
 Every race with at least two laps, two placed riders and lap crossings draws that same order
 as an inline SVG: one line per rider, a point at the end of every lap, position 1 at the top.
@@ -154,8 +155,8 @@ last moto, and a rider who missed a moto scores one place behind that moto's fie
 Every week page opens with a report in the shape of the series' forum post: the Results
 links, every rider's overall with their moto finishes, the written story — the overall and
 how it was decided, the lead changes, the quickest lap and the 125 race — and then a note
-for every rider in every moto: finish and time, gap to the winner and the rider behind,
-bike, best-lap rank, cut penalty, or DNF. Each moto lead adds the winner and margin, then
+for every rider in every moto: start position, finish and time, gap to the winner and the
+rider behind, bike, best-lap rank, cut penalty, or DNF. Each moto lead adds the winner and margin, then
 whatever the race offers — lead changes, the biggest single-lap move, the busiest swap
 between two riders, the quickest lap, the tightest gap — and the field size; the overall
 adds the night's lead changes and, when the busiest leader did not win and led at least
@@ -183,8 +184,11 @@ py -3 scraper/report.py --dry-run            # print it, write nothing
 ```
 
 A model report is rewritten only when its week's results change (the file stores a hash of
-the event), so a normal run makes no requests. Without a key, or if the model fails, a week
-with no stored report keeps the summary written from the results and the run stays green. A model report is
+the event), so a normal run makes no requests. A stored report whose hash no longer matches
+is skipped when the site is built, so fresh tables never sit beside stale prose; that week
+falls back to the generated summary until the next model pass. Without a key, or if the
+model fails, a week with no stored report keeps the summary written from the results and
+the run stays green. A model report is
 labelled with the model's name, and the tables beside it are the source of truth. The index
 shows the latest report's opening paragraph, each week page carries the full text, and the
 workflow writes at most four model reports per run so a long archive catches up over a few

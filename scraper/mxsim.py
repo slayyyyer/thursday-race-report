@@ -221,6 +221,7 @@ class Race:
     time: int
     date: int
     players: list[Player]
+    holeshot_index: int = 1
     firstcheckeredtime: int = 0
     order: list[dict] = field(default_factory=list)
     analyzed: bool = False
@@ -310,6 +311,7 @@ def parse_race_page(html: str, race_id: int, path: str) -> Race:
         time=int(meta.get("time", 0) or 0),
         date=int(meta["date"]),
         players=[players[key] for key in sorted(players)],
+        holeshot_index=int(meta.get("holeshotindex", 1) or 1),
     )
 
 
@@ -631,14 +633,15 @@ def play_by_play(race: Race) -> dict:
     if not race.analyzed:
         analyze(race)
 
-    holeshot = _order_at(race, 1)
+    holeshot_index = race.holeshot_index or 1
+    holeshot = _order_at(race, holeshot_index)
     events: list[dict] = []
     merged: dict[tuple[int, int, int], dict] = {}
 
     for player in race.players:
         times = player.times
         for index in range(max(times) + 1 if times else 0):
-            if index <= 1:
+            if index <= holeshot_index:
                 continue
             before = times.get(index - 1, -1)
             after = times.get(index, -1)
@@ -680,6 +683,7 @@ def play_by_play(race: Race) -> dict:
                     event = {
                         "type": "pass",
                         "lap": position_to_lap(race, index + 1),
+                        "from_ms": to_ms(before - race.starttime),
                         "ms": to_ms(after - race.starttime),
                         "rider": " ".join(player.name.split()),
                         "others": [],
