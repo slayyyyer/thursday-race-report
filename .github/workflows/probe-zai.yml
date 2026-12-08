@@ -28,12 +28,13 @@ jobs:
           print(f"key present={bool(key)} length={len(key)} dotted={'.' in key}")
 
           candidates = [
-              ("https://api.z.ai/api/paas/v4", "glm-5.3-flash"),
+              ("https://api.z.ai/api/paas/v4", "glm-4.7-flash"),
+              ("https://api.z.ai/api/paas/v4", "glm-4.5-flash"),
+              ("https://api.z.ai/api/paas/v4", "glm-4-flash"),
+              ("https://api.z.ai/api/paas/v4", "glm-4.5-flashx"),
+              ("https://api.z.ai/api/paas/v4", "glm-5.3-flashx"),
+              ("https://api.z.ai/api/coding/paas/v4", "glm-5.3-flash"),
               ("https://api.z.ai/api/paas/v4", "glm-4.6"),
-              ("https://api.z.ai/api/paas/v4", "glm-5.4"),
-              ("https://api.z.ai/api/paas/v4", "glm-4.5-air"),
-              ("https://api.z.ai/api/coding/paas/v4", "glm-5.4"),
-              ("https://api.z.ai/api/coding/paas/v4", "glm-4.7"),
           ]
           for base, model in candidates:
               body = json.dumps({
