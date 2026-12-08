@@ -171,7 +171,7 @@ the order changed. Moves come from the lap chart, so they are track order before
 Without a key the story is written by `scraper/recap.py` from the same numbers the tables
 show. Every moto also carries a collapsed Race log built from the same checkpoints: the
 holeshot, the start order and every pass and off-track with its race time. The 125 race has
-one too. With `LLM_API_KEY` set, a model writes the story instead (`scraper/report.py`), and
+one too. With `LLM_API_KEY` set, a model can draft the story instead (`scraper/report.py`), and
 the text is stored in `data/reports/<date>.json` as a draft (`"reviewed": false`). A draft
 is never shown on the site until a person reads it against the tables and sets
 `"reviewed": true`; the page keeps the generated recap until then.
@@ -197,15 +197,17 @@ draft is never published even when it passes. Without a key, or if the
 model fails, a week with no stored report keeps the summary written from the results and
 the run stays green. A model report is
 labelled with the model's name, and the tables beside it are the source of truth. The index
-shows the latest report's opening paragraph, each week page carries the full text, and the
-workflow writes at most four model reports per run so a long archive catches up over a few
+shows the latest reviewed report's opening paragraph, each week page carries the full text,
+and the workflow writes at most four drafts per run so a long archive catches up over a few
 runs.
 
 The digest sent to the provider is the same public results the site already shows — track,
 names, positions, gaps and lap times — plus the server page's checkpoint play-by-play: the
-holeshot, the full start order, every pass and every off-track excursion, with the race time
-and lap. The scraper stores that log in each race's `play_by_play`, so the model can write
-about the opening lap instead of inferring it from the end of each lap.
+holeshot, the full start order, lead changes, top-five passes and a few off-track excursions,
+with the race time and lap. The page's Race log keeps every pass and off; the digest is
+focused so the model is not buried in backmarker moves. The scraper stores that log in each
+race's `play_by_play`, so the model can write about the opening lap instead of inferring it
+from the end of each lap.
 
 ## Censorship
 

@@ -67,10 +67,12 @@ Facts you must not add:
 - Do not say a rider crashed, was injured, had a mechanical problem or made a
   mistake unless the digest says so.
 
-The digest includes the holeshot, the full start order and every pass at a
-checkpoint, with the race time it happened. Use them: a rider's opening lap
-can be told from the gate instead of inferred from the end of the lap. Do not
-move a pass to a lap the digest does not give it.
+The digest includes the holeshot, the full start order, the lead changes and
+the top-five passes at a checkpoint, plus a few off-track excursions, with
+the race time. It leaves out other moves, so never say a pass did not happen
+just because it is absent. Use what is there: a rider's opening lap can be
+told from the gate instead of inferred from the end of the lap. Do not move a
+pass to a lap the digest does not give it.
 
 Style:
 - Three short paragraphs, 220 to 320 words, plain prose. No headings, no
