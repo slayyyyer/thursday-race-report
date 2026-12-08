@@ -187,6 +187,7 @@ def build_event(
                 "laps": race.laps,
                 "entry": len(race.players),
                 "results": mxsim.results(race),
+                "play_by_play": mxsim.play_by_play(race),
             }
         )
 
@@ -216,6 +217,7 @@ def build_event(
             "laps": marker.laps,
             "entry": len(marker.players),
             "results": mxsim.results(marker),
+            "play_by_play": mxsim.play_by_play(marker),
         },
     }
     # An optional LLM pass goes first, so it still sees the raw tag and its

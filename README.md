@@ -129,6 +129,11 @@ rebuild the running order at the end of every lap, which is how it knows moves, 
 lead changes and laps led. A rider with no crossing for a lap is left out of that lap's
 order, so a rider dropping out never looks like a rider being passed.
 
+The race page also carries a time at every checkpoint, not only every lap. `mxsim.play_by_play`
+replays those the way the server's own `racestats.js` does, and `scrape.py` stores the holeshot,
+the start order and every pass or off-track in each race's `play_by_play`. That is what the
+report digest gives the model; the page's own moto notes still come from the lap chart.
+
 Every race with at least two laps, two placed riders and lap crossings draws that same order
 as an inline SVG: one line per rider, a point at the end of every lap, position 1 at the top.
 A line breaks where a rider has no crossing and a rider with none is not drawn, so a dropout
@@ -186,7 +191,10 @@ workflow writes at most four model reports per run so a long archive catches up 
 runs.
 
 The digest sent to the provider is the same public results the site already shows — track,
-names, positions, gaps and lap times — and nothing else.
+names, positions, gaps and lap times — plus the server page's checkpoint play-by-play: the
+holeshot, the full start order, every pass and every off-track excursion, with the race time
+and lap. The scraper stores that log in each race's `play_by_play`, so the model can write
+about the opening lap instead of inferring it from the end of each lap.
 
 ## Censorship
 

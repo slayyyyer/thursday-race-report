@@ -570,7 +570,917 @@
           "lap_cum": [],
           "gap_ms": null
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "Zach N x SpitFire",
+          "Noah Karassy | NCK",
+          "Tyler Mcguire",
+          "Alice Petersen | Spitfire",
+          "Peyton Echols",
+          "n8n8 | spitfire!",
+          "Josh Vanderhoof",
+          "PizzaChet | Team HAVOC Racing",
+          "Shack"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 9757,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Tyler Mcguire",
+              "Zach N x SpitFire",
+              "Noah Karassy | NCK"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10093,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10296,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10765,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Tyler Mcguire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10875,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Tyler Mcguire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 11523,
+            "rider": "Shack",
+            "until_ms": 25242
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11929,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Tyler Mcguire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 13265,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 13710,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15242,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 19976,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20273,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20835,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22257,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22359,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23218,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24859,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26437,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tyler Mcguire",
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28125,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 31039,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 31132,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 41507,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 45789,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 47757,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 49539,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 49906,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 50031,
+            "rider": "Peyton Echols",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 55375,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 56851,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tyler Mcguire",
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 61507,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Tyler Mcguire",
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 61734,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 63093,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 74093,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 75031,
+            "rider": "Peyton Echols",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 76593,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 78390,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 84125,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 86312,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 91453,
+            "rider": "Shack",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 95015,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 98320,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 104906,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 108570,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 112015,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 117320,
+            "rider": "Peyton Echols",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 118203,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 124679,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 128820,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 131015,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 132234,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 143593,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 160828,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 165789,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 169109,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 198382,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 199734,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 201523,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 208531,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 210046,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 215726
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 211640,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 215351,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 245007,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 248171,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 252546,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 272953,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 277406,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 282859,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 288929,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 291835,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 294554,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 346359,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 368320,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 377500,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 385320,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 404781,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 418093,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 421250,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 429453,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 435500,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 452492,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 479640,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 515640,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 523820,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 530390,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 533601,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 572570,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 575796,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 598242,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 622546,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          }
+        ]
+      }
     },
     {
       "label": "Moto 2",
@@ -1099,7 +2009,909 @@
           "gap_ms": null,
           "laps_down": 2
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Peyton Echols",
+        "start": [
+          "Peyton Echols",
+          "Zach N x SpitFire",
+          "Tyler Mcguire",
+          "Daisy Baker | Spitfire",
+          "Alice Petersen | Spitfire",
+          "PizzaChet | Team HAVOC Racing",
+          "Noah Karassy | NCK",
+          "Shack",
+          "Josh Vanderhoof",
+          "n8n8 | spitfire!",
+          "JAMMER | Team HAVOC Racing"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 9351,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tyler Mcguire",
+              "Peyton Echols",
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 9812,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Tyler Mcguire",
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 9867,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10148,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10156,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12757,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 13554,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Shack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 13554,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 18015
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15453,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15757,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 17804,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18078,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18148,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 19937,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20320,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Shack",
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 21843,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23828,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24421,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Shack",
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24820,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Shack"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 27515,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 27820,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 27937,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28375,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28554,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 29062,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 29679,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 30921,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 31609,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 32179,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 35414,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Shack"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 37554,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 37695,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 38476,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 40726,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 45359,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46445,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46476,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46656,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 49101,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 51093,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 53906,
+            "rider": "Peyton Echols",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 65828,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 73343,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "JAMMER | Team HAVOC Racing",
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 74335,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Josh Vanderhoof"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 77468,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 80890,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Shack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 81054,
+            "rider": "Shack",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 87179,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Shack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 91960,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Shack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 95078,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 97664,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 100164,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 100296,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 101679,
+            "rider": "Peyton Echols",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 105148,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 136648,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 161023,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 191914,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 197125,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 198593,
+            "rider": "Shack",
+            "until_ms": 207070
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 204500,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 209703,
+            "rider": "Peyton Echols",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 229031,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 236640,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 241796,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 248820,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 253609,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 265101,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 269937,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 270210,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 277093,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 278859,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 284390,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 293421
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 312703,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 332867
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 349968,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 367382,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 389593,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 390812,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 405515,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 428570,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 440429
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 448351,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 453562,
+            "rider": "Shack",
+            "until_ms": 470257
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 471781,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 498984,
+            "rider": "Peyton Echols",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 512890,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 529843,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 547304,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 556414,
+            "rider": "Peyton Echols",
+            "until_ms": 571914
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 561765,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          }
+        ]
+      }
     },
     {
       "label": "Moto 3",
@@ -1613,7 +3425,643 @@
           "lap_cum": [],
           "gap_ms": null
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Tyler Mcguire",
+        "start": [
+          "Tyler Mcguire",
+          "Zach N x SpitFire",
+          "Noah Karassy | NCK",
+          "Daisy Baker | Spitfire",
+          "Peyton Echols",
+          "Shack",
+          "n8n8 | spitfire!",
+          "PizzaChet | Team HAVOC Racing",
+          "Josh Vanderhoof",
+          "JAMMER | Team HAVOC Racing",
+          "Alice Petersen | Spitfire"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 9843,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10023,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10554,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Shack",
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10742,
+            "rider": "Shack",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11109,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "PizzaChet | Team HAVOC Racing",
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11125,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Zach N x SpitFire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11539,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11820,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11929,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14453,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14968,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20000,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20046,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22273,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24390,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28218,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 30218,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 32218,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Shack"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 36093,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 45429,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46226,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 52273,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Shack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 56929,
+            "rider": "Shack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 61671,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Shack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 67632,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 74687,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 75054,
+            "rider": "Shack",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 75226,
+            "rider": "Tyler Mcguire",
+            "others": [
+              "Noah Karassy | NCK"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 81125,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 81476,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Shack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 85453,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 88156,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 99671,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 101523,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Shack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 108109,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Shack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 130828,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 155898,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 163906,
+            "rider": "Noah Karassy | NCK",
+            "others": [
+              "Tyler Mcguire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 169031,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 230984,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 248703,
+            "rider": "Peyton Echols",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 264992,
+            "rider": "Peyton Echols",
+            "until_ms": 277960
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 282531,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 301554,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 312773,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 326937,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 334976,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 378789,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 388843,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 389742,
+            "rider": "Peyton Echols",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 395351,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 395375,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 407281,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 408148,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 413828,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Shack"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 429781,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 450515,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 459007,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 488054,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Shack"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 505726,
+            "rider": "Shack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 520500,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          }
+        ]
+      }
     }
   ],
   "overall": [
@@ -2215,6 +4663,559 @@
         "lap_cum": [],
         "gap_ms": null
       }
-    ]
+    ],
+    "play_by_play": {
+      "holeshot": "Kyle Jensen",
+      "start": [
+        "Kyle Jensen",
+        "Zach N x SpitFire",
+        "Alice Petersen | Spitfire",
+        "Tyler Mcguire",
+        "Peyton Echols",
+        "Josh Vanderhoof",
+        "n8n8 | spitfire!",
+        "PizzaChet | Team HAVOC Racing",
+        "Noah Karassy | NCK"
+      ],
+      "events": [
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 9953,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Kyle Jensen",
+            "Zach N x SpitFire"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 10164,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 10414,
+          "rider": "Tyler Mcguire",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11132,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Peyton Echols",
+            "Kyle Jensen",
+            "Josh Vanderhoof"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11523,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Peyton Echols",
+            "Kyle Jensen"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11718,
+          "rider": "Noah Karassy | NCK",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Peyton Echols",
+            "Kyle Jensen"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11937,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Peyton Echols",
+            "Kyle Jensen"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13195,
+          "rider": "Peyton Echols",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 14656,
+          "rider": "Tyler Mcguire",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 16242,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 17507,
+          "rider": "Tyler Mcguire",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 17835,
+          "rider": "Peyton Echols",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Kyle Jensen",
+            "Noah Karassy | NCK"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 18054,
+          "rider": "Kyle Jensen",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Noah Karassy | NCK"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 18265,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 18578,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 20242,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 20554,
+          "rider": "Peyton Echols",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 21070,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 23203,
+          "rider": "Peyton Echols",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 28718,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 35937,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 36398,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 47125,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 66312,
+          "rider": "Noah Karassy | NCK",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 72859,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Peyton Echols",
+            "n8n8 | spitfire!"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 77734,
+          "rider": "Peyton Echols",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 78289,
+          "rider": "Noah Karassy | NCK",
+          "others": [
+            "Josh Vanderhoof",
+            "n8n8 | spitfire!"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 79312,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Josh Vanderhoof",
+            "n8n8 | spitfire!"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 79695,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 81359,
+          "rider": "Noah Karassy | NCK",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 86992,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 87437,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 87828,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 93281,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 97750,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Noah Karassy | NCK"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 100421,
+          "rider": "Peyton Echols",
+          "others": [
+            "Josh Vanderhoof",
+            "Noah Karassy | NCK",
+            "n8n8 | spitfire!"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 101781,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Josh Vanderhoof",
+            "Noah Karassy | NCK"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 102421,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 103109,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Noah Karassy | NCK"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 109570,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 110750,
+          "rider": "Peyton Echols",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 118726,
+          "rider": "Noah Karassy | NCK",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 119929,
+          "rider": "Peyton Echols",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 121171,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 217273,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 240117,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Peyton Echols"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 295640,
+          "rider": "Peyton Echols",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 322609,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 342578,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 345234,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 354000,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 361070
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 355976,
+          "rider": "Peyton Echols",
+          "until_ms": 369226
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 608968,
+          "rider": "Peyton Echols",
+          "until_ms": 617945
+        }
+      ]
+    }
   }
 }

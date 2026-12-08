@@ -331,7 +331,518 @@
           "gap_ms": null,
           "laps_down": 4
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "sully",
+          "Josh Vanderhoof",
+          "Zach N x SpitFire",
+          "BIG R. | Privateer",
+          "PizzaChet | Team HAVOC Racing",
+          "Cooper Mullins"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12765,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 14312,
+            "rider": "sully",
+            "until_ms": 24937
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 22914,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 27960
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 30882,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 34679
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 32531,
+            "rider": "sully",
+            "until_ms": 38234
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 41875,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 45960
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 49593,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 53757,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof",
+              "BIG R. | Privateer"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 55664,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 58148,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 62765
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 59765,
+            "rider": "sully",
+            "until_ms": 67070
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 72273,
+            "rider": "sully",
+            "until_ms": 86343
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 95609,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 97601,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 102140,
+            "rider": "sully",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 105171,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 120062
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 121640,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 131476
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 127992,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 127992,
+            "rider": "sully",
+            "until_ms": 139578
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 149679,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "sully"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 159203,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 169562
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 161148,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 163515,
+            "rider": "sully",
+            "until_ms": 177765
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 171835,
+            "rider": "Cooper Mullins",
+            "until_ms": 176828
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 175867,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 178273
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 186351,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 189062
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 219304,
+            "rider": "Cooper Mullins",
+            "until_ms": 232578
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 227179,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 230078
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 246195,
+            "rider": "Cooper Mullins",
+            "until_ms": 250414
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 259914,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 262437,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 269554
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 273265,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 276968
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 287601,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 302632
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 303437,
+            "rider": "sully",
+            "until_ms": 306875
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 315765,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 319585,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 324328,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 346054,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 348593
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 349007,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "sully"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 366421,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 407773,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 452421,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 455132
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 454164,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 458703
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 467085,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 479218,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 481617
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 494656,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 496695,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 499867,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 502406
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 522843,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 529000
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 529000,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 531484
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 570468,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 581562
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 597171,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 611171
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 597257,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "sully"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 599523,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 612773
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 608335,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 618828,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 655960,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 669062
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 682281,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 685781
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 687171,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 700476
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 702492,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 706898
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 708734,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 722304
+          }
+        ]
+      }
     },
     {
       "label": "Moto 2",
@@ -676,7 +1187,465 @@
           "gap_ms": null,
           "laps_down": 2
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "BIG R. | Privateer",
+          "Josh Vanderhoof",
+          "Zach N x SpitFire",
+          "PizzaChet | Team HAVOC Racing",
+          "sully"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 7945,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12664,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18843,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 19382,
+            "rider": "sully",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22781,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 25000,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26289,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 53421,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 58039,
+            "rider": "sully",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 59710,
+            "rider": "sully",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 60921,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 72328,
+            "rider": "sully",
+            "until_ms": 79789
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 82421,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 91445,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 108445,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 112078
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 127921,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 132007
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 141437,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 144656
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 175976,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 192828
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 179289,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 182234
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 184429,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 188898
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 192531,
+            "rider": "sully",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 200851,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "sully"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 201203,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 205593
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 222437,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 226898
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 239773,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 252203
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 270148,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 272703
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 279437,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "sully"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 284640,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 286523,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 301101,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 303296
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 308156,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "BIG R. | Privateer"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 328507,
+            "rider": "BIG R. | Privateer",
+            "until_ms": 331640
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 347804,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "sully"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 348187,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 354546
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 357710,
+            "rider": "BIG R. | Privateer",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 362203,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 377375,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 379984
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 379429,
+            "rider": "sully",
+            "until_ms": 384585
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 383265,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 394062
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 391718,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "sully"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 400890,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 404312,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 426968,
+            "rider": "sully",
+            "until_ms": 441750
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 461187,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 464226
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 465992,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 472734
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 479085,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 529562,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 535656
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 532015,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 536218
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 532070,
+            "rider": "sully",
+            "until_ms": 538820
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 554328,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 569023
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 554750,
+            "rider": "sully",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 570187,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 575726
+          }
+        ]
+      }
     },
     {
       "label": "Moto 3",
@@ -1050,7 +2019,813 @@
           "gap_ms": null,
           "laps_down": 2
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Doug Bauer | GWR",
+        "start": [
+          "Doug Bauer | GWR",
+          "Daisy Baker | Spitfire",
+          "Zinc",
+          "sully",
+          "Josh Vanderhoof",
+          "PizzaChet | Team HAVOC Racing",
+          "Zach N x SpitFire",
+          "CP 18 I CBK RACING"
+        ],
+        "events": [
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 5257,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 9281
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 5820,
+            "rider": "Zinc",
+            "until_ms": 19601
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 8210,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10554,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11632,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11757,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14718,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23187,
+            "rider": "sully",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24203,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26273,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28179,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 28734,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 33296,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 36882,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 39539,
+            "rider": "Zinc",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 51320,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 55359,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 55734,
+            "rider": "Zinc",
+            "until_ms": 60046
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 58414,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 66648
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 58585,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 66648,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 71187
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 68101,
+            "rider": "Zinc",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 68375,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 71289
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 73453,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 76507
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 76523,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 79804
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 78789,
+            "rider": "Zinc",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 82578,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 90148,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 94132
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 91804,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 94101
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 105609,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 106851,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 111398
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 113031,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 118679
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 133765,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 138054
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 136023,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zinc"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 140054,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 150281,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 154257
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 154335,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 158078
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 157351,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Zinc"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 162984,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 166843
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 169421,
+            "rider": "Zinc",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 171093,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "sully"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 173046,
+            "rider": "sully",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 173234,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 179296
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 209671,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 225007
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 214804,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 219023,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 229671
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 221585,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 225656
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 228015,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 230539
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 242328,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 258625
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 255546,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "sully"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 256718,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 264023
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 260078,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 262468,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 266593
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 262921,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 265500
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 279710,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 289085
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 285125,
+            "rider": "sully",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 290750,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 293390
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 305726,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 311203
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 310367,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 331031
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 320125,
+            "rider": "sully",
+            "until_ms": 323203
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 338679,
+            "rider": "Zinc",
+            "until_ms": 344437
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 354765,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 362250
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 382812,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 386195
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 391375,
+            "rider": "Zinc",
+            "until_ms": 397234
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 392625,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 397710
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 413601,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 417820
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 426820,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 439367,
+            "rider": "Zinc",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 456632,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 465085
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 463140,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 467343
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 471421,
+            "rider": "Zinc",
+            "until_ms": 474109
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 475562,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 480648
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 477179,
+            "rider": "Zinc",
+            "until_ms": 485390
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 487453,
+            "rider": "sully",
+            "until_ms": 505890
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 495382,
+            "rider": "Zinc",
+            "until_ms": 499398
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 505039,
+            "rider": "Zinc",
+            "until_ms": 516132
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 508468,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 525375
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 518750,
+            "rider": "Zinc",
+            "until_ms": 523507
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 535804,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 538226
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 555554,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "CP 18 I CBK RACING"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 573242,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "sully"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 578531,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 586609
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 596273,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 599617
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 603687,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 603687,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 606093
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 606718,
+            "rider": "Zinc",
+            "until_ms": 609718
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 606882,
+            "rider": "sully",
+            "until_ms": 609296
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 610718,
+            "rider": "sully",
+            "until_ms": 614812
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 612093,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 634125
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 623656,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 634609
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 638945,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 655046
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 664257,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 675367
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 665890,
+            "rider": "CP 18 I CBK RACING",
+            "until_ms": 670101
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 675367,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 678593
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 711257,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 714382
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 720078,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 725625
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 790781,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 805265
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 843460,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 846507
+          }
+        ]
+      }
     }
   ],
   "overall": [
@@ -1554,6 +3329,520 @@
         "lap_cum": [],
         "gap_ms": null
       }
-    ]
+    ],
+    "play_by_play": {
+      "holeshot": "Josh Vanderhoof",
+      "start": [
+        "Josh Vanderhoof",
+        "Doug Bauer | GWR",
+        "Zinc",
+        "PizzaChet | Team HAVOC Racing",
+        "Zach N x SpitFire",
+        "CP 18 I CBK RACING",
+        "BC318 I CBK RACING",
+        "sully 118"
+      ],
+      "events": [
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 6875,
+          "rider": "Doug Bauer | GWR",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13171,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Josh Vanderhoof",
+            "Zinc"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13335,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 16757,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 16757,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 27203
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 19210,
+          "rider": "BC318 I CBK RACING",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 22828,
+          "rider": "Zinc",
+          "others": [
+            "BC318 I CBK RACING"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 23523,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Josh Vanderhoof"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 28460,
+          "rider": "Zinc",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Josh Vanderhoof"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 28601,
+          "rider": "BC318 I CBK RACING",
+          "until_ms": 34445
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 29843,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 34578,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 35906,
+          "rider": "BC318 I CBK RACING",
+          "others": [
+            "Josh Vanderhoof",
+            "Zinc"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 36265,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 40859,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 44968,
+          "rider": "BC318 I CBK RACING",
+          "until_ms": 771296
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 47695,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 52031
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 55429,
+          "rider": "Doug Bauer | GWR",
+          "until_ms": 57789
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 60968,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 66304
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 63093,
+          "rider": "Zinc",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 76109,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 77882,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 84937
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 98617,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 109718,
+          "rider": "Zinc",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 135507,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 138687,
+          "rider": "Zinc",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 141453,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 151929
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 145140,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 148570
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 164109,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Zinc"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 171539,
+          "rider": "Zinc",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 186375,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 189023
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 187273,
+          "rider": "sully 118",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 189078,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "sully 118"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 191968,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 198023,
+          "rider": "sully 118",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 211695,
+          "rider": "CP 18 I CBK RACING",
+          "others": [
+            "Doug Bauer | GWR"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 233218,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "Doug Bauer | GWR",
+            "CP 18 I CBK RACING"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 241492,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 246351
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 251914,
+          "rider": "sully 118",
+          "until_ms": 259101
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 261820,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 265328
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 308523,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 310906
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 319726,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 322289
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 323656,
+          "rider": "sully 118",
+          "until_ms": 339078
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 358023,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 363343
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 375218,
+          "rider": "CP 18 I CBK RACING",
+          "until_ms": 386875
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 402539,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 405437
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 407460,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 410734
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 426117,
+          "rider": "Doug Bauer | GWR",
+          "until_ms": 428468
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 433945,
+          "rider": "Doug Bauer | GWR",
+          "until_ms": 436460
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 471812,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 476890
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 482609,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 486882
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 553468,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 584757
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 596718,
+          "rider": "Doug Bauer | GWR",
+          "until_ms": 603257
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 614265,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 625250
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 629765,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 643984
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 668242,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 672929
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 698710,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 712625
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 700664,
+          "rider": "Josh Vanderhoof",
+          "until_ms": 706195
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 727335,
+          "rider": "Josh Vanderhoof",
+          "until_ms": 731929
+        }
+      ]
+    }
   }
 }

@@ -560,7 +560,812 @@
           "gap_ms": null,
           "laps_down": 3
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Zach N x SpitFire",
+        "start": [
+          "Zach N x SpitFire",
+          "Daisy Baker | Spitfire",
+          "Tyler Mcguire | MF DOOM University",
+          "EthanW",
+          "Kyle Jensen",
+          "PizzaChet | Team HAVOC Racing",
+          "Jet | ball so hard university",
+          "JAMMER | Team HAVOC Racing",
+          "Josh Vanderhoof",
+          "Saucy417",
+          "ThisGuy95",
+          "Andy Hack"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10445,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10820,
+            "rider": "EthanW",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11195,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11492,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "JAMMER | Team HAVOC Racing",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11531,
+            "rider": "Saucy417",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "JAMMER | Team HAVOC Racing",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11671,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11875,
+            "rider": "Andy Hack",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12078,
+            "rider": "ThisGuy95",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14703,
+            "rider": "EthanW",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15046,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15328,
+            "rider": "Saucy417",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15750,
+            "rider": "Andy Hack",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15921,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 16726,
+            "rider": "EthanW",
+            "until_ms": 22820
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 17789,
+            "rider": "Saucy417",
+            "others": [
+              "Zach N x SpitFire",
+              "Jet | ball so hard university"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18468,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Zach N x SpitFire",
+              "Andy Hack"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 18468,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 26468
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18859,
+            "rider": "ThisGuy95",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Zach N x SpitFire",
+              "Andy Hack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18914,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Zach N x SpitFire",
+              "Andy Hack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22828,
+            "rider": "Andy Hack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23531,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 23531,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 29695
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24265,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 30351,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 42492,
+            "rider": "Saucy417",
+            "until_ms": 52304
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 47023,
+            "rider": "ThisGuy95",
+            "until_ms": 69531
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 47296,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 47296,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 61007
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 47671,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 53664,
+            "rider": "Andy Hack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 55085,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "EthanW"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 55250,
+            "rider": "Kyle Jensen",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 65937,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 67390,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 68398,
+            "rider": "Andy Hack",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 84164,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jet | ball so hard university",
+              "Saucy417"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 89085,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 89195,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 89906,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 106828
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 97843,
+            "rider": "ThisGuy95",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 98093,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 98343,
+            "rider": "Andy Hack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 102179,
+            "rider": "Andy Hack",
+            "others": [
+              "Josh Vanderhoof",
+              "Saucy417"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 103585,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 136968,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 137343,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 195203,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 202867,
+            "rider": "Kyle Jensen",
+            "until_ms": 209046
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 203437,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "EthanW"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 208578,
+            "rider": "Andy Hack",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 213546,
+            "rider": "Andy Hack",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 213593,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 218750,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 222289,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 226562
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 238570,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Jet | ball so hard university",
+              "Andy Hack"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 239304,
+            "rider": "ThisGuy95",
+            "others": [
+              "Jet | ball so hard university",
+              "Andy Hack"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 239843,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 244132,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "ThisGuy95",
+              "Jet | ball so hard university"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 247187,
+            "rider": "Andy Hack",
+            "others": [
+              "ThisGuy95",
+              "Jet | ball so hard university"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 262367,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 265359,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 316437,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 328937
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 327570,
+            "rider": "Kyle Jensen",
+            "until_ms": 345054
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 330882,
+            "rider": "Saucy417",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 334515,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "EthanW"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 371757,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 372218,
+            "rider": "Saucy417",
+            "until_ms": 389460
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 396976,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 404890
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 407039,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 408992,
+            "rider": "EthanW",
+            "until_ms": 414085
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 425992,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 442148,
+            "rider": "EthanW",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 489140,
+            "rider": "Jet | ball so hard university",
+            "until_ms": 507601
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 527195,
+            "rider": "Saucy417",
+            "until_ms": 543421
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 547460,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 603429,
+            "rider": "Jet | ball so hard university",
+            "until_ms": 609687
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 605585,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 620062
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 637585,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 638718,
+            "rider": "ThisGuy95",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 656882,
+            "rider": "Andy Hack",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 692367,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          }
+        ]
+      }
     },
     {
       "label": "Moto 2",
@@ -1306,7 +2111,1374 @@
           "gap_ms": null,
           "laps_down": 3
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Zach N x SpitFire",
+        "start": [
+          "Zach N x SpitFire",
+          "Kyle Jensen",
+          "Tyler Mcguire | MF DOOM University",
+          "Jet | ball so hard university",
+          "Saucy417",
+          "Daisy Baker | Spitfire",
+          "plug.co",
+          "Andy Hack",
+          "Jcraig",
+          "Tallons tight little p****",
+          "PizzaChet | Team HAVOC Racing",
+          "EthanW",
+          "Josh Vanderhoof",
+          "tallon",
+          "ThisGuy95",
+          "JAMMER | Team HAVOC Racing"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10867,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10953,
+            "rider": "Saucy417",
+            "others": [
+              "Jet | ball so hard university",
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12000,
+            "rider": "plug.co",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12500,
+            "rider": "Jcraig",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14992,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18789,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Jet | ball so hard university",
+              "plug.co"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18789,
+            "rider": "plug.co",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 18968,
+            "rider": "Jcraig",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20226,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20289,
+            "rider": "Andy Hack",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22132,
+            "rider": "Saucy417",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22343,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 22804,
+            "rider": "Jcraig",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23367,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26460,
+            "rider": "plug.co",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26914,
+            "rider": "EthanW",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 33031,
+            "rider": "EthanW",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 34117,
+            "rider": "Jcraig",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 34812,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Andy Hack",
+              "plug.co"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 35242,
+            "rider": "Andy Hack",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 39210,
+            "rider": "EthanW",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 40625,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 46523,
+            "rider": "Kyle Jensen",
+            "until_ms": 65289
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46531,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 46554,
+            "rider": "Jcraig",
+            "until_ms": 65875
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 47992,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "tallon"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 49078,
+            "rider": "Jet | ball so hard university",
+            "until_ms": 67500
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 53351,
+            "rider": "plug.co",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 55289,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 63492
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 55812,
+            "rider": "tallon",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 57132,
+            "rider": "Tallons tight little p****",
+            "until_ms": 75921
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 57398,
+            "rider": "Andy Hack",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Saucy417"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 60468,
+            "rider": "EthanW",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Saucy417"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 62835,
+            "rider": "plug.co",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Saucy417"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 63210,
+            "rider": "ThisGuy95",
+            "others": [
+              "Josh Vanderhoof",
+              "tallon"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 63554,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "tallon"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 67132,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 102046
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 70578,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 72429,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 73187,
+            "rider": "ThisGuy95",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 75320,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Jet | ball so hard university",
+              "Kyle Jensen"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 77593,
+            "rider": "Jcraig",
+            "others": [
+              "Jet | ball so hard university",
+              "Kyle Jensen"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 87750,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 89093,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 92351,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 93929,
+            "rider": "ThisGuy95",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 95320,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 95929,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 96507,
+            "rider": "Jcraig",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 99453,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 102351,
+            "rider": "ThisGuy95",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 103937,
+            "rider": "Kyle Jensen",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 104250,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 105125,
+            "rider": "Jcraig",
+            "others": [
+              "Josh Vanderhoof",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 105164,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 106398,
+            "rider": "Saucy417",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 106859,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 109203,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 111007,
+            "rider": "plug.co",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 112796,
+            "rider": "EthanW",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 113671,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 122445
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 126390,
+            "rider": "Kyle Jensen",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 128382,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 129578,
+            "rider": "Saucy417",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 130523,
+            "rider": "ThisGuy95",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 132218,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 132382,
+            "rider": "tallon",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 132390,
+            "rider": "Saucy417",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 132632,
+            "rider": "Jcraig",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 132773,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 136406,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 138765,
+            "rider": "Saucy417",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 141375,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 148460,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 151312,
+            "rider": "EthanW",
+            "until_ms": 159171
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 151875,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 154546,
+            "rider": "plug.co",
+            "until_ms": 169882
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 174242,
+            "rider": "Saucy417",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 179898,
+            "rider": "EthanW",
+            "until_ms": 188320
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 180132,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "tallon"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 184070,
+            "rider": "Saucy417",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 184656,
+            "rider": "plug.co",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 187023,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 188054,
+            "rider": "Kyle Jensen",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 190992,
+            "rider": "Andy Hack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 198570,
+            "rider": "plug.co",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 199468,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 202085,
+            "rider": "tallon",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 210554,
+            "rider": "plug.co",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 213242,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 214539,
+            "rider": "Saucy417",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 218320,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 222867,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 223265,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 226171,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 238343,
+            "rider": "Saucy417",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 270195,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 280187,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 303734,
+            "rider": "EthanW",
+            "until_ms": 320539
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 307046,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 309960,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 316421,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 15
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 325195,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 327632,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 328765,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 337523,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 341593,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 341718,
+            "rider": "Kyle Jensen",
+            "others": [
+              "plug.co"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 344117,
+            "rider": "Saucy417",
+            "until_ms": 373500
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 356328,
+            "rider": "plug.co",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 371476,
+            "rider": "ThisGuy95",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 407500,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "until_ms": 413554
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 408921,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 414070
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 438054,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 444570
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 442757,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 442921,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 456484,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 492062,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 496679,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 498929,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 504484,
+            "rider": "Tallons tight little p****",
+            "until_ms": 522445
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 504937,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 533242
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 517421,
+            "rider": "Jcraig",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 519156,
+            "rider": "EthanW",
+            "until_ms": 534242
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 526750,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 539656,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 551429
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 568125,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 570046,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 578679,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 589890,
+            "rider": "ThisGuy95",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 602320,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 627257
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 614031,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 618796,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 623460,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 638500,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 640562,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 665218,
+            "rider": "Tallons tight little p****",
+            "until_ms": 685085
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 669664,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 735695,
+            "rider": "Jcraig",
+            "until_ms": 740773
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 751375,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 10
+          }
+        ]
+      }
     },
     {
       "label": "Moto 3",
@@ -2123,7 +4295,1602 @@
           "gap_ms": null,
           "laps_down": 1
         }
-      ]
+      ],
+      "play_by_play": {
+        "holeshot": "Zach N x SpitFire",
+        "start": [
+          "Zach N x SpitFire",
+          "Jet | ball so hard university",
+          "Kyle Jensen",
+          "Daisy Baker | Spitfire",
+          "EthanW",
+          "Tyler Mcguire | MF DOOM University",
+          "Jcraig",
+          "Tallons tight little p****",
+          "Josh Vanderhoof",
+          "PizzaChet | Team HAVOC Racing",
+          "Michael Hauserman",
+          "Andy Hack",
+          "Wallo Fausto",
+          "JAMMER | Team HAVOC Racing",
+          "tallon",
+          "Saucy417",
+          "ThisGuy95"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10687,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Jet | ball so hard university",
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 10921,
+            "rider": "EthanW",
+            "others": [
+              "Jet | ball so hard university",
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 11187,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Tyler Mcguire | MF DOOM University",
+              "Jcraig"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 12570,
+            "rider": "Michael Hauserman",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 14734,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jet | ball so hard university",
+              "EthanW"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15523,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 15593,
+            "rider": "Jcraig",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 16625,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 45992
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 16781,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 17695,
+            "rider": "Jcraig",
+            "others": [
+              "Jet | ball so hard university",
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 17710,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 19539,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 19726,
+            "rider": "Andy Hack",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20328,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 20570,
+            "rider": "EthanW",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 21250,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 21445,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 23593,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 24578,
+            "rider": "tallon",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 26007,
+            "rider": "Saucy417",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 15
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 27195,
+            "rider": "ThisGuy95",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 16
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 30359,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 31359,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 33695,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 36265,
+            "rider": "Jcraig",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 38101,
+            "rider": "EthanW",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 38539,
+            "rider": "tallon",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 38718,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 39593,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 40000,
+            "rider": "Andy Hack",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 41023,
+            "rider": "ThisGuy95",
+            "others": [
+              "JAMMER | Team HAVOC Racing",
+              "Saucy417"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 41187,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 41500,
+            "rider": "Saucy417",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 43460,
+            "rider": "tallon",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 45703,
+            "rider": "ThisGuy95",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 46132,
+            "rider": "Saucy417",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 49914,
+            "rider": "Andy Hack",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 50281,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 51531,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 51632,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 53625,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Michael Hauserman"
+            ],
+            "pos": 16
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 54171,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Josh Vanderhoof",
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 55421,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 56328,
+            "rider": "Jcraig",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 56898,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 58257,
+            "rider": "ThisGuy95",
+            "others": [
+              "Andy Hack",
+              "tallon"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 60273,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 61445,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire",
+              "Kyle Jensen",
+              "PizzaChet | Team HAVOC Racing",
+              "Wallo Fausto"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 61476,
+            "rider": "Saucy417",
+            "others": [
+              "Andy Hack",
+              "tallon"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 62734,
+            "rider": "ThisGuy95",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Wallo Fausto"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 65460,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 15
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 66093,
+            "rider": "Jet | ball so hard university",
+            "others": [
+              "Jcraig"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 66703,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 66773,
+            "rider": "Saucy417",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 67593,
+            "rider": "ThisGuy95",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 68851,
+            "rider": "Andy Hack",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 70437,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 71968,
+            "rider": "ThisGuy95",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 72507,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 79007,
+            "rider": "Kyle Jensen",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 82421,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "tallon"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 83703,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "ThisGuy95",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 85812,
+            "rider": "Wallo Fausto",
+            "others": [
+              "ThisGuy95",
+              "Daisy Baker | Spitfire",
+              "Saucy417",
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 86218,
+            "rider": "Andy Hack",
+            "others": [
+              "ThisGuy95",
+              "Daisy Baker | Spitfire",
+              "Saucy417"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 86273,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 88523,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 99000
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 88554,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "ThisGuy95",
+              "Saucy417"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 89257,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 89421,
+            "rider": "tallon",
+            "others": [
+              "ThisGuy95",
+              "Saucy417"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 93750,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "ThisGuy95",
+              "Saucy417"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 94007,
+            "rider": "Saucy417",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 95625,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Andy Hack",
+              "Wallo Fausto"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 97367,
+            "rider": "tallon",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Andy Hack",
+              "Wallo Fausto"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 104757,
+            "rider": "Andy Hack",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 109101,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 129375,
+            "rider": "tallon",
+            "until_ms": 138164
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 129601,
+            "rider": "ThisGuy95",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 15
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 129992,
+            "rider": "Jcraig",
+            "until_ms": 135617
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 130500,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 130828,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 133757,
+            "rider": "Saucy417",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 134007,
+            "rider": "ThisGuy95",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 148710,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "until_ms": 154671
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 152000,
+            "rider": "ThisGuy95",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "ms": 160546,
+            "rider": "Andy Hack",
+            "others": [
+              "Saucy417"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 172265,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 176867,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 177726,
+            "rider": "ThisGuy95",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 181335,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "until_ms": 188851
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 186187,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 192765
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 187718,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Jet | ball so hard university",
+              "Jcraig"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 201140,
+            "rider": "ThisGuy95",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 203054,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 207156,
+            "rider": "Andy Hack",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 213546,
+            "rider": "ThisGuy95",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 213601,
+            "rider": "tallon",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 219890,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 220296,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "EthanW"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 222843,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 224906,
+            "rider": "Andy Hack",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 229515,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 232250,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 233617,
+            "rider": "Kyle Jensen",
+            "others": [
+              "EthanW"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 233945,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 234859,
+            "rider": "Andy Hack",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 238109,
+            "rider": "tallon",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 246632,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 248515,
+            "rider": "Andy Hack",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 251945,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 262710,
+            "rider": "ThisGuy95",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 268375,
+            "rider": "Wallo Fausto",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 275468,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 294484
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 277312,
+            "rider": "Wallo Fausto",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 284875,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "tallon"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 286843,
+            "rider": "Andy Hack",
+            "others": [
+              "tallon"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 289335,
+            "rider": "Andy Hack",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 296773,
+            "rider": "Saucy417",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 14
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 297703,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Zach N x SpitFire",
+              "tallon"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "ms": 298070,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "tallon"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 330710,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 332437,
+            "rider": "tallon",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 332992,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 344343
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 343648,
+            "rider": "Wallo Fausto",
+            "others": [
+              "tallon"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 346664,
+            "rider": "ThisGuy95",
+            "others": [
+              "tallon"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 359273,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 366929,
+            "rider": "Wallo Fausto",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 370218,
+            "rider": "Andy Hack",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 372578,
+            "rider": "tallon",
+            "until_ms": 391695
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 383429,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 390265,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 390867,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Andy Hack"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 407039,
+            "rider": "Andy Hack",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 425976,
+            "rider": "Andy Hack",
+            "until_ms": 433921
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 427773,
+            "rider": "Kyle Jensen",
+            "until_ms": 436335
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "ms": 457781,
+            "rider": "tallon",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 478437,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 484507
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 486765,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 494679,
+            "rider": "Michael Hauserman",
+            "until_ms": 516296
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 497484,
+            "rider": "tallon",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 499468,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 502453,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 512796,
+            "rider": "ThisGuy95",
+            "others": [
+              "Wallo Fausto"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 515164,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 520281,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 522929,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 539921
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 528070,
+            "rider": "Wallo Fausto",
+            "until_ms": 547195
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 530242,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 533031,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 540843,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 551390,
+            "rider": "Jet | ball so hard university",
+            "until_ms": 561812
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 560570,
+            "rider": "Kyle Jensen",
+            "until_ms": 577406
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 566625,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 595039,
+            "rider": "Jcraig",
+            "others": [
+              "Jet | ball so hard university"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 630187,
+            "rider": "Wallo Fausto",
+            "others": [
+              "ThisGuy95"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 639320,
+            "rider": "tallon",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "ms": 675882,
+            "rider": "tallon",
+            "others": [
+              "Tallons tight little p****"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 703343,
+            "rider": "Michael Hauserman",
+            "until_ms": 722304
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "ms": 756703,
+            "rider": "Tallons tight little p****",
+            "others": [
+              "tallon"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "ms": 784007,
+            "rider": "Michael Hauserman",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 16
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 784007,
+            "rider": "Michael Hauserman",
+            "until_ms": 794968
+          }
+        ]
+      }
     }
   ],
   "overall": [
@@ -3184,6 +6951,1242 @@
         "lap_cum": [],
         "gap_ms": null
       }
-    ]
+    ],
+    "play_by_play": {
+      "holeshot": "n********",
+      "start": [
+        "n********",
+        "Zach N x SpitFire",
+        "Bryan Hedge | Moto Mods",
+        "jflock",
+        "Josh Vanderhoof",
+        "tallon",
+        "Kyle Jensen",
+        "Jcraig",
+        "Tyler Mcguire | MF DOOM University",
+        "ThisGuy95",
+        "Michael Hauserman",
+        "Saucy417",
+        "PizzaChet | Team HAVOC Racing",
+        "deegs on 4fatty",
+        "johnny zyns"
+      ],
+      "events": [
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11382,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "n********"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 11453,
+          "rider": "jflock",
+          "others": [
+            "n********",
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 12468,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 12500,
+          "rider": "Kyle Jensen",
+          "others": [
+            "tallon",
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13109,
+          "rider": "ThisGuy95",
+          "others": [
+            "Tyler Mcguire | MF DOOM University",
+            "tallon",
+            "Bryan Hedge | Moto Mods",
+            "Jcraig"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13156,
+          "rider": "Jcraig",
+          "others": [
+            "tallon",
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13171,
+          "rider": "tallon",
+          "others": [
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13500,
+          "rider": "Michael Hauserman",
+          "others": [
+            "Tyler Mcguire | MF DOOM University",
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 13828,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "others": [
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 13828,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "until_ms": 19750
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 15382,
+          "rider": "n********",
+          "others": [
+            "Zach N x SpitFire",
+            "jflock"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 15468,
+          "rider": "jflock",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 16421,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 17054,
+          "rider": "Jcraig",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 17500,
+          "rider": "tallon",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 18164,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Michael Hauserman"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 19218,
+          "rider": "Jcraig",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 19750,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "until_ms": 27554
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 20812,
+          "rider": "Michael Hauserman",
+          "until_ms": 29875
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 21585,
+          "rider": "jflock",
+          "others": [
+            "n********"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 25492,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 27296,
+          "rider": "tallon",
+          "others": [
+            "Jcraig"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 34132,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "n********"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 35031,
+          "rider": "tallon",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 35203,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "others": [
+            "Jcraig"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 36039,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "ThisGuy95",
+            "Jcraig"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 38328,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95",
+            "Michael Hauserman",
+            "Jcraig"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 39203,
+          "rider": "Michael Hauserman",
+          "others": [
+            "ThisGuy95",
+            "Jcraig"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 39757,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "others": [
+            "Josh Vanderhoof",
+            "Kyle Jensen",
+            "tallon"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 40468,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Kyle Jensen",
+            "tallon"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 40695,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Kyle Jensen",
+            "tallon"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 41742,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "ThisGuy95",
+            "Jcraig"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 43492,
+          "rider": "n********",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 44070,
+          "rider": "Michael Hauserman",
+          "others": [
+            "Saucy417",
+            "tallon"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 45062,
+          "rider": "johnny zyns",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 14
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 46195,
+          "rider": "Jcraig",
+          "others": [
+            "Saucy417",
+            "deegs on 4fatty",
+            "tallon"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 46734,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "Saucy417",
+            "tallon"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 49828,
+          "rider": "johnny zyns",
+          "others": [
+            "ThisGuy95",
+            "Saucy417",
+            "tallon"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 50312,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "ThisGuy95",
+            "Saucy417",
+            "tallon"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 50445,
+          "rider": "Saucy417",
+          "others": [
+            "tallon"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 50476,
+          "rider": "ThisGuy95",
+          "others": [
+            "tallon"
+          ],
+          "pos": 14
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 51195,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 51195,
+          "rider": "Bryan Hedge | Moto Mods",
+          "until_ms": 73328
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 52937,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "others": [
+            "Zach N x SpitFire",
+            "n********"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 55070,
+          "rider": "Michael Hauserman",
+          "until_ms": 91960
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 55625,
+          "rider": "ThisGuy95",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 55796,
+          "rider": "tallon",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 14
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 58656,
+          "rider": "ThisGuy95",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 60757,
+          "rider": "ThisGuy95",
+          "until_ms": 82625
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 61632,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 15
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 62648,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "others": [
+            "jflock"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 67328,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "johnny zyns"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 71695,
+          "rider": "Saucy417",
+          "others": [
+            "JAMMER | Team HAVOC Racing",
+            "tallon",
+            "johnny zyns"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 73250,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 74734,
+          "rider": "tallon",
+          "others": [
+            "johnny zyns"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 79664,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 88515
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 81812,
+          "rider": "johnny zyns",
+          "others": [
+            "Saucy417",
+            "tallon"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 82250,
+          "rider": "tallon",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 91007,
+          "rider": "tallon",
+          "others": [
+            "johnny zyns"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 94921,
+          "rider": "Jcraig",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 100796,
+          "rider": "ThisGuy95",
+          "others": [
+            "tallon",
+            "johnny zyns"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 104820,
+          "rider": "Saucy417",
+          "others": [
+            "tallon",
+            "johnny zyns"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 112484,
+          "rider": "ThisGuy95",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 121218,
+          "rider": "johnny zyns",
+          "others": [
+            "tallon"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 126750,
+          "rider": "Jcraig",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 127468,
+          "rider": "tallon",
+          "others": [
+            "johnny zyns"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 132015,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 132953,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 134968,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 137085,
+          "rider": "Saucy417",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 143039,
+          "rider": "tallon",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 146687,
+          "rider": "johnny zyns",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 157804,
+          "rider": "Jcraig",
+          "until_ms": 166632
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 176156,
+          "rider": "Jcraig",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 180656,
+          "rider": "tallon",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 181226,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 183281,
+          "rider": "johnny zyns",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "ms": 183656,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "others": [
+            "Michael Hauserman"
+          ],
+          "pos": 15
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 183937,
+          "rider": "Kyle Jensen",
+          "until_ms": 200828
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 185015,
+          "rider": "jflock",
+          "until_ms": 202984
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 200960,
+          "rider": "tallon",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 202257,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 203703,
+          "rider": "johnny zyns",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 204781,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Bryan Hedge | Moto Mods"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 206875,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 208398,
+          "rider": "n********",
+          "others": [
+            "jflock"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 219882,
+          "rider": "jflock",
+          "others": [
+            "n********"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 220960,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 223781,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "deegs on 4fatty"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 228179,
+          "rider": "tallon",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 229953,
+          "rider": "johnny zyns",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 234070,
+          "rider": "Saucy417",
+          "others": [
+            "Kyle Jensen"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 247578,
+          "rider": "Kyle Jensen",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 252773,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "ThisGuy95",
+            "Saucy417"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 260062,
+          "rider": "Saucy417",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 265515,
+          "rider": "Jcraig",
+          "others": [
+            "n********"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 265593,
+          "rider": "n********",
+          "until_ms": 284070
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 275156,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 12
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 277921,
+          "rider": "ThisGuy95",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 13
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 288210,
+          "rider": "Jcraig",
+          "others": [
+            "jflock"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 313781,
+          "rider": "ThisGuy95",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 318390,
+          "rider": "Tyler Mcguire | MF DOOM University",
+          "until_ms": 328054
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 343476,
+          "rider": "Bryan Hedge | Moto Mods",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "ms": 343789,
+          "rider": "Saucy417",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 349710,
+          "rider": "jflock",
+          "others": [
+            "Jcraig"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 357148,
+          "rider": "n********",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 368070,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "n********"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 385734,
+          "rider": "n********",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 410984,
+          "rider": "Michael Hauserman",
+          "until_ms": 439757
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 411289,
+          "rider": "Saucy417",
+          "until_ms": 432031
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "ms": 519015,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "ms": 530031,
+          "rider": "ThisGuy95",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "ms": 538085,
+          "rider": "johnny zyns",
+          "others": [
+            "tallon"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "ms": 540687,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "ms": 568429,
+          "rider": "Jcraig",
+          "others": [
+            "jflock"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "ms": 609617,
+          "rider": "ThisGuy95",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "ms": 637031,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "ms": 637429,
+          "rider": "tallon",
+          "others": [
+            "johnny zyns"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "ms": 659414,
+          "rider": "deegs on 4fatty",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 673187,
+          "rider": "tallon",
+          "until_ms": 693578
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 766320,
+          "rider": "johnny zyns",
+          "until_ms": 771492
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "ms": 788320,
+          "rider": "ThisGuy95",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "ms": 813609,
+          "rider": "Saucy417",
+          "others": [
+            "ThisGuy95"
+          ],
+          "pos": 11
+        }
+      ]
+    }
   }
 }

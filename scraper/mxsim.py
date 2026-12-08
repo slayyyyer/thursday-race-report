@@ -600,6 +600,103 @@ def results(race: Race) -> list[dict]:
     return rows
 
 
+def _order_at(race: Race, index: int) -> list[Player]:
+    """The riders at one checkpoint, in track order."""
+    rows = [
+        (player.times[index], player.slot)
+        for player in race.players
+        if index in player.times
+    ]
+    rows.sort()
+    by_slot = {player.slot: player for player in race.players}
+    return [by_slot[slot] for _, slot in rows]
+
+
+def _next_checkpoint(times: dict[int, int], index: int) -> int | None:
+    for key in range(index, max(times) + 1 if times else 0):
+        if key in times and times[key] > 0:
+            return times[key]
+    return None
+
+
+def play_by_play(race: Race) -> dict:
+    """The race as the server page's own Play by Play prints it.
+
+    The page keeps a time for every checkpoint, not just every lap, and
+    ``racestats.js`` replays those into holeshot, passes and off-track
+    excursions.  ``Player.times`` already holds the checkpoints, so this is
+    the same replay in Python; it is what lets a rider's opening lap be told
+    from fact instead of inferred from the end of the lap.
+    """
+    if not race.analyzed:
+        analyze(race)
+
+    holeshot = _order_at(race, 1)
+    events: list[dict] = []
+    merged: dict[tuple[int, int, int], dict] = {}
+
+    for player in race.players:
+        times = player.times
+        for index in range(max(times) + 1 if times else 0):
+            if index <= 1:
+                continue
+            before = times.get(index - 1, -1)
+            after = times.get(index, -1)
+
+            if after < 0 and before >= 0:
+                until = _next_checkpoint(times, index)
+                events.append(
+                    {
+                        "type": "off",
+                        "lap": position_to_lap(race, index + 1),
+                        "ms": to_ms(before - race.starttime),
+                        "rider": " ".join(player.name.split()),
+                        "until_ms": (
+                            to_ms(until - race.starttime) if until is not None else None
+                        ),
+                    }
+                )
+
+            if before < 0 or after < 0:
+                continue
+
+            position = None
+            for place, rider in enumerate(_order_at(race, index), start=1):
+                if rider.slot == player.slot:
+                    position = place
+                    break
+
+            for other in race.players:
+                other_times = other.times
+                if index - 1 not in other_times or index not in other_times:
+                    continue
+                was = other_times[index - 1]
+                now = other_times[index]
+                if was < 0 or now < 0 or not (was < before and now >= after):
+                    continue
+                key = (before, after, player.slot)
+                event = merged.get(key)
+                if event is None:
+                    event = {
+                        "type": "pass",
+                        "lap": position_to_lap(race, index + 1),
+                        "ms": to_ms(after - race.starttime),
+                        "rider": " ".join(player.name.split()),
+                        "others": [],
+                        "pos": position,
+                    }
+                    merged[key] = event
+                    events.append(event)
+                event["others"].append(" ".join(other.name.split()))
+
+    events.sort(key=lambda event: (event["ms"], event["rider"]))
+    return {
+        "holeshot": " ".join(holeshot[0].name.split()) if holeshot else None,
+        "start": [" ".join(player.name.split()) for player in holeshot],
+        "events": events,
+    }
+
+
 def overall_standings(motos: list[list[dict]]) -> list[dict]:
     """Combine motos the way the forum results do: lowest sum of finishes.
 
