@@ -42,6 +42,16 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def ordinal(value: int | None) -> str:
+    if not value:
+        return ""
+    if 10 <= value % 100 <= 20:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(value % 10, "th")
+    return f"{value}{suffix}"
+
+
 def fmt_time(ms: int | None) -> str:
     if ms is None:
         return "—"
@@ -512,6 +522,60 @@ def moto_reports(event: dict) -> str:
 # Pages
 # --------------------------------------------------------------------------- #
 
+def race_log(moto: dict) -> str:
+    """The checkpoint play-by-play, collapsed under the lap chart."""
+    note = moto.get("play_by_play") or {}
+    events = note.get("events") or []
+    if not note.get("holeshot") and not events:
+        return ""
+    items = []
+    if note.get("holeshot"):
+        line = f"<strong>Holeshot:</strong> {esc(note['holeshot'])}"
+        start = note.get("start") or []
+        if start:
+            line += (
+                ' <span class="hint">start: '
+                + esc(", ".join(start))
+                + "</span>"
+            )
+        items.append(f"<li>{line}</li>")
+    for event in events:
+        lap = event.get("lap") or 0
+        when = "opening lap" if lap <= 0 else f"lap {lap}"
+        if event.get("type") == "pass":
+            others = " and ".join(esc(name) for name in event.get("others") or [])
+            from_ms = event.get("from_ms")
+            span = (
+                f"{fmt_time(from_ms)} to {fmt_time(event['ms'])}"
+                if from_ms is not None
+                else fmt_time(event["ms"])
+            )
+            items.append(
+                f'<li><span class="rl-time">{esc(span)}</span> '
+                f'<span class="rl-when">{esc(when)}</span> '
+                f'{esc(event["rider"])} passed {others} for '
+                f'{esc(ordinal(event.get("pos")))}.</li>'
+            )
+        elif event.get("type") == "off":
+            until = (
+                f" to {fmt_time(event['until_ms'])}"
+                if event.get("until_ms") is not None
+                else ""
+            )
+            items.append(
+                f'<li><span class="rl-time">{esc(fmt_time(event["ms"]))}</span> '
+                f'<span class="rl-when">{esc(when)}</span> '
+                f'{esc(event["rider"])} went off the track{esc(until)}.</li>'
+            )
+    if not items:
+        return ""
+    return f"""<details class="race-log">
+      <summary>Race log <span class="hint">{len(events)} checkpoint moves</span></summary>
+      <ol>{"".join(items)}</ol>
+      <p class="note">Track order at each checkpoint, before penalties. Times are race time.</p>
+    </details>"""
+
+
 def moto_section(moto: dict) -> str:
     rows = moto.get("results") or []
     winner = rows[0] if rows else None
@@ -542,6 +606,7 @@ def moto_section(moto: dict) -> str:
         </div>
       </div>
       {lap_grid(rows)}
+      {race_log(moto)}
     </section>"""
 
 
@@ -614,6 +679,7 @@ def render_event(event: dict, report: dict | None = None) -> str:
       {moto_table(fun_results)}
       {position_chart(fun)}
       {lap_grid(fun_results)}
+      {race_log(fun)}
       {fun_source}
     </details>"""
 
@@ -789,6 +855,15 @@ def main() -> int:
     for event in events:
         report = found.get(event["slug"])
         if report is None:
+            continue
+        if not report.get("reviewed"):
+            # Model prose is a draft until a person checks it against the
+            # tables.  A narrow guard cannot promise every sentence, so the
+            # public page keeps the generated recap until the draft is marked.
+            print(
+                f"Skipping unreviewed report for {event['slug']}.",
+                file=sys.stderr,
+            )
             continue
         problem = report_check(report.get("text", ""), event)
         if report.get("source_hash") != report_hash(event) or problem:

@@ -169,9 +169,12 @@ had a clean lap; a lap missing from `lap_times` was cut, so the note then says o
 the order changed. Moves come from the lap chart, so they are track order before penalties.
 
 Without a key the story is written by `scraper/recap.py` from the same numbers the tables
-show. With `LLM_API_KEY` set, a model writes it instead (`scraper/report.py`), and the text
-is stored in `data/reports/<date>.json` so a week is written once and then served with the
-archive.
+show. Every moto also carries a collapsed Race log built from the same checkpoints: the
+holeshot, the start order and every pass and off-track with its race time. The 125 race has
+one too. With `LLM_API_KEY` set, a model writes the story instead (`scraper/report.py`), and
+the text is stored in `data/reports/<date>.json` as a draft (`"reviewed": false`). A draft
+is never shown on the site until a person reads it against the tables and sets
+`"reviewed": true`; the page keeps the generated recap until then.
 
 The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
 a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to stop the model
@@ -185,10 +188,12 @@ py -3 scraper/report.py --dry-run            # print it, write nothing
 
 A model report is rewritten only when its week's results change (the file stores a hash of
 the event), so a normal run makes no requests. A stored report whose hash no longer matches,
-or whose prose makes a claim the tables disprove (a penalty amount, position sum, podium,
-start-to-finish lead, last place, or a championship), is skipped when the site is built, so
+or whose prose makes a claim the tables disprove (a penalty amount, holeshot, grid spot,
+pass, early or start-to-finish lead, position sum, podium, last place, or a championship),
+is skipped when the site is built, so
 fresh tables never sit beside bad prose; that week falls back to the generated summary
-until the next model pass. Without a key, or if the
+until the next model pass. The guard is a first filter, not a guarantee, so an unreviewed
+draft is never published even when it passes. Without a key, or if the
 model fails, a week with no stored report keeps the summary written from the results and
 the run stays green. A model report is
 labelled with the model's name, and the tables beside it are the source of truth. The index

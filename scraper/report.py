@@ -188,7 +188,7 @@ def facts(event: dict) -> str:
     fun = event.get("fun_race")
     if fun:
         lines += ["", f"{fun['label']}: {fun['entry']} riders, {fun['laps']} laps"]
-        for row in (fun.get("results") or [])[:3]:
+        for row in fun.get("results") or []:
             lines.append(f"{row['pos']}. {_one_line(row['name'])} - {_total(row)} - {_gap(row)}")
 
     return "\n".join(lines)
@@ -205,7 +205,13 @@ def _place(value: int | None) -> str:
 
 
 def _play_notes(label: str, race: dict) -> list[str]:
-    """One race's checkpoint log as prose the model can read."""
+    """One race's checkpoint log, focused on what decided the race.
+
+    The raw log can run to 80 events a moto.  The model only needs the
+    holeshot, the lead changes, the passes in the top five and a few offs; a
+    smaller digest is easier to read and leaves less room to misattribute a
+    move.  The page still carries the whole log.
+    """
     note = race.get("play_by_play") or {}
     events = note.get("events") or []
     if not note.get("holeshot") and not events:
@@ -217,7 +223,18 @@ def _play_notes(label: str, race: dict) -> list[str]:
             f"Holeshot: {_one_line(note['holeshot'])}. "
             f"Start order: {', '.join(_one_line(name) for name in start)}."
         )
-    for event in events:
+    selected = [
+        event
+        for event in events
+        if event.get("type") == "pass"
+        and ((event.get("pos") or 99) <= 5 or event.get("pos") == 1)
+    ]
+    offs = [event for event in events if event.get("type") == "off"][:6]
+    selected += offs
+    selected.sort(key=lambda event: (event.get("ms") or 0))
+    if len(selected) < len(events):
+        lines.append("Other passes and offs are omitted; do not assume they did not happen.")
+    for event in selected:
         lap = event.get("lap") or 0
         when = "the opening lap" if lap <= 0 else f"lap {lap}"
         if event.get("type") == "pass":
@@ -246,10 +263,13 @@ def _play_notes(label: str, race: dict) -> list[str]:
 
 
 def play_by_play(event: dict) -> str:
-    """The holeshot, the start order and every pass, from the checkpoints."""
+    """The holeshot, the start order and the moves, from the checkpoints."""
     lines: list[str] = []
     for moto in event.get("motos") or []:
         lines += _play_notes(moto.get("label") or "Moto", moto)
+    fun = event.get("fun_race")
+    if fun:
+        lines += _play_notes(fun.get("label") or "125 race", fun)
     return "\n".join(lines)
 
 
@@ -290,12 +310,14 @@ def _riders(event: dict) -> list[str]:
     ]
 
 
-def _penalties(event: dict) -> dict[str, list[float]]:
-    found: dict[str, list[float]] = {}
-    for moto in event.get("motos") or []:
+def _penalties(event: dict) -> dict[str, list[tuple[int, float]]]:
+    found: dict[str, list[tuple[int, float]]] = {}
+    for index, moto in enumerate(_motos(event)):
         for row in moto.get("results") or []:
             if (row.get("penalty_ms") or 0) >= 100:
-                found.setdefault(row["name"], []).append(row["penalty_ms"] / 1000)
+                found.setdefault(row["name"], []).append(
+                    (index, row["penalty_ms"] / 1000)
+                )
     return found
 
 
@@ -328,7 +350,7 @@ def _mentions(sentence: str, aliases: dict[str, list[str]]) -> list[tuple[int, s
     found: list[tuple[int, str]] = []
     for name, forms in aliases.items():
         for form in forms:
-            match = re.search(rf"\b{re.escape(form)}\b", sentence)
+            match = re.search(rf"(?<!\w){re.escape(form)}(?!\w)", sentence)
             if match:
                 found.append((match.start(), name))
                 break
@@ -340,7 +362,7 @@ def _closest(sentence: str, index: int, aliases: dict[str, list[str]]) -> str:
     best: tuple[int, str] | None = None
     for name, forms in aliases.items():
         for form in forms:
-            for match in re.finditer(rf"\b{re.escape(form)}\b", sentence):
+            for match in re.finditer(rf"(?<!\w){re.escape(form)}(?!\w)", sentence):
                 distance = index - match.start()
                 if distance < 0:
                     distance = -distance + 40
@@ -390,6 +412,114 @@ def _led_claim(event: dict, name: str, phrase: str, near: str) -> bool:
     return any(_led_in(moto, name, strict) for moto in motos)
 
 
+def _moto_index(text: str) -> int | None:
+    match = re.search(r"\bMoto\s+(\d+)\b", text, re.I)
+    return int(match.group(1)) - 1 if match else None
+
+
+def _chosen_motos(event: dict, index: int | None) -> list[dict]:
+    motos = _motos(event)
+    if index is None:
+        return motos
+    return [motos[index]] if 0 <= index < len(motos) else []
+
+
+def _holeshot(event: dict, name: str, index: int | None = None) -> bool:
+    return any(
+        (moto.get("play_by_play") or {}).get("holeshot") == name
+        for moto in _chosen_motos(event, index)
+    )
+
+
+def _start_position(event: dict, name: str, index: int | None = None) -> int | None:
+    for moto in _chosen_motos(event, index):
+        start = (moto.get("play_by_play") or {}).get("start") or []
+        if name in start:
+            return start.index(name) + 1
+    return None
+
+
+def _last_start(event: dict, name: str, index: int | None = None) -> bool:
+    for moto in _chosen_motos(event, index):
+        start = (moto.get("play_by_play") or {}).get("start") or []
+        if start and name in start and start.index(name) == len(start) - 1:
+            return True
+    return False
+
+
+def _led_early(event: dict, name: str, index: int | None = None) -> bool:
+    for moto in _chosen_motos(event, index):
+        note = moto.get("play_by_play") or {}
+        if note.get("holeshot") == name:
+            return True
+        for move in note.get("events") or []:
+            if (
+                move.get("type") == "pass"
+                and move.get("pos") == 1
+                and move.get("rider") == name
+                and (move.get("lap") or 0) <= 0
+            ):
+                return True
+    return False
+
+
+def _pass_exists(event: dict, name: str, other: str, index: int | None = None) -> bool:
+    for moto in _chosen_motos(event, index):
+        for move in (moto.get("play_by_play") or {}).get("events") or []:
+            if (
+                move.get("type") == "pass"
+                and move.get("rider") == name
+                and other in (move.get("others") or [])
+            ):
+                return True
+    return False
+
+
+_ORDINALS = {
+    "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+    "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
+    "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14,
+    "fifteenth": 15, "sixteenth": 16, "seventeenth": 17, "eighteenth": 18,
+    "nineteenth": 19, "twentieth": 20,
+}
+
+_CARDINALS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19, "twenty": 20,
+}
+
+
+def _start_claim(sentence: str) -> tuple[int, int] | None:
+    match = re.search(
+        r"\bstart(?:ed|ing|s)?\s+(?:from\s+|in\s+|at\s+)?(?:(?:the|a)\s+)?"
+        r"(?:P(\d{1,2})|(\d{1,2})(?:st|nd|rd|th)?|([a-z]+))",
+        sentence,
+        re.I,
+    )
+    if not match:
+        return None
+    if match.group(1):
+        token, at = match.group(1), match.start(1)
+    elif match.group(2):
+        token, at = match.group(2), match.start(2)
+    else:
+        token, at = match.group(3), match.start(3)
+    token = token.lower()
+    if "overall" in sentence[at:at + 40].lower():
+        return None
+    if token == "last":
+        return -1, at
+    digits = re.match(r"(\d+)", token)
+    if digits:
+        return int(digits.group(1)), at
+    if token in _ORDINALS:
+        return _ORDINALS[token], at
+    return None
+
+
 def _fact_problem(text: str, event: dict | None) -> str:
     """Catch the claims the tables can disprove, before they are published.
 
@@ -418,19 +548,30 @@ def _fact_problem(text: str, event: dict | None) -> str:
         for row in event.get("overall") or []
         if row.get("name")
     }
-    fields = [len(moto.get("results") or []) for moto in _motos(event)]
+    fields = [len(moto.get("results") or []) for moto in motos]
 
     for sentence in _sentences(text):
         low = sentence.lower()
-        for match in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s\b|seconds?\b)", sentence):
-            if "penalt" not in low:
-                continue
-            name = _closest(sentence, match.start(), aliases)
-            if name and not any(
-                abs(float(match.group(1)) - value) <= 0.05
-                for value in penalties.get(name, [])
-            ):
-                return f"gave {name} a {match.group(0)} penalty the results do not list"
+        index = _moto_index(sentence)
+
+        amounts = [
+            (float(match.group(1)), match.start())
+            for match in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s\b|seconds?\b)", sentence)
+        ]
+        for word, value in _CARDINALS.items():
+            for match in re.finditer(rf"\b{word}\s+seconds?\b", sentence, re.I):
+                amounts.append((float(value), match.start()))
+        if "penalt" in low:
+            for amount, at in amounts:
+                name = _closest(sentence, at, aliases)
+                if not name:
+                    continue
+                if not any(
+                    (index is None or moto == index)
+                    and abs(amount - value) <= 0.05
+                    for moto, value in penalties.get(name, [])
+                ):
+                    return f"gave {name} a {amount:g}s penalty the results do not list"
 
         if "penalt" in low:
             for phrase in ("all three motos", "every moto"):
@@ -450,21 +591,76 @@ def _fact_problem(text: str, event: dict | None) -> str:
                 if count < len(motos):
                     return f"said {name} was penalised in all three motos when the results do not show it"
 
+        if "holeshot" in low:
+            name = _closest(sentence, low.index("holeshot"), aliases)
+            if name and not _holeshot(event, name, index):
+                return f"said {name} took the holeshot when the checkpoints do not show it"
+
+        claim = _start_claim(sentence)
+        if claim:
+            place, at = claim
+            name = _closest(sentence, at, aliases)
+            if name:
+                if place == -1:
+                    if not _last_start(event, name, index):
+                        return f"said {name} started last when the checkpoints do not show it"
+                elif _start_position(event, name, index) != place:
+                    return f"said {name} started {place} when the checkpoints do not show it"
+
         for phrase in ("from start to finish", "start to finish", "throughout", "every lap", "wire to wire"):
+            for match in re.finditer(re.escape(phrase), sentence, re.I):
+                before = sentence[max(0, match.start() - 70):match.start()]
+                if not re.search(r"\b(led|leads|leading|lead)\b", before, re.I):
+                    continue
+                name = _closest(sentence, match.start(), aliases)
+                if name and not _led_claim(event, name, phrase, sentence):
+                    return f"said {name} led {phrase} when the checkpoints do not show it"
+                break
+
+        for phrase in (
+            "led early", "led the early", "took the lead early",
+            "took the early lead", "led from the start", "led the opening lap",
+            "led the first lap", "led lap 1",
+        ):
             if phrase not in low:
                 continue
             name = _closest(sentence, low.index(phrase), aliases)
-            if name and not _led_claim(event, name, phrase, sentence):
-                return f"said {name} led {phrase} when the checkpoints do not show it"
+            if name and not _led_early(event, name, index):
+                return f"said {name} led early when the checkpoints do not show it"
+
+        verb = None
+        for candidate in (" passed ", " got past ", " overtook "):
+            if candidate in low and not (
+                candidate == " passed " and " passed by " in low
+            ):
+                verb = candidate
+                break
+        if verb:
+            at = low.index(verb)
+            name = _closest(sentence, at, aliases)
+            if name:
+                after = sentence[at + len(verb):]
+                others = [
+                    other for _, other in _mentions(after, aliases) if other != name
+                ]
+                for other in others:
+                    if not _pass_exists(event, name, other, index):
+                        return f"said {name} passed {other} when the checkpoints do not show it"
 
         for match in re.finditer(r"position sum of (\d+)", sentence, re.I):
             amount = int(match.group(1))
-            mentioned = [name for _, name in _mentions(sentence, aliases)]
+            if re.search(r"\b(each|both)\b", sentence, re.I):
+                mentioned = [name for _, name in _mentions(sentence, aliases)]
+            else:
+                closest = _closest(sentence, match.start(), aliases)
+                mentioned = [closest] if closest else []
             if mentioned and any(totals.get(name) != amount for name in mentioned):
                 return f"gave a position sum of {amount} to riders the results do not support"
 
         for match in re.finditer(r"first (two|three) motos", sentence, re.I):
             if "podium" not in low:
+                continue
+            if re.search(r"\b(no|not|never|without|didn't|did not)\b[^.]{0,50}podium", low):
                 continue
             count = 2 if match.group(1).lower() == "two" else 3
             name = _closest(sentence, low.index("podium"), aliases)
@@ -537,6 +733,7 @@ def write_report(path: Path, event: dict, text: str, model: str) -> None:
         "model": model,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_hash": source_hash(event),
+        "reviewed": False,
         "text": text,
     }
     path.parent.mkdir(parents=True, exist_ok=True)

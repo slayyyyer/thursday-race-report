@@ -118,7 +118,14 @@ check("digest does not report a zero-second penalty", "0.0s penalty" not in dige
 check("digest gives the pass as an interval",
       "7.476 to 10.445 (the opening lap): Tyler Mcguire | MF DOOM University "
       "passed Daisy Baker | Spitfire" in digest)
-check("digest stays bounded", len(digest) < 50000, len(digest))
+check("digest stays bounded", len(digest) < 25000, len(digest))
+fun_digest = report.play_by_play(event_for("2026-11-12"))
+check("digest includes the 125 play-by-play",
+      "125 race play-by-play" in fun_digest and "Holeshot: Zach N x SpitFire" in fun_digest,
+      fun_digest[-300:])
+fun_rows = event_for("2026-11-12")["fun_race"]["results"]
+check("digest lists every 125 finisher",
+      report._one_line(fun_rows[-1]["name"]) in report.digest(event_for("2026-11-12")))
 
 play = event()["motos"][0]["play_by_play"]
 check("play-by-play holeshot", play["holeshot"] == "Zach N x SpitFire")
@@ -161,10 +168,59 @@ check("long rejected", report.check("word " * 900) != "")
 check("good accepted", report.check(REPLY) == "", report.check(REPLY))
 check("good accepted with results", report.check(REPLY, event()) == "",
       report.check(REPLY, event()))
+masked_aliases = report._aliases(masked_event)
+check("masked name is found",
+      any(name == "T******" for _, name in report._mentions("T****** won.", masked_aliases)))
 check("fabricated penalty rejected",
       report.check(REPLY + " Tyler Mcguire carried a 5.0s penalty.", event()) != "")
 check("real penalty accepted",
       report.check(REPLY + " EthanW carried a 5.0s penalty.", event()) == "")
+check("wrong-moto penalty rejected",
+      report.check(REPLY + " EthanW carried a 5.0s penalty in Moto 3.", event()) != "")
+check("true holeshot accepted",
+      report.check(REPLY + " Zach N x SpitFire took the holeshot in Moto 1.", event()) == "")
+check("fabricated holeshot rejected",
+      report.check(REPLY + " Tyler Mcguire took the holeshot in Moto 1.", event()) != "")
+check("true start accepted",
+      report.check(REPLY + " Tyler Mcguire started third in Moto 1.", event()) == "")
+check("fabricated start rejected",
+      report.check(REPLY + " Tyler Mcguire started sixth in Moto 1.", event()) != "")
+check("started in sixth rejected",
+      report.check(REPLY + " EthanW started in sixth in Moto 1.", event()) != "")
+check("started P6 rejected",
+      report.check(REPLY + " EthanW started P6 in Moto 1.", event()) != "")
+check("started last rejected",
+      report.check(REPLY + " Tyler Mcguire started last in Moto 1.", event()) != "")
+check("true last start accepted",
+      report.check(REPLY + " PizzaChet started last in Moto 1.",
+                   event_for("2026-11-12")) == "")
+check("overall start accepted",
+      report.check(REPLY + " EthanW started second in the overall.", event()) == "")
+check("fabricated early lead rejected",
+      report.check(REPLY + " EthanW led early in Moto 1.", event()) != "")
+check("true early lead accepted",
+      report.check(REPLY + " Tyler Mcguire took the lead early in Moto 1.", event()) == "")
+check("fabricated pass rejected",
+      report.check(REPLY + " Kyle Jensen passed Tyler Mcguire on lap 2.", event()) != "")
+check("fabricated got-past rejected",
+      report.check(REPLY + " Kyle Jensen got past Tyler Mcguire on lap 2.", event()) != "")
+check("true pass accepted",
+      report.check(REPLY + " EthanW passed Zach N x SpitFire on the opening lap.",
+                   event()) == "")
+check("no-podium negation accepted",
+      report.check(REPLY + " Andy Hack did not have a podium finish in the first two motos.",
+                   event()) == "")
+check("compound position sums accepted",
+      report.check(REPLY + " Alice Petersen had a position sum of 3, while Zach N x SpitFire "
+                   "had a position sum of 8.", event_for("2026-11-12")) == "")
+check("true last place accepted",
+      report.check(REPLY + " PizzaChet finished last in all three main motos.",
+                   event_for("2026-11-12")) == "")
+check("struggled throughout accepted",
+      report.check(REPLY + " The Team HAVOC Racing riders struggled throughout the night.",
+                   event_for("2026-11-12")) == "")
+check("completed every lap accepted",
+      report.check(REPLY + " EthanW completed every lap of the night.", event()) == "")
 check("fabricated podium rejected",
       report.check(REPLY + " Daisy Baker had podium finishes in the first two motos.",
                    event()) != "")
@@ -206,6 +262,7 @@ stored = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 check("report has text", len(stored.get("text", "").split()) > 100, stored.get("text", "")[:80])
 check("report has model", stored.get("model") == "gpt-4o-mini", stored.get("model"))
 check("report has a source hash", len(stored.get("source_hash", "")) == 64)
+check("report starts as an unreviewed draft", stored.get("reviewed") is False)
 check("one request", len(CALLS) == 1, len(CALLS))
 check("digest sent as the user message", "StarryPinesMx" in CALLS[0]["messages"][1]["content"])
 check("digest marked as data", CALLS[0]["messages"][1]["content"].startswith("BEGIN RESULTS\n")
@@ -280,6 +337,7 @@ stub()
 report.main(["--data-dir", tmp])
 stored = json.load(open(path, encoding="utf-8"))
 stored["text"] = "<script>alert(1)</script> " + REPLY
+stored["reviewed"] = True
 open(path, "w", encoding="utf-8").write(json.dumps(stored))
 
 out = tempfile.mkdtemp(prefix="report-site-")
@@ -309,6 +367,16 @@ build.main()
 page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
 check("stale report is withheld", "Kyle Jensen took the overall" not in page)
 check("stale week falls back to the results", "Summarised from the tables" in page)
+
+# 12b. An unreviewed draft is not rendered, even when it is current.
+draft = json.load(open(path, encoding="utf-8"))
+draft["source_hash"] = report.source_hash(event())
+draft["reviewed"] = False
+open(path, "w", encoding="utf-8").write(json.dumps(draft))
+build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("unreviewed report is withheld", "Kyle Jensen took the overall" not in page)
+check("unreviewed week falls back to the results", "Summarised from the tables" in page)
 
 # 13. A week without a model report still gets the written recap.
 os.unlink(path)
@@ -1618,6 +1686,12 @@ check("week page draws a chart for every moto",
 check("week page chart ids are unique", len(anchors) == len(set(anchors)), anchors)
 check("chart labels itself for screen readers",
       all(f'id="{anchor}"' in page_with_charts for anchor in anchors), anchors)
+check("week page carries a race log for every race",
+      page_with_charts.count('<details class="race-log">') == len(event()["motos"]) + 1,
+      page_with_charts.count('<details class="race-log">'))
+check("race log shows a checkpoint pass",
+      "7.476 to 10.445" in page_with_charts
+      and "passed Daisy Baker | Spitfire" in page_with_charts)
 
 for data_path in sorted(glob.glob(os.path.join(ROOT, "data", "2026-*.json"))):
     proven = json.load(open(data_path, encoding="utf-8"))

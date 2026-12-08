@@ -364,6 +364,16 @@ details[open] > summary::before { transform: rotate(90deg); }
   color: var(--ink);
 }
 
+.race-log ol { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.race-log li { font-size: 0.86rem; line-height: 1.5; color: var(--ink-dim); }
+.race-log .rl-time { font-family: var(--mono); color: var(--ink); font-size: 0.8rem; }
+.race-log .rl-when {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .report .forum-results { margin: 18px 0 10px; color: var(--ink-dim); font-size: 0.9rem; }
 .report .forum-results a {
   color: var(--ink);
