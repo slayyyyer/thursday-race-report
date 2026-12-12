@@ -1,0 +1,3105 @@
+{
+  "schema": 1,
+  "slug": "2026-12-10",
+  "date_label": "Thursday, December 10, 2026",
+  "started_utc": "2026-12-11T02:13:19Z",
+  "started_local": "2026-12-10T21:13:19-05:00",
+  "time_label": "9:13 PM EST",
+  "timezone": "America/New_York",
+  "server": "elsinore.mxsimulator.com:19805",
+  "track": "2026 Red Sand MX Park - GP Track",
+  "track_dir": "RedSandMXPark",
+  "laps": 4,
+  "riders": 9,
+  "motos": [
+    {
+      "label": "Moto 1",
+      "race_id": 35903,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35903.html",
+      "started_utc": "2026-12-11T02:13:19Z",
+      "laps": 4,
+      "entry": 8,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 529617,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 132257,
+          "lap_times": [
+            [
+              2,
+              132335
+            ],
+            [
+              3,
+              132257
+            ],
+            [
+              4,
+              134085
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              130937
+            ],
+            [
+              2,
+              263273
+            ],
+            [
+              3,
+              395531
+            ],
+            [
+              4,
+              529617
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "cr250(2007)",
+          "laps": 4,
+          "total_ms": 540828,
+          "penalty_ms": 1203,
+          "best_lap": 2,
+          "best_ms": 135414,
+          "lap_times": [
+            [
+              2,
+              135414
+            ],
+            [
+              4,
+              136750
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              127195
+            ],
+            [
+              2,
+              262609
+            ],
+            [
+              3,
+              402875
+            ],
+            [
+              4,
+              539625
+            ]
+          ],
+          "gap_ms": 11211
+        },
+        {
+          "pos": 3,
+          "uid": "32988",
+          "number": "694",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 4,
+          "total_ms": 561218,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 134875,
+          "lap_times": [
+            [
+              2,
+              141593
+            ],
+            [
+              3,
+              134875
+            ],
+            [
+              4,
+              151773
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              132976
+            ],
+            [
+              2,
+              274570
+            ],
+            [
+              3,
+              409445
+            ],
+            [
+              4,
+              561218
+            ]
+          ],
+          "gap_ms": 31601
+        },
+        {
+          "pos": 4,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 566078,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 133429,
+          "lap_times": [
+            [
+              2,
+              151164
+            ],
+            [
+              3,
+              144585
+            ],
+            [
+              4,
+              133429
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              136898
+            ],
+            [
+              2,
+              288062
+            ],
+            [
+              3,
+              432648
+            ],
+            [
+              4,
+              566078
+            ]
+          ],
+          "gap_ms": 36461
+        },
+        {
+          "pos": 5,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 4,
+          "total_ms": 601273,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 140929,
+          "lap_times": [
+            [
+              2,
+              140929
+            ],
+            [
+              3,
+              149085
+            ],
+            [
+              4,
+              156640
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              154617
+            ],
+            [
+              2,
+              295546
+            ],
+            [
+              3,
+              444632
+            ],
+            [
+              4,
+              601273
+            ]
+          ],
+          "gap_ms": 71656
+        },
+        {
+          "pos": 6,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 612476,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 144164,
+          "lap_times": [
+            [
+              2,
+              154929
+            ],
+            [
+              3,
+              153617
+            ],
+            [
+              4,
+              144164
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              159765
+            ],
+            [
+              2,
+              314695
+            ],
+            [
+              3,
+              468312
+            ],
+            [
+              4,
+              612476
+            ]
+          ],
+          "gap_ms": 82859
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 681101,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 167335,
+          "lap_times": [
+            [
+              2,
+              183664
+            ],
+            [
+              3,
+              169421
+            ],
+            [
+              4,
+              167335
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              160679
+            ],
+            [
+              2,
+              344343
+            ],
+            [
+              3,
+              513765
+            ],
+            [
+              4,
+              681101
+            ]
+          ],
+          "gap_ms": 151484
+        },
+        {
+          "pos": 8,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 585875,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 178632,
+          "lap_times": [
+            [
+              2,
+              178632
+            ],
+            [
+              3,
+              194515
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              212726
+            ],
+            [
+              2,
+              391359
+            ],
+            [
+              3,
+              585875
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "Tyler Mcguire | MF DOOM University",
+          "Peyton Echols",
+          "PizzaChet | Team HAVOC Racing",
+          "Kyle Jensen",
+          "n8n8 | spitfire!",
+          "Josh Vanderhoof",
+          "Alice Petersen | Spitfire"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8945,
+            "ms": 13125,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 11125,
+            "ms": 15992,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Josh Vanderhoof",
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 10429,
+            "ms": 16335,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 13726,
+            "ms": 17976,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Peyton Echols",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 15992,
+            "ms": 20437,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Peyton Echols",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16335,
+            "ms": 21515,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Peyton Echols",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 21867,
+            "ms": 24796,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 15484,
+            "ms": 24843,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Peyton Echols",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 13460,
+            "ms": 28843,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 31789,
+            "ms": 37656,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 35445,
+            "ms": 43507,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 41390,
+            "ms": 47085,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 40953,
+            "ms": 47101,
+            "rider": "Peyton Echols",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 44468,
+            "ms": 48476,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 42414,
+            "ms": 48546,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 58304,
+            "ms": 61671,
+            "rider": "Peyton Echols",
+            "others": [
+              "Josh Vanderhoof",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 58132,
+            "ms": 61679,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 61351,
+            "ms": 62882,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 65734,
+            "ms": 72015,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 66429,
+            "ms": 72156,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 69125,
+            "ms": 74234,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 72156,
+            "ms": 76265,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 107648,
+            "ms": 113328,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 130359,
+            "ms": 136984,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 152656,
+            "ms": 155851,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 271742,
+            "ms": 273882,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 300375,
+            "ms": 304726,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 360046,
+            "ms": 364929,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 376140,
+            "rider": "Alice Petersen | Spitfire",
+            "until_ms": 385359
+          }
+        ]
+      }
+    },
+    {
+      "label": "Moto 2",
+      "race_id": 35904,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35904.html",
+      "started_utc": "2026-12-11T02:27:18Z",
+      "laps": 4,
+      "entry": 9,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 532023,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 129640,
+          "lap_times": [
+            [
+              2,
+              130515
+            ],
+            [
+              3,
+              131960
+            ],
+            [
+              4,
+              129640
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              139906
+            ],
+            [
+              2,
+              270421
+            ],
+            [
+              3,
+              402382
+            ],
+            [
+              4,
+              532023
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "cr250(2007)",
+          "laps": 4,
+          "total_ms": 540125,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 134789,
+          "lap_times": [
+            [
+              2,
+              135445
+            ],
+            [
+              3,
+              134789
+            ],
+            [
+              4,
+              143265
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              126625
+            ],
+            [
+              2,
+              262070
+            ],
+            [
+              3,
+              396859
+            ],
+            [
+              4,
+              540125
+            ]
+          ],
+          "gap_ms": 8102
+        },
+        {
+          "pos": 3,
+          "uid": "32988",
+          "number": "694",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 4,
+          "total_ms": 574039,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 136921,
+          "lap_times": [
+            [
+              2,
+              149796
+            ],
+            [
+              3,
+              136921
+            ],
+            [
+              4,
+              147429
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              139890
+            ],
+            [
+              2,
+              289687
+            ],
+            [
+              3,
+              426609
+            ],
+            [
+              4,
+              574039
+            ]
+          ],
+          "gap_ms": 42016
+        },
+        {
+          "pos": 4,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 4,
+          "total_ms": 588367,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 142460,
+          "lap_times": [
+            [
+              2,
+              161554
+            ],
+            [
+              3,
+              142460
+            ],
+            [
+              4,
+              150007
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              134343
+            ],
+            [
+              2,
+              295898
+            ],
+            [
+              3,
+              438359
+            ],
+            [
+              4,
+              588367
+            ]
+          ],
+          "gap_ms": 56344
+        },
+        {
+          "pos": 5,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 602929,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 145101,
+          "lap_times": [
+            [
+              2,
+              165843
+            ],
+            [
+              3,
+              145101
+            ],
+            [
+              4,
+              150742
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              141242
+            ],
+            [
+              2,
+              307085
+            ],
+            [
+              3,
+              452187
+            ],
+            [
+              4,
+              602929
+            ]
+          ],
+          "gap_ms": 70906
+        },
+        {
+          "pos": 6,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 659679,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 140812,
+          "lap_times": [
+            [
+              3,
+              169632
+            ],
+            [
+              4,
+              140812
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              165406
+            ],
+            [
+              2,
+              349234
+            ],
+            [
+              3,
+              518867
+            ],
+            [
+              4,
+              659679
+            ]
+          ],
+          "gap_ms": 127656
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 668921,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 168820,
+          "lap_times": [
+            [
+              2,
+              168820
+            ],
+            [
+              3,
+              169781
+            ],
+            [
+              4,
+              170281
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              160039
+            ],
+            [
+              2,
+              328859
+            ],
+            [
+              3,
+              498640
+            ],
+            [
+              4,
+              668921
+            ]
+          ],
+          "gap_ms": 136898
+        },
+        {
+          "pos": 8,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 659476,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 229820,
+          "lap_times": [
+            [
+              3,
+              229820
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              213007
+            ],
+            [
+              2,
+              429656
+            ],
+            [
+              3,
+              659476
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 730968,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 221375,
+          "lap_times": [
+            [
+              3,
+              221375
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              286054
+            ],
+            [
+              2,
+              509593
+            ],
+            [
+              3,
+              730968
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "n8n8 | spitfire!",
+          "Alice Petersen | Spitfire",
+          "Josh Vanderhoof",
+          "Tyler Mcguire | MF DOOM University",
+          "Peyton Echols",
+          "Kyle Jensen",
+          "PizzaChet | Team HAVOC Racing",
+          "JAMMER | Team HAVOC Racing"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 19367,
+            "ms": 23515,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 20656,
+            "ms": 24218,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 26648,
+            "ms": 30593,
+            "rider": "Peyton Echols",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30304,
+            "ms": 34078,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 32257,
+            "ms": 35835,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University",
+              "Peyton Echols",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30593,
+            "ms": 36234,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30812,
+            "ms": 37750,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 32164,
+            "ms": 37796,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 37046,
+            "ms": 40921,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 40382,
+            "ms": 46085,
+            "rider": "Peyton Echols",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 42000,
+            "ms": 47484,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 46085,
+            "ms": 50531,
+            "rider": "Peyton Echols",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 51664,
+            "ms": 53625,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 54500,
+            "ms": 58000,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 63039,
+            "ms": 65789,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 71937,
+            "ms": 75351,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 79226,
+            "ms": 84039,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 79429,
+            "ms": 84312,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University",
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 77710,
+            "ms": 84445,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 90601,
+            "ms": 95796,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 92406,
+            "ms": 98226,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 136382,
+            "ms": 139890,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 139906,
+            "ms": 144601,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 162429,
+            "ms": 166757,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 162867,
+            "ms": 167257,
+            "rider": "Kyle Jensen",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 163960,
+            "ms": 168015,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 174203,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 182640
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 186195,
+            "ms": 193390,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 210804,
+            "ms": 215406,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 214343,
+            "ms": 219046,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 225250,
+            "ms": 230406,
+            "rider": "Peyton Echols",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 227429,
+            "ms": 232148,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 248039,
+            "ms": 255781,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 253726,
+            "ms": 260117,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Peyton Echols",
+              "n8n8 | spitfire!"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 277570,
+            "ms": 281546,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 327320,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 345695
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 409757,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 421445
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 460578,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 477921
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 485945,
+            "ms": 491562,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 591562,
+            "ms": 597296,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          }
+        ]
+      }
+    },
+    {
+      "label": "Moto 3",
+      "race_id": 35905,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35905.html",
+      "started_utc": "2026-12-11T02:41:29Z",
+      "laps": 4,
+      "entry": 9,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "20231",
+          "number": "19",
+          "name": "Tyler Mcguire | MF DOOM University",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 524882,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 129296,
+          "lap_times": [
+            [
+              2,
+              133195
+            ],
+            [
+              3,
+              130984
+            ],
+            [
+              4,
+              129296
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              131406
+            ],
+            [
+              2,
+              264601
+            ],
+            [
+              3,
+              395585
+            ],
+            [
+              4,
+              524882
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Petersen | Spitfire",
+          "bike": "cr250(2007)",
+          "laps": 4,
+          "total_ms": 549445,
+          "penalty_ms": 3343,
+          "best_lap": 3,
+          "best_ms": 135023,
+          "lap_times": [
+            [
+              3,
+              135023
+            ],
+            [
+              4,
+              143507
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              128945
+            ],
+            [
+              2,
+              267570
+            ],
+            [
+              3,
+              402593
+            ],
+            [
+              4,
+              546101
+            ]
+          ],
+          "gap_ms": 24563
+        },
+        {
+          "pos": 3,
+          "uid": "32988",
+          "number": "694",
+          "name": "Kyle Jensen",
+          "bike": "fc450(2017)",
+          "laps": 4,
+          "total_ms": 550015,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 137296,
+          "lap_times": [
+            [
+              2,
+              137296
+            ],
+            [
+              3,
+              143523
+            ],
+            [
+              4,
+              141515
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              127679
+            ],
+            [
+              2,
+              264976
+            ],
+            [
+              3,
+              408500
+            ],
+            [
+              4,
+              550015
+            ]
+          ],
+          "gap_ms": 25133
+        },
+        {
+          "pos": 4,
+          "uid": "59950",
+          "number": "518",
+          "name": "Peyton Echols",
+          "bike": "fc450(2018)",
+          "laps": 4,
+          "total_ms": 560195,
+          "penalty_ms": 3648,
+          "best_lap": 3,
+          "best_ms": 134953,
+          "lap_times": [
+            [
+              2,
+              142773
+            ],
+            [
+              3,
+              134953
+            ],
+            [
+              4,
+              141398
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              137421
+            ],
+            [
+              2,
+              280195
+            ],
+            [
+              3,
+              415148
+            ],
+            [
+              4,
+              556546
+            ]
+          ],
+          "gap_ms": 35313
+        },
+        {
+          "pos": 5,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 4,
+          "total_ms": 594773,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 140632,
+          "lap_times": [
+            [
+              2,
+              152320
+            ],
+            [
+              3,
+              140632
+            ],
+            [
+              4,
+              157593
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              144226
+            ],
+            [
+              2,
+              296546
+            ],
+            [
+              3,
+              437179
+            ],
+            [
+              4,
+              594773
+            ]
+          ],
+          "gap_ms": 69891
+        },
+        {
+          "pos": 6,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 4,
+          "total_ms": 617960,
+          "penalty_ms": 2796,
+          "best_lap": 2,
+          "best_ms": 138992,
+          "lap_times": [
+            [
+              2,
+              138992
+            ],
+            [
+              3,
+              162406
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              145585
+            ],
+            [
+              2,
+              284578
+            ],
+            [
+              3,
+              446984
+            ],
+            [
+              4,
+              615164
+            ]
+          ],
+          "gap_ms": 93078
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 4,
+          "total_ms": 670187,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 165882,
+          "lap_times": [
+            [
+              2,
+              165882
+            ],
+            [
+              3,
+              167195
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              159437
+            ],
+            [
+              2,
+              325320
+            ],
+            [
+              3,
+              492515
+            ],
+            [
+              4,
+              670187
+            ]
+          ],
+          "gap_ms": 145305
+        },
+        {
+          "pos": 8,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 606265,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 198367,
+          "lap_times": [
+            [
+              2,
+              203554
+            ],
+            [
+              3,
+              198367
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              204343
+            ],
+            [
+              2,
+              407898
+            ],
+            [
+              3,
+              606265
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 3,
+          "total_ms": 629484,
+          "penalty_ms": 0,
+          "best_lap": 2,
+          "best_ms": 235828,
+          "lap_times": [
+            [
+              2,
+              235828
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              185015
+            ],
+            [
+              2,
+              420843
+            ],
+            [
+              3,
+              629484
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "Tyler Mcguire | MF DOOM University",
+        "start": [
+          "Tyler Mcguire | MF DOOM University",
+          "Daisy Baker | Spitfire",
+          "PizzaChet | Team HAVOC Racing",
+          "Alice Petersen | Spitfire",
+          "n8n8 | spitfire!",
+          "JAMMER | Team HAVOC Racing",
+          "Peyton Echols",
+          "Josh Vanderhoof"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 9078,
+            "ms": 13453,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 10343,
+            "ms": 14992,
+            "rider": "Peyton Echols",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 14359,
+            "ms": 18515,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 14992,
+            "ms": 19046,
+            "rider": "Peyton Echols",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16414,
+            "ms": 21296,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 19554,
+            "ms": 24304,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 20281,
+            "ms": 24578,
+            "rider": "Kyle Jensen",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 24578,
+            "ms": 28171,
+            "rider": "Kyle Jensen",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 25296,
+            "ms": 29414,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 26148,
+            "ms": 30500,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 26750,
+            "ms": 31031,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 28171,
+            "ms": 32687,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 28203,
+            "ms": 33000,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30140,
+            "ms": 35367,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 31031,
+            "ms": 36671,
+            "rider": "Peyton Echols",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 35367,
+            "ms": 42734,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 51085,
+            "ms": 54914,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof",
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 52992,
+            "ms": 57992,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 53875,
+            "ms": 58484,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 55726,
+            "ms": 59867,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 62796,
+            "ms": 67875,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 63679,
+            "ms": 68757,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 65851,
+            "ms": 70718,
+            "rider": "Peyton Echols",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 67976,
+            "ms": 71906,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 77273,
+            "ms": 84820,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 84976,
+            "ms": 90093,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 90515,
+            "ms": 93492,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 90882,
+            "ms": 98242,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 104867,
+            "rider": "Peyton Echols",
+            "until_ms": 115101
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 118421,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 128992
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 124437,
+            "ms": 127484,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 133703,
+            "rider": "Alice Petersen | Spitfire",
+            "until_ms": 140164
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 156710,
+            "ms": 159890,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Peyton Echols",
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 156015,
+            "ms": 160062,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Peyton Echols"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 161218,
+            "ms": 165726,
+            "rider": "Peyton Echols",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 167835,
+            "ms": 174304,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 169234,
+            "ms": 174765,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 179203,
+            "ms": 181250,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 197484,
+            "ms": 201054,
+            "rider": "Peyton Echols",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 208000,
+            "ms": 212187,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Alice Petersen | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 236117,
+            "ms": 239140,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 239187,
+            "ms": 241453,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 276101,
+            "ms": 279070,
+            "rider": "Kyle Jensen",
+            "others": [
+              "Tyler Mcguire | MF DOOM University"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 282734,
+            "ms": 287445,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 295570,
+            "ms": 299109,
+            "rider": "Tyler Mcguire | MF DOOM University",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 299460,
+            "ms": 303039,
+            "rider": "Alice Petersen | Spitfire",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 379796,
+            "ms": 383882,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 434578,
+            "ms": 438578,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 454023,
+            "ms": 465726,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 478671,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 485484
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 506281,
+            "ms": 510414,
+            "rider": "Peyton Echols",
+            "others": [
+              "Kyle Jensen"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 518796,
+            "ms": 520382,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 525062,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 542820
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 544039,
+            "ms": 548820,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 580960,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 594132
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 594132,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 606937
+          }
+        ]
+      }
+    }
+  ],
+  "overall": [
+    {
+      "uid": "20231",
+      "number": "19",
+      "name": "Tyler Mcguire | MF DOOM University",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        1,
+        1,
+        1
+      ],
+      "total": 3,
+      "best": 1,
+      "last": 1,
+      "pos": 1
+    },
+    {
+      "uid": "20949",
+      "number": "417",
+      "name": "Alice Petersen | Spitfire",
+      "bike": "cr250(2007)",
+      "moto_positions": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "best": 2,
+      "last": 2,
+      "pos": 2
+    },
+    {
+      "uid": "32988",
+      "number": "694",
+      "name": "Kyle Jensen",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        3,
+        3,
+        3
+      ],
+      "total": 9,
+      "best": 3,
+      "last": 3,
+      "pos": 3
+    },
+    {
+      "uid": "59950",
+      "number": "518",
+      "name": "Peyton Echols",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        4,
+        5,
+        4
+      ],
+      "total": 13,
+      "best": 4,
+      "last": 4,
+      "pos": 4
+    },
+    {
+      "uid": "53391",
+      "number": "162",
+      "name": "n8n8 | spitfire!",
+      "bike": "350sxf(2017)",
+      "moto_positions": [
+        5,
+        4,
+        5
+      ],
+      "total": 14,
+      "best": 4,
+      "last": 5,
+      "pos": 5
+    },
+    {
+      "uid": "6529",
+      "number": "51",
+      "name": "Daisy Baker | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        6,
+        6,
+        6
+      ],
+      "total": 18,
+      "best": 6,
+      "last": 6,
+      "pos": 6
+    },
+    {
+      "uid": "1",
+      "number": "148",
+      "name": "Josh Vanderhoof",
+      "bike": "rm125",
+      "moto_positions": [
+        7,
+        7,
+        7
+      ],
+      "total": 21,
+      "best": 7,
+      "last": 7,
+      "pos": 7
+    },
+    {
+      "uid": "1129",
+      "number": "719",
+      "name": "PizzaChet | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        8,
+        9,
+        8
+      ],
+      "total": 25,
+      "best": 8,
+      "last": 8,
+      "pos": 8
+    },
+    {
+      "uid": "2079",
+      "number": "634",
+      "name": "JAMMER | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        9,
+        8,
+        9
+      ],
+      "total": 26,
+      "best": 8,
+      "last": 9,
+      "pos": 9
+    }
+  ],
+  "fun_race": {
+    "label": "All-125 race",
+    "race_id": 35906,
+    "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35906.html",
+    "started_utc": "2026-12-11T02:55:56Z",
+    "laps": 4,
+    "entry": 7,
+    "results": [
+      {
+        "pos": 1,
+        "uid": "20949",
+        "number": "417",
+        "name": "Alice Petersen | Spitfire",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 560406,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 138500,
+        "lap_times": [
+          [
+            2,
+            141179
+          ],
+          [
+            3,
+            138500
+          ],
+          [
+            4,
+            139625
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            141101
+          ],
+          [
+            2,
+            282281
+          ],
+          [
+            3,
+            420781
+          ],
+          [
+            4,
+            560406
+          ]
+        ],
+        "gap_ms": 0
+      },
+      {
+        "pos": 2,
+        "uid": "53391",
+        "number": "162",
+        "name": "n8n8 | spitfire!",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 627765,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 152054,
+        "lap_times": [
+          [
+            2,
+            153796
+          ],
+          [
+            3,
+            152054
+          ],
+          [
+            4,
+            172578
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            149335
+          ],
+          [
+            2,
+            303132
+          ],
+          [
+            3,
+            455187
+          ],
+          [
+            4,
+            627765
+          ]
+        ],
+        "gap_ms": 67359
+      },
+      {
+        "pos": 3,
+        "uid": "1",
+        "number": "148",
+        "name": "Josh Vanderhoof",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 670687,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 161914,
+        "lap_times": [
+          [
+            2,
+            176695
+          ],
+          [
+            3,
+            161914
+          ],
+          [
+            4,
+            171585
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            160492
+          ],
+          [
+            2,
+            337187
+          ],
+          [
+            3,
+            499101
+          ],
+          [
+            4,
+            670687
+          ]
+        ],
+        "gap_ms": 110281
+      },
+      {
+        "pos": 4,
+        "uid": "51181",
+        "number": "287",
+        "name": "Cass McKeag",
+        "bike": "rm125",
+        "laps": 4,
+        "total_ms": 702468,
+        "penalty_ms": 0,
+        "best_lap": 2,
+        "best_ms": 169664,
+        "lap_times": [
+          [
+            2,
+            169664
+          ],
+          [
+            3,
+            180484
+          ],
+          [
+            4,
+            203656
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            148664
+          ],
+          [
+            2,
+            318328
+          ],
+          [
+            3,
+            498812
+          ],
+          [
+            4,
+            702468
+          ]
+        ],
+        "gap_ms": 142062
+      },
+      {
+        "pos": 5,
+        "uid": "2079",
+        "number": "634",
+        "name": "JAMMER | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 3,
+        "total_ms": 622210,
+        "penalty_ms": 1445,
+        "best_lap": 2,
+        "best_ms": 211875,
+        "lap_times": [
+          [
+            2,
+            211875
+          ],
+          [
+            3,
+            213617
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            195273
+          ],
+          [
+            2,
+            407148
+          ],
+          [
+            3,
+            620765
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 6,
+        "uid": "1129",
+        "number": "719",
+        "name": "PizzaChet | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 2,
+        "total_ms": 602351,
+        "penalty_ms": 2429,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "lap_cum": [
+          [
+            1,
+            395359
+          ],
+          [
+            2,
+            599921
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 2
+      },
+      {
+        "pos": 7,
+        "uid": "6529",
+        "number": "51",
+        "name": "Daisy Baker | Spitfire",
+        "bike": "rm125",
+        "laps": 0,
+        "total_ms": 0,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "lap_cum": [],
+        "gap_ms": null
+      }
+    ],
+    "play_by_play": {
+      "holeshot": "Cass McKeag",
+      "start": [
+        "Cass McKeag",
+        "Josh Vanderhoof",
+        "Alice Petersen | Spitfire",
+        "n8n8 | spitfire!",
+        "Daisy Baker | Spitfire",
+        "JAMMER | Team HAVOC Racing",
+        "PizzaChet | Team HAVOC Racing"
+      ],
+      "events": [
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 10679,
+          "ms": 15320,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 21843,
+          "ms": 25609,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 25609,
+          "ms": 29289,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 26109,
+          "ms": 30101,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 26898,
+          "ms": 30476,
+          "rider": "Daisy Baker | Spitfire",
+          "others": [
+            "Alice Petersen | Spitfire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 46898,
+          "ms": 49531,
+          "rider": "Daisy Baker | Spitfire",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 51968,
+          "ms": 55945,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Josh Vanderhoof",
+            "Daisy Baker | Spitfire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 58554,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 66546
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 55945,
+          "ms": 58789,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 49609,
+          "ms": 60523,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Daisy Baker | Spitfire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 131070,
+          "ms": 133187,
+          "rider": "Alice Petersen | Spitfire",
+          "others": [
+            "Cass McKeag"
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 159335,
+          "ms": 161812,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Cass McKeag"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "from_ms": 519781,
+          "ms": 525109,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Cass McKeag"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 589796,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 596078
+        }
+      ]
+    }
+  }
+}
