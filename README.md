@@ -42,12 +42,14 @@ The site appears at `https://<user>.github.io/<repo>/`.
 ```yaml
 on:
   schedule:
-    - cron: "0 14 * * 5" # Fridays 14:00 UTC = 9am EST / 10am EDT
+    - cron: "7 14 * * 5" # Fridays 14:07 UTC = 9:07am EST / 10:07am EDT
+    - cron: "7 17 * * 5" # retry three hours later if the first slot is dropped
 ```
 
 Cron is always UTC. The race starts Thursday 9pm ET, so Friday morning works all year; change
 the hour in `.github/workflows/weekly-race-results.yml` if you want a different morning.
-GitHub may start scheduled runs a few minutes late.
+GitHub can delay a scheduled run under load, and it can drop one without a trace; the second
+slot retries the same scrape. A run that finds nothing new adds no week.
 
 Each run rebuilds the newest **two** events (`weeks: "2"`), so a missed or failed week heals
 itself on the next run. Older weeks stay in `data/` and are rebuilt from there.
@@ -97,6 +99,7 @@ docs/                     the published site (uploaded as the Pages artifact)
 tests/test_report.py      checks for the reports, their storage and rendering
 tests/test_censor.py      checks for the model censor and its cache
 tests/test_rules.py       the word list: spellings to catch, names to keep
+tests/test_scrape.py      the archive walk that finds older events
 ```
 
 ## Tests
@@ -105,6 +108,7 @@ tests/test_rules.py       the word list: spellings to catch, names to keep
 py -3 tests/test_report.py    # digest, validation, skip/force, rendering, a local fake endpoint
 py -3 tests/test_censor.py    # model verdicts, cache, masking, and one live scrape
 py -3 tests/test_rules.py     # the word list against spellings to catch and names to keep
+py -3 tests/test_scrape.py    # the archive walk, against stubbed pages
 ```
 
 Each script exits non-zero when a check fails, resolves the project from its own path, and
@@ -112,7 +116,7 @@ writes only to temp directories. Nothing outside the repo is needed except the n
 the live scrape at the end of `test_censor.py`; that part is skipped when the host cannot be
 reached, or always with `LIVE_SCRAPE=0` (`61` checks instead of `69`).
 
-The workflow runs all three before the scrape step, with `LIVE_SCRAPE=0`, so a failing check
+The workflow runs all four before the scrape step, with `LIVE_SCRAPE=0`, so a failing check
 stops the run before anything is published or a model request is spent.
 
 ## Where the numbers come from

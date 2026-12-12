@@ -69,22 +69,32 @@ class Catalog:
         return self.refs[index]
 
     def more(self) -> bool:
-        """Load one more archive page of older races. False when exhausted."""
-        if self._loaded_pages >= len(self._archive_pages):
-            return False
-        href = self._archive_pages[-1 - self._loaded_pages]
-        self._loaded_pages += 1
-        print(f"  + reading archive page {href}", file=sys.stderr)
+        """Load archive pages until one adds a race. False when exhausted.
 
-        merged = list(self.refs)
-        for ref in mxsim.parse_race_list(self.client.page(self.base + href)):
-            if ref.race_id not in self._seen_ids:
-                self._seen_ids.add(ref.race_id)
-                merged.append(ref)
-        # Older pages only ever add older races, so existing indexes stay valid.
-        merged.sort(key=lambda item: (item.started_utc, item.race_id), reverse=True)
-        self.refs = merged
-        return True
+        The newest archive page repeats whatever the front page already
+        lists, so a single page can add nothing. Skipping those pages here
+        keeps the promise that True means the catalog grew, which the main
+        walk relies on when it reads ``catalog[index]``.
+        """
+        while self._loaded_pages < len(self._archive_pages):
+            href = self._archive_pages[-1 - self._loaded_pages]
+            self._loaded_pages += 1
+            print(f"  + reading archive page {href}", file=sys.stderr)
+
+            fresh = [
+                ref
+                for ref in mxsim.parse_race_list(self.client.page(self.base + href))
+                if ref.race_id not in self._seen_ids
+            ]
+            if not fresh:
+                continue
+            self._seen_ids.update(ref.race_id for ref in fresh)
+            merged = self.refs + fresh
+            # Newest first, the order the rest of the file walks in.
+            merged.sort(key=lambda item: (item.started_utc, item.race_id), reverse=True)
+            self.refs = merged
+            return True
+        return False
 
 
 class Client:
@@ -257,7 +267,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--stale-days",
         type=float,
-        # A Friday 14:00 UTC run that only finds last week's race sees an event
+        # A Friday morning run that only finds last week's race sees an event
         # 7.48 days old, so the limit has to sit below that to ever fire.
         default=7.0,
         help="warn when the newest event found is older than this many days (default 7)",
