@@ -74,14 +74,22 @@ def content(body: dict) -> str:
         raise ValueError("the answer had no completion") from None
 
 
-def chat(url: str, payload: dict, key: str, *, attempts: int = ATTEMPTS) -> str:
+def chat(
+    url: str,
+    payload: dict,
+    key: str,
+    *,
+    attempts: int = ATTEMPTS,
+    timeout: int = TIMEOUT,
+    pause: float = 2,
+) -> str:
     """Post the payload and return the reply text, retrying transient errors."""
     problem = "no attempt"
     for attempt in range(attempts):
         try:
-            return content(post(url, payload, key))
+            return content(post(url, payload, key, timeout=timeout))
         except Retry as exc:
             problem = str(exc)
             if attempt + 1 < attempts:
-                time.sleep(2 * (attempt + 1))
+                time.sleep(pause * (attempt + 1))
     raise Retry(problem)

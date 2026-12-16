@@ -187,14 +187,25 @@ naming a model. It is the worked example of the review gate: every sentence was 
 against the checkpoint log, the result tables and the clock times the tests extract from
 them.
 
-With `LLM_API_KEY` set, a model can draft the story instead (`scraper/report.py`), and
-the text is stored in `data/reports/<date>.json` as a draft (`"reviewed": false`). A draft
-is never shown on the site until a person reads it against the tables and sets
-`"reviewed": true`; the page keeps the generated recap until then.
+With `LLM_API_KEY` set, a model drafts a longer report in the shape of the AI recaps in the
+series' forum thread (`scraper/report.py`): for every race, the 125 included, an introduction
+of two paragraphs and then 50 to 90 words on every rider. The text is stored in
+`data/reports/<date>.json` as a draft (`"reviewed": false`). A draft is never shown on the
+site until a person reads it against the tables and sets `"reviewed": true`; the page keeps
+the generated recap until then. Once approved, its rider paragraphs take the place of the
+generated moto notes.
+
+Each race is its own request, so a full week is four. The reply is read back into a lead and
+a paragraph per rider, and the headings and names are then taken from the results. A section
+is refused when it leaves a rider out, is far off length, uses a time to the millisecond that
+is not in the results, or makes a claim the tables disprove. It is sent back with the reasons,
+up to three tries in all, and the other races are not asked for again. A race that still fails
+keeps the notes generated from the results, is listed in the draft's `generated_sections`, and
+is asked for alone on the next run.
 
 The model pass uses the same `LLM_API_KEY` as the censor. Set `REPORT_LLM_MODEL` if you want
 a stronger model for the prose than for the filtering, and `REPORT_LLM=0` to stop the model
-pass; a week that already has a stored report keeps it.
+pass; a week that already has a finished report keeps it.
 
 ```bash
 py -3 scraper/report.py                      # every week that needs one
@@ -202,30 +213,36 @@ py -3 scraper/report.py --slug 2026-12-03 --force
 py -3 scraper/report.py --dry-run            # print it, write nothing
 ```
 
-A model report is rewritten only when its week's results change (the file stores a hash of
-the event), so a normal run makes no requests. A stored report whose hash no longer matches,
-or whose prose makes a claim the tables disprove (a penalty amount, holeshot, grid spot,
-pass, early or start-to-finish lead, position sum, podium, last place, or a championship),
-is skipped when the site is built, so
-fresh tables never sit beside bad prose; that week falls back to the generated summary
-until the next model pass. The guard is a first filter, not a guarantee, so an unreviewed
-draft is never published even when it passes. It accepts up to 1,400 words so a hand-written
-long-form report can pass; the model prompt still asks for 220 to 320. Without a key, or if the
-model fails, a week with no stored report keeps the summary written from the results and
-the run stays green. A model report is
-labelled with the model's name, a hand-written report says it came from the checkpoint log,
-and the tables beside either are the source of truth. The index
-shows the latest reviewed report's opening paragraph, each week page carries the full text,
-and the workflow writes at most four drafts per run so a long archive catches up over a few
-runs.
+A finished report is rewritten only when its week's results change (the file stores a hash of
+the event), so a normal run makes no requests. Unreviewed drafts in the older three-paragraph
+shape are the exception: they are replaced, newest week first. A stored report whose hash no
+longer matches, or whose prose makes a claim the tables disprove (a penalty amount, holeshot,
+grid spot, pass, early or start-to-finish lead, position sum, podium, last place, or a
+championship), is skipped when the site is built, so fresh tables never sit beside bad prose;
+that week falls back to the generated summary until the next model pass.
 
-The digest sent to the provider is the same public results the site already shows — track,
-names, positions, gaps and lap times — plus the server page's checkpoint play-by-play: the
-holeshot, the full start order, lead changes, top-five passes and a few off-track excursions,
-with the race time and lap. The page's Key moments highlights the decisive moves and its Race
-log keeps every pass and off; the digest is focused so the model is not buried in backmarker
-moves. The scraper stores that log in each race's `play_by_play`, so the model can write about
-the opening lap instead of inferring it from the end of each lap.
+The guard reads each sentence under its headings, so it knows which race and rider a paragraph
+is about, and it flags a claim only when no reading of the sentence makes it true. Every
+generated note in the archive has to pass it, which the tests check. It is a first filter, not
+a guarantee: it cannot judge "the closest race of the night", so an unreviewed draft is never
+published even when it passes. A hand-written report without rider headings may run to 1,400
+words.
+
+Without a key, or if the model fails, a week with no stored report keeps the summary written
+from the results and the run stays green. A model report is labelled with the model's name, a
+hand-written report says it came from the checkpoint log, and the tables beside either are the
+source of truth. The index shows the latest reviewed report's opening paragraph and each week
+page carries the full text. The workflow drafts one week per run, and starts no new request
+after six minutes, so a long archive catches up over a few runs.
+
+What the provider receives (`scraper/race_facts.py`) is the same public results the site
+already shows. For the race being written that is everything: each rider's bike, start, lap
+times, place at the end of every lap, best lap and its rank, consistency, penalty and closest
+rivals, then every pass and off in the checkpoint log. The other races come as one line each.
+Counts, gaps and ranks are worked out in code so the model does not have to. Consistency is
+the standard deviation of the laps after the first, the figure the server's stats page uses.
+The scraper stores the log in each race's `play_by_play`, so the model can write about the
+opening lap instead of inferring it from the end of each lap.
 
 The replay counts completed laps rather than the lap being raced: stage 0 is the opening lap,
 stage 1 is the second lap, and the finish-line crossing is the last lap. `recap.stage_name`

@@ -15,6 +15,7 @@ from typing import NamedTuple
 import censor
 import recap
 from report import check as report_check
+from report import is_sectioned, split_report
 from report import source_hash as report_hash
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -494,24 +495,24 @@ def position_chart(moto: dict) -> str:
     </figure>"""
 
 
-def moto_reports(event: dict) -> str:
-    """The forum-style moto sections: a lead and a note for every rider."""
-    sections = recap.moto_sections(event)
+def moto_reports(sections: list[tuple[str, list[str], list[tuple[str, str]]]]) -> str:
+    """The forum-style race sections: ``(label, lead paragraphs, rider notes)``."""
     if not sections:
         return ""
     blocks = []
-    for section in sections:
+    for label, lead, notes in sections:
         riders = "".join(
             f"""<div class="rider-report">
-            <h4>{esc(rider['head'])}</h4>
-            <p>{esc(rider['text'])}</p>
+            <h4>{esc(head)}</h4>
+            <p>{esc(text)}</p>
           </div>"""
-            for rider in section["riders"]
+            for head, text in notes
         )
+        opening = "".join(f'<p class="moto-lead">{esc(part)}</p>' for part in lead)
         blocks.append(
             f"""<section class="moto-report">
-          <h3>{esc(section['label'])}</h3>
-          <p class="moto-lead">{esc(section['lead'])}</p>
+          <h3>{esc(label)}</h3>
+          {opening}
           {riders}
         </section>"""
         )
@@ -758,13 +759,42 @@ def moto_links(motos: list[dict]) -> str:
 
 def report_card(event: dict, report: dict | None = None) -> str:
     overall_list = esc(recap.overall_listing(event))
-    moto_html = moto_reports(event)
+    moto_html = moto_reports(
+        [
+            (
+                section["label"],
+                [section["lead"]],
+                [(rider["head"], rider["text"]) for rider in section["riders"]],
+            )
+            for section in recap.moto_sections(event)
+        ]
+    )
     links = moto_links(event["motos"])
     caveat = (
         "the moto notes are generated from the results. Moves show track position "
         "before penalties. The tables are the source of truth."
     )
-    if report:
+    if report and is_sectioned(report["text"]):
+        # The report has its own paragraph for every rider, so it takes the
+        # place of the generated notes instead of repeating them.
+        opening, sections = split_report(report["text"])
+        body = "".join(f"<p>{esc(part)}</p>" for part in opening)
+        moto_html = moto_reports(sections)
+        model = report.get("model") or "a language model"
+        hint = f"forum format · race by race, written by {esc(model)}"
+        note = (
+            f"The race reports were written by {esc(model)} from the race logs and "
+            "tables on this page. "
+        )
+        generated = report.get("generated_sections") or []
+        if generated:
+            note += (
+                f"The {esc(' and '.join(generated))} notes are generated from the results. "
+            )
+        note += (
+            "Moves show track position before penalties. The tables are the source of truth."
+        )
+    elif report:
         paragraphs = [part for part in re.split(r"\n\s*\n", report["text"]) if part.strip()]
         body_parts = []
         for part in paragraphs:

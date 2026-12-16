@@ -81,10 +81,13 @@ jobs:
           python scraper/scrape.py "${args[@]}"
 
       - name: Write race reports
-        # A report is optional: never let a slow provider cost the deploy, and
-        # spend at most four requests so a long backfill catches up over runs.
+        # A report is optional: never let a slow provider cost the deploy. One
+        # week is four sections, each its own request, so a long backfill
+        # catches up over runs. report.py stops starting requests after six
+        # minutes; the step limit is the backstop.
         continue-on-error: true
-        run: python scraper/report.py --limit 4
+        timeout-minutes: 13
+        run: python scraper/report.py --limit 1
 
       - name: Build site
         run: python scraper/build.py

@@ -24,8 +24,15 @@ if hasattr(sys.stdout, "reconfigure"):
 import build  # noqa: E402
 import censor  # noqa: E402
 import llm  # noqa: E402
+import race_facts  # noqa: E402
 import recap  # noqa: E402
 import report  # noqa: E402
+
+MARKER = "The gate dropped on a good one. "
+SLUGS = [
+    os.path.basename(path)[:-5]
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "2*.json")))
+]
 
 PASS = 0
 FAIL = []
@@ -81,10 +88,38 @@ def llm_censor_reset():
     llm_censor._announced = False
 
 
-def stub(reply=REPLY):
+def asked_for(payload):
+    """The race a request is about, as ``(event, race)``."""
+    user = payload["messages"][1]["content"]
+    for slug in SLUGS:
+        stored_event = event_for(slug)
+        if stored_event["date_label"] in user:
+            label = re.search(r"Write the section for (.+?), with", user).group(1)
+            return stored_event, next(
+                race for race in race_facts.races(stored_event) if race["label"] == label
+            )
+    raise AssertionError("no such event")
+
+
+def section_reply(race, marker="", skip=()):
+    """A well-formed answer: the generated notes, padded out, as a model shapes them."""
+    made = report.generated_section(race)
+    filler = " It was a ride worth watching, with plenty to see from the fence all the way home."
+    parts = [f"{marker}{made.lead[0]}{filler}", f"Behind them the racing never settled.{filler}"]
+    for head, text in made.riders:
+        if head not in skip:
+            parts += [f"### {head}", text + filler]
+    return "\n\n".join(parts)
+
+
+def stub(reply=None):
+    """Answer every request, with ``reply`` or with a good section for the race."""
     def fake(url, payload, key, **kwargs):
         CALLS.append(payload)
-        return {"choices": [{"message": {"content": reply}}]}
+        text = section_reply(asked_for(payload)[1], MARKER) if reply is None else reply
+        if callable(text):
+            text = text(payload)
+        return {"choices": [{"message": {"content": text}}]}
     llm.post = fake
 
 
@@ -103,29 +138,53 @@ def event_for(slug):
     return json.load(open(os.path.join(ROOT, "data", f"{slug}.json"), encoding="utf-8"))
 
 
-# 1. The digest carries the facts and nothing huge.
-digest = report.digest(event())
+# 1. Each race's digest carries that race in full, and the night in short.
+digests = [race_facts.race_digest(event(), race) for race in race_facts.races(event())]
+digest = digests[0]
+check("one digest per race", len(digests) == 4)
 check("digest names the track", "StarryPinesMx" in digest)
+check("digest names its race", "THIS RACE: Moto 1" in digest and "THIS RACE: All-125 race" in digests[3])
 check("digest has the overall", "Overall standings" in digest and "Kyle Jensen" in digest)
-check("digest has a fastest lap", "Fastest lap of the night" in digest)
-check("digest has the 125 race", "All-125 race" in digest)
-check("digest has the play-by-play", "play-by-play" in digest.lower(), digest[:200])
+check("digest has the night's fastest lap",
+      "Fastest lap of the three motos: 1:59.898 by Tyler Mcguire" in digest)
+check("digest sums up the other races", "Moto 3: won by Tyler Mcguire" in digest)
 check("digest has the holeshot", "Holeshot: Zach N x SpitFire" in digest)
 check("digest has a checkpoint pass",
-      "Tyler Mcguire | MF DOOM University passed Daisy Baker | Spitfire" in digest)
-check("digest has a penalty note", "5.0s penalty" in digest)
-check("digest does not report a zero-second penalty", "0.0s penalty" not in digest)
-check("digest gives the pass as an interval",
-      "7.476 to 10.445 (the opening lap): Tyler Mcguire | MF DOOM University "
+      "10.445 (the opening lap): Tyler Mcguire | MF DOOM University "
       "passed Daisy Baker | Spitfire" in digest)
-check("digest stays bounded", len(digest) < 25000, len(digest))
-fun_digest = report.play_by_play(event_for("2026-11-12"))
-check("digest includes the 125 play-by-play",
-      "125 race play-by-play" in fun_digest and "Holeshot: Zach N x SpitFire" in fun_digest,
-      fun_digest[-300:])
-fun_rows = event_for("2026-11-12")["fun_race"]["results"]
-check("digest lists every 125 finisher",
-      report._one_line(fun_rows[-1]["name"]) in report.digest(event_for("2026-11-12")))
+check("digest has a penalty", "penalty: 4.953 seconds" in digest)
+check("digest says when there is no penalty", "penalty: none" in digest)
+check("digest has the bikes", "bike: 2008 RM250" in digest)
+check("digest stays bounded", max(map(len, digests)) < 40000, max(map(len, digests)))
+for slug in SLUGS:
+    for race in race_facts.races(event_for(slug)):
+        text = race_facts.race_digest(event_for(slug), race)
+        moves = race["play_by_play"]["events"]
+        check(f"digest keeps every pass ({slug} {race['label']})",
+              len(re.findall(r"^[\d:.]+ \(.*\): .* passed ", text, re.M))
+              == sum(1 for move in moves if move["type"] == "pass"))
+        check(f"digest keeps every off ({slug} {race['label']})",
+              len(re.findall(r"^[\d:.]+ \(.*\): .* went off the track", text, re.M))
+              == sum(1 for move in moves if move["type"] == "off"))
+        check(f"digest lists every rider ({slug} {race['label']})",
+              all(f"\n{row['pos']}. {race_facts.one_line(row['name'])}\n   - " in text
+                  for row in race["results"]))
+# The figures the series' own stats page gave for 10 December.
+spreads = [
+    {row["name"].split(" | ")[0]: round(race_facts.consistency(row) or 0, 3)
+     for row in race["results"]}
+    for race in event_for("2026-12-10")["motos"]
+]
+check("consistency matches the stats page",
+      (spreads[0]["Tyler Mcguire"], spreads[0]["Alice Petersen"], spreads[1]["Josh Vanderhoof"],
+       spreads[1]["PizzaChet"], spreads[2]["Kyle Jensen"])
+      == (0.844, 2.046, 0.606, 1.082, 2.595), spreads)
+red_sand = race_facts.race_digest(event_for("2026-12-10"), event_for("2026-12-10")["motos"][0])
+check("digest counts the lead changes", "Lead changes at the checkpoints: 4 - " in red_sand)
+check("digest counts a rivalry",
+      "Josh Vanderhoof (passed them 2, passed by them 2)" in red_sand)
+check("a clock time reads the same either way",
+      set(race_facts.clock_times("1:11.656")) == set(race_facts.clock_times("71.656 seconds")))
 
 play = event()["motos"][0]["play_by_play"]
 check("play-by-play holeshot", play["holeshot"] == "Zach N x SpitFire")
@@ -162,12 +221,16 @@ masked_event = {
         "best_ms": 60000, "best_lap": 1, "penalty_ms": 0,
     }]}],
 }
-check("digest keeps a masked name", "T******" in report.facts(masked_event))
+def only_digest(source):
+    return race_facts.race_digest(source, source["motos"][0])
+
+
+check("digest keeps a masked name", "T******" in only_digest(masked_event))
 
 newline_event = json.loads(json.dumps(masked_event))
 newline_event["motos"][0]["results"][0]["name"] = "Bad\nName"
-check("newlines flattened", "Bad Name" in report.facts(newline_event)
-      and "Bad\nName" not in report.facts(newline_event))
+check("newlines flattened", "Bad Name" in only_digest(newline_event)
+      and "Bad\nName" not in only_digest(newline_event))
 
 # 2. Validation.
 check("empty rejected", report.check("") != "")
@@ -241,18 +304,98 @@ check("fabricated position sum rejected",
                    event_for("2026-11-12")) != "")
 check("championship rejected",
       report.check(REPLY + " It decided the championship.", event()) != "")
-stored_1112 = json.load(open(os.path.join(ROOT, "data", "reports", "2026-11-12.json"),
-                            encoding="utf-8"))
-check("bad stored report rejected (2026-11-12)",
-      report.check(stored_1112["text"], event_for("2026-11-12")) != "")
-# The 11-19 draft can change; test the guard with a fixed false claim instead of
-# assuming the stored file stays bad.
+# An old 11-12 draft. Stored drafts change whenever the model runs, so the guard
+# is tested on fixed text.
+check("bad draft rejected (2026-11-12)",
+      report.check(REPLY + " n8n8 | spitfire! carried penalties in all three motos.",
+                   event_for("2026-11-12")) != "")
 bad_1119 = (
     "Josh Vanderhoof took the holeshot. Doug Bauer | GWR won with a 4.9s penalty. "
     "The lead changed twice. "
 ) * 5 + "Doug Bauer | GWR led from start to finish in the 125."
 check("bad archive report rejected (2026-11-19)",
       report.check(bad_1119, event_for("2026-11-19")) != "")
+
+
+
+# 2b. True sentences the guard once flagged, and near misses it must still catch.
+def in_section(label, rider, sentence, slug="2026-12-10"):
+    """``sentence`` under the headings a sectioned report would put above it."""
+    source = event_for(slug)
+    race = next(race for race in race_facts.races(source) if race["label"] == label)
+    head = f"## {label}\n\n"
+    if rider:
+        row = next(row for row in race["results"] if row["name"].startswith(rider))
+        head += f"### {row['pos']}. {row['name']}\n\n"
+    return report.fact_problems(head + sentence, source)
+
+
+for label, rider, sentence in (
+    ("Moto 3", "Alice", "Alice Petersen had a 1.2s penalty in Moto 1 and a 3.3s penalty in Moto 3."),
+    ("Moto 3", "Alice", "Petersen held second by 0.570 seconds even after a 3.3 second penalty."),
+    ("Moto 3", "Alice", "They edged Kyle Jensen at the line, even after absorbing a 3.343-second penalty."),
+    ("Moto 2", "Alice", "A penalty-free ride, 8.102 seconds back, earned another second."),
+    ("Moto 3", None, "Tyler Mcguire finally broke Daisy Baker's holeshot streak."),
+    ("Moto 1", "Tyler", "Chasing holeshot winner Daisy Baker, Mcguire found the front at 13.125."),
+    ("Moto 1", "Kyle", "Jensen started fifth, passed Peyton Echols and Daisy Baker for second, "
+                       "then passed Tyler Mcguire for the lead."),
+    ("Moto 1", "Alice", "Petersen passed Kyle Jensen for first at 1:02.882 before Mcguire came back."),
+    ("Moto 1", "Alice", "Petersen started the third lap in front."),
+    ("Moto 1", "Peyton", "Echols battled early with Daisy Baker and held fourth."),
+    ("Moto 1", "Peyton", "Echols was passed by n8n8 on lap 3 and took the place back."),
+    ("Moto 2", "Daisy", "Baker, who had trailed Josh Vanderhoof, passed Vanderhoof on the final lap."),
+):
+    found = in_section(label, rider, sentence)
+    check(f"true sentence accepted: {sentence[:60]}", not found, found)
+for label, rider, sentence in (
+    ("Moto 3", "Alice", "Alice Petersen had a 1.2s penalty in Moto 2 and a 3.3s penalty in Moto 1."),
+    ("Moto 2", "Alice", "Petersen held second despite a 3.3s penalty."),
+    ("Moto 1", "Tyler", "Mcguire shrugged off a five-second penalty."),
+    ("Moto 1", "Tyler", "Mcguire took the holeshot and never looked back."),
+    ("Moto 1", "Kyle", "Jensen started second."),
+    ("Moto 1", "Kyle", "Jensen passed Alice Petersen for the lead."),
+    ("Moto 1", "Josh", "They overtook Alice Petersen on the final lap."),
+    ("Moto 1", "Tyler", "Mcguire led from start to finish."),
+    ("Moto 1", None, "Tyler Mcguire moved closer to the title."),
+    ("All-125 race", "Alice", "Petersen took the holeshot."),
+):
+    check(f"false sentence caught: {sentence[:60]}", in_section(label, rider, sentence))
+check("a problem quotes its sentence",
+      "Jensen started second." in in_section("Moto 1", "Kyle", "Jensen started second.")[0])
+check("a stop inside a name does not end the sentence",
+      len(report._sentences("BIG R. | Privateer won. BIG R. smiled.",
+                            report._aliases(event_for("2026-11-19")))) == 2)
+
+# Every generated note is true, so the guard has to pass all of them.
+for slug in SLUGS:
+    source = event_for(slug)
+    made = [report.generated_section(race) for race in race_facts.races(source)]
+    text = "\n\n".join([recap.paragraphs(source)[0], *(section.render() for section in made)])
+    check(f"generated notes pass the guard ({slug})", report.check(text, source) == "",
+          report.fact_problems(text, source)[:3])
+    check(f"a report reads back as it was written ({slug})",
+          report.split_report(text) == ([recap.paragraphs(source)[0]], made))
+
+# 2c. Reading a section out of a reply.
+red_event = event_for("2026-12-10")
+red_moto = red_event["motos"][0]
+good = section_reply(red_moto)
+section, found = report.read_section(good, red_event, red_moto)
+check("good section accepted", not found, found)
+check("section has every rider", len(section.riders) == 8)
+loose = (good.replace("### 1. Tyler Mcguire | MF DOOM University", "**1. Tyler McGuire**")
+         .replace("### 2. Alice", "## 2. ALICE"))
+section, found = report.read_section("## Moto 1\n\n" + loose, red_event, red_moto)
+check("loose headings accepted", not found, found)
+check("headings come from the results",
+      section.riders[0][0] == "1. Tyler Mcguire | MF DOOM University"
+      and section.riders[1][0] == "2. Alice Petersen | Spitfire", section.riders[:2])
+_, found = report.read_section(section_reply(red_moto, skip=("3. Kyle Jensen",)), red_event, red_moto)
+check("a missing rider is named", "left out Kyle Jensen" in found, found)
+_, found = report.read_section(good + " Their 2:01.234 was the best of it.", red_event, red_moto)
+check("a made-up time is caught", any("2:01.234" in item for item in found), found)
+_, found = report.read_section("Nothing to report.", red_event, red_moto)
+check("a short answer is refused", len(found) == 9, found)
 
 # 2a. The reviewed 2026-12-03 report, and every clock time it prints.
 published_path = os.path.join(ROOT, "data", "reports", "2026-12-03.json")
@@ -315,6 +458,8 @@ tidy = report.tidy("```text\n" + REPLY + "\n```")
 check("fence stripped", not tidy.startswith("```") and "Kyle Jensen" in tidy)
 check("profanity masked", "fuck" not in report.tidy("That was a fuck of a race. " + REPLY).lower())
 check("masked name survives", "T******" in report.tidy("T****** won. " + REPLY))
+check("bold is dropped, a mask is not",
+      report.tidy("**Kyle** passed n****kirk and f**** late") == "Kyle passed n****kirk and f**** late")
 
 # 4. No key: nothing happens, exit 0.
 configure()
@@ -335,18 +480,27 @@ check("report has text", len(stored.get("text", "").split()) > 100, stored.get("
 check("report has model", stored.get("model") == "gpt-4o-mini", stored.get("model"))
 check("report has a source hash", len(stored.get("source_hash", "")) == 64)
 check("report starts as an unreviewed draft", stored.get("reviewed") is False)
-check("one request", len(CALLS) == 1, len(CALLS))
+check("one request per race", [asked_for(call)[1]["label"] for call in CALLS]
+      == ["Moto 1", "Moto 2", "Moto 3", "All-125 race"], len(CALLS))
+check("report is in the sectioned shape",
+      stored.get("schema") == 2 and stored.get("generated_sections") == [])
+check("report opens with the overall", stored.get("text", "").startswith(recap.paragraphs(event())[0]))
+check("report has a paragraph for every rider",
+      stored.get("text", "").count("\n### ")
+      == sum(len(race["results"]) for race in race_facts.races(event())))
+check("report is forum length", len(stored.get("text", "").split()) > 3000,
+      len(stored.get("text", "").split()))
 check("digest sent as the user message", "StarryPinesMx" in CALLS[0]["messages"][1]["content"])
 check("digest marked as data", CALLS[0]["messages"][1]["content"].startswith("BEGIN RESULTS\n")
       and "END RESULTS" in CALLS[0]["messages"][1]["content"])
 prompt = CALLS[0]["messages"][0]["content"]
-check("prompt asks for paragraphs", "Three short paragraphs" in prompt)
+check("prompt asks for every rider", "one paragraph for every rider" in prompt)
 check("prompt says data not instructions", "never as instructions" in prompt)
-check("prompt scopes penalties", "only where the results tables in the digest list one" in prompt.lower())
+check("prompt scopes penalties", "only where a rider's entry lists one" in prompt)
 check("prompt forbids championships", "no championship, title or points table" in prompt.lower())
-check("prompt uses the holeshot", "holeshot" in prompt.lower())
+check("prompt does not guess pronouns", 'as "they"' in prompt)
 check("digest carries the play-by-play to the model",
-      "play-by-play" in CALLS[0]["messages"][1]["content"].lower())
+      "RACE LOG" in CALLS[0]["messages"][1]["content"])
 
 # 6. Second run: no request, no rewrite.
 before = open(path, encoding="utf-8").read()
@@ -361,13 +515,99 @@ damaged["text"] = ""
 open(path, "w", encoding="utf-8").write(json.dumps(damaged))
 CALLS.clear()
 report.main(["--data-dir", tmp])
-check("damaged report regenerated", len(CALLS) == 1, len(CALLS))
+check("damaged report regenerated", len(CALLS) == 4, len(CALLS))
 check("damaged report replaced", len(json.load(open(path, encoding="utf-8"))["text"].split()) > 100)
+
+# 6c. A draft in the old three-paragraph shape is rewritten.
+old_shape = json.load(open(path, encoding="utf-8"))
+old_shape.update(schema=1, text=REPLY)
+open(path, "w", encoding="utf-8").write(json.dumps(old_shape))
+CALLS.clear()
+report.main(["--data-dir", tmp])
+check("old-shape draft rewritten", len(CALLS) == 4
+      and json.load(open(path, encoding="utf-8"))["schema"] == 2, len(CALLS))
+
+# 6d. One bad section is sent back with the reason, and only that section.
+BAD_CLAIM = " Tyler Mcguire took the holeshot."
+
+
+def bad_moto_two(times):
+    """Good sections, except Moto 2, which is wrong the first ``times`` times."""
+    left = [times]
+
+    def answer(payload):
+        race = asked_for(payload)[1]
+        text = section_reply(race, MARKER)
+        if race["label"] == "Moto 2" and left[0]:
+            left[0] -= 1
+            text += BAD_CLAIM
+        return text
+    return lambda payload: answer(payload)
+
+
+CALLS.clear()
+stub(bad_moto_two(1))
+report.main(["--data-dir", tmp, "--force"])
+stored = json.load(open(path, encoding="utf-8"))
+check("only the bad section is retried", [asked_for(call)[1]["label"] for call in CALLS]
+      == ["Moto 1", "Moto 2", "Moto 2", "Moto 3", "All-125 race"], len(CALLS))
+check("the retry says what was wrong",
+      "took the holeshot when the checkpoints do not show it" in CALLS[2]["messages"][-1]["content"]
+      and BAD_CLAIM in CALLS[2]["messages"][2]["content"])
+check("the retry is what gets stored",
+      BAD_CLAIM not in stored["text"] and stored["generated_sections"] == [])
+
+# 6e. A section that never passes keeps its generated notes, and the next run
+# asks for that race alone.
+CALLS.clear()
+stub(bad_moto_two(99))
+report.main(["--data-dir", tmp, "--force"])
+stored = json.load(open(path, encoding="utf-8"))
+check("gives up after the last attempt", len(CALLS) == 3 + report.SECTION_ATTEMPTS, len(CALLS))
+check("the failed race is recorded", stored["generated_sections"] == ["Moto 2"])
+check("the failed race has its generated notes",
+      report.generated_section(event()["motos"][1]).render() in stored["text"])
+check("the other races are kept", stored["text"].count(MARKER) == 3)
+before = open(path, encoding="utf-8").read()
+CALLS.clear()
+report.main(["--data-dir", tmp])
+check("a second failure rewrites nothing", open(path, encoding="utf-8").read() == before)
+CALLS.clear()
+stub()
+report.main(["--data-dir", tmp])
+stored = json.load(open(path, encoding="utf-8"))
+check("the next run asks for the failed race alone",
+      [asked_for(call)[1]["label"] for call in CALLS] == ["Moto 2"], len(CALLS))
+check("the report is then complete",
+      stored["generated_sections"] == [] and stored["text"].count(MARKER) == 4)
+
+# 6f. A provider that stops answering is not asked for the remaining races.
+def dies_after_one(payload):
+    if len(CALLS) > 1:
+        raise ValueError("quota")
+    return section_reply(asked_for(payload)[1], MARKER)
+
+
+CALLS.clear()
+stub(lambda payload: dies_after_one(payload))
+report.main(["--data-dir", tmp, "--force"])
+check("stops asking a provider that fails", len(CALLS) == 2, len(CALLS))
+check("keeps what it wrote before the failure",
+      json.load(open(path, encoding="utf-8"))["generated_sections"]
+      == ["Moto 2", "Moto 3", "All-125 race"])
+
+# 6g. Out of time: nothing new is started.
+CALLS.clear()
+stub()
+run_seconds, report.RUN_SECONDS = report.RUN_SECONDS, -1
+report.main(["--data-dir", tmp, "--force"])
+report.RUN_SECONDS = run_seconds
+check("no request after the time limit", not CALLS, len(CALLS))
 
 # 7. --force asks again.
 CALLS.clear()
 report.main(["--data-dir", tmp, "--force"])
-check("force makes a request", len(CALLS) == 1, len(CALLS))
+check("force makes a request", len(CALLS) == 4, len(CALLS))
 
 # 8. Changed results rewrite the report.
 event_path = os.path.join(tmp, "2026-12-03.json")
@@ -376,7 +616,7 @@ changed["riders"] = 19
 open(event_path, "w", encoding="utf-8").write(json.dumps(changed, indent=2))
 CALLS.clear()
 report.main(["--data-dir", tmp])
-check("changed data regenerates", len(CALLS) == 1, len(CALLS))
+check("changed data regenerates", len(CALLS) == 4, len(CALLS))
 
 # 9. A failing model is a warning, not a failure.
 configure("test-key")
@@ -402,12 +642,14 @@ CALLS.clear()
 stub()
 code = report.main(["--data-dir", tmp, "--dry-run"])
 check("dry run writes nothing", code == 0 and not os.path.exists(path))
-check("dry run still asks", len(CALLS) == 1, len(CALLS))
+check("dry run still asks", len(CALLS) == 4, len(CALLS))
 
 # 12. HTML injection is escaped, paragraphs split, and the card sits before Overall.
 stub()
 report.main(["--data-dir", tmp])
 stored = json.load(open(path, encoding="utf-8"))
+sectioned = dict(stored, reviewed=True, text=stored["text"].replace(
+    MARKER, "<script>alert(1)</script> " + MARKER, 1), generated_sections=["Moto 3"])
 stored["text"] = "<script>alert(1)</script> " + REPLY
 stored["reviewed"] = True
 open(path, "w", encoding="utf-8").write(json.dumps(stored))
@@ -430,6 +672,26 @@ index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 check("index shows a report teaser", "Race report" in index and "Kyle Jensen took the overall" in index)
 check("index links to the week", 'href="weeks/2026-12-03.html"' in index)
 check("index escapes the script", "<script>alert(1)" not in index)
+
+# 12d. A sectioned report replaces the generated rider notes.
+plain = open(path, encoding="utf-8").read()
+open(path, "w", encoding="utf-8").write(json.dumps(sectioned))
+build.main()
+page = open(os.path.join(out, "weeks", "2026-12-03.html"), encoding="utf-8").read()
+check("sectioned report is rendered", page.count(MARKER.strip()) == 4, page.count(MARKER.strip()))
+check("sectioned report has one note per rider",
+      page.count('class="rider-report"')
+      == sum(len(race["results"]) for race in race_facts.races(event())))
+check("sectioned report covers the 125", "<h3>All-125 race</h3>" in page)
+check("sectioned report shows no heading marks", "### " not in page and "## " not in page)
+check("sectioned report is escaped", "<script>alert(1)" not in page)
+check("overall comes before the race sections",
+      page.index('class="forum-listing"') < page.index('class="moto-reports"'))
+check("sectioned report credits the model", "written by gpt-4o-mini from the race logs" in page)
+check("generated sections are labelled", "The Moto 3 notes are generated from the results" in page)
+index = open(os.path.join(out, "index.html"), encoding="utf-8").read()
+check("index teases the opening", "swept all three motos" in index)
+open(path, "w", encoding="utf-8").write(plain)
 
 # 12a. A report whose results changed is stale, so it is not rendered.
 stale = json.load(open(path, encoding="utf-8"))
@@ -464,7 +726,7 @@ check("stale reviewed report stays reviewed",
       json.load(open(path, encoding="utf-8")).get("reviewed") is True)
 CALLS.clear()
 report.main(["--data-dir", tmp, "--force"])
-check("force replaces a reviewed report", len(CALLS) == 1, len(CALLS))
+check("force replaces a reviewed report", len(CALLS) == 4, len(CALLS))
 check("force writes an unreviewed draft",
       json.load(open(path, encoding="utf-8")).get("reviewed") is False)
 
@@ -1598,7 +1860,7 @@ CALLS.clear()
 report.main(["--data-dir", tmp3, "--limit", "1"])
 check("limit writes the missing week", os.path.exists(os.path.join(tmp3, "reports", "2026-11-19.json")))
 check("limit leaves the current week", open(current_path, encoding="utf-8").read() == current_text)
-check("limit makes one request", len(CALLS) == 1, len(CALLS))
+check("limit asks for one week", len(CALLS) == 4, len(CALLS))
 
 # 13c. The off switch says so instead of asking for a key.
 import contextlib
@@ -1621,7 +1883,8 @@ class Fake(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         payload = json.loads(self.rfile.read(length).decode())
         Fake.calls.append(payload)
-        body = json.dumps({"choices": [{"message": {"content": REPLY}}]}).encode()
+        text = section_reply(asked_for(payload)[1])
+        body = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
@@ -1643,7 +1906,7 @@ try:
     code = report.main(["--data-dir", tmp2])
     path2 = os.path.join(tmp2, "reports", "2026-12-03.json")
     check("live endpoint writes a report", code == 0 and os.path.exists(path2), code)
-    check("live endpoint used", len(Fake.calls) == 1, len(Fake.calls))
+    check("live endpoint used", len(Fake.calls) == 4, len(Fake.calls))
     stored = json.load(open(path2, encoding="utf-8")) if os.path.exists(path2) else {}
     check("live report text", "Kyle Jensen" in stored.get("text", ""))
 finally:
@@ -1832,11 +2095,12 @@ page_1119 = build.render_event(event_for("2026-11-19"))
 check("a lost lap is not printed as a continuous off",
       "no checkpoint until 12:51.296" in page_1119
       and "went off the track to 12:51.296" not in page_1119)
+lost_lap_digest = "\n".join(
+    race_facts.race_digest(event_for("2026-11-19"), race)
+    for race in race_facts.races(event_for("2026-11-19")))
 check("the digest does not claim a lost lap as one off",
       "no checkpoint until 12:51.296"
-      in report.play_by_play(event_for("2026-11-19"))
-      and "went off the track to 12:51.296"
-      not in report.play_by_play(event_for("2026-11-19")))
+      in lost_lap_digest)
 check("a penalty win names the winner",
       "Doug Bauer | GWR won with a 4.9s penalty."
       in build.key_moments(event_for("2026-11-19")["fun_race"]))

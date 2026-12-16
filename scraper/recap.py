@@ -802,7 +802,8 @@ def _moto_lead(moto: dict, shape: dict) -> str:
     rows = moto["results"]
     winner = rows[0]
     laps = moto.get("laps") or 0
-    lead = f"{winner['name']} won {moto['label'].lower()}"
+    label = moto["label"].lower()
+    lead = f"{winner['name']} won {label if label.startswith('moto') else 'the ' + label}"
     if (
         len(rows) > 1
         and rows[1].get("laps")
@@ -932,32 +933,32 @@ def _rider_note(
     return prefix + note
 
 
-def moto_sections(event: dict) -> list[dict]:
-    """One section per moto: a short lead and a note for every rider.
+def moto_section(moto: dict) -> dict:
+    """One race: a short lead and a note for every rider.
 
     The format follows the forum's recap post, but every sentence comes from
     the results. Nothing about passes, leads or track conditions is invented.
     """
-    sections = []
-    for moto in event.get("motos") or []:
-        rows = moto.get("results") or []
-        if not rows:
-            continue
-        shape = _shape(moto)
-        sections.append({
-            "label": moto["label"],
-            "lead": _moto_lead(moto, shape),
-            "riders": [
-                {
-                    "head": f"{row['pos']}. {row['name']}",
-                    "text": _rider_note(
-                        row, moto, shape, rows[i + 1] if i + 1 < len(rows) else None
-                    ),
-                }
-                for i, row in enumerate(rows)
-            ],
-        })
-    return sections
+    rows = moto.get("results") or []
+    shape = _shape(moto)
+    return {
+        "label": moto["label"],
+        "lead": _moto_lead(moto, shape),
+        "riders": [
+            {
+                "head": f"{row['pos']}. {row['name']}",
+                "text": _rider_note(
+                    row, moto, shape, rows[i + 1] if i + 1 < len(rows) else None
+                ),
+            }
+            for i, row in enumerate(rows)
+        ],
+    }
+
+
+def moto_sections(event: dict) -> list[dict]:
+    """One section per moto that has results."""
+    return [moto_section(moto) for moto in event.get("motos") or [] if moto.get("results")]
 
 
 def overall_listing(event: dict) -> str:
