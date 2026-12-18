@@ -1,0 +1,7457 @@
+{
+  "schema": 1,
+  "slug": "2026-12-17",
+  "date_label": "Thursday, December 17, 2026",
+  "started_utc": "2026-12-18T02:07:46Z",
+  "started_local": "2026-12-17T21:07:46-05:00",
+  "time_label": "9:07 PM EST",
+  "timezone": "America/New_York",
+  "server": "elsinore.mxsimulator.com:19805",
+  "track": "Ivyhill Replica",
+  "track_dir": "ivy_hill_replica",
+  "laps": 8,
+  "riders": 15,
+  "motos": [
+    {
+      "label": "Moto 1",
+      "race_id": 35976,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35976.html",
+      "started_utc": "2026-12-18T02:07:46Z",
+      "laps": 8,
+      "entry": 12,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "23971",
+          "number": "78",
+          "name": "Jakob Hubbard | Phil's",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 589718,
+          "penalty_ms": 1054,
+          "best_lap": 5,
+          "best_ms": 77632,
+          "lap_times": [
+            [
+              2,
+              81906
+            ],
+            [
+              3,
+              80078
+            ],
+            [
+              4,
+              78960
+            ],
+            [
+              5,
+              77632
+            ],
+            [
+              6,
+              79718
+            ],
+            [
+              8,
+              81132
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              29140
+            ],
+            [
+              2,
+              111046
+            ],
+            [
+              3,
+              191125
+            ],
+            [
+              4,
+              270085
+            ],
+            [
+              5,
+              347718
+            ],
+            [
+              6,
+              427437
+            ],
+            [
+              7,
+              507531
+            ],
+            [
+              8,
+              588664
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Mosie | Spitfire",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 655687,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 84156,
+          "lap_times": [
+            [
+              2,
+              97765
+            ],
+            [
+              3,
+              87054
+            ],
+            [
+              4,
+              84156
+            ],
+            [
+              5,
+              87617
+            ],
+            [
+              6,
+              84445
+            ],
+            [
+              7,
+              94460
+            ],
+            [
+              8,
+              87625
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              32562
+            ],
+            [
+              2,
+              130328
+            ],
+            [
+              3,
+              217382
+            ],
+            [
+              4,
+              301539
+            ],
+            [
+              5,
+              389156
+            ],
+            [
+              6,
+              473601
+            ],
+            [
+              7,
+              568062
+            ],
+            [
+              8,
+              655687
+            ]
+          ],
+          "gap_ms": 65969
+        },
+        {
+          "pos": 3,
+          "uid": "42205",
+          "number": "88",
+          "name": "CamBam881",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 681023,
+          "penalty_ms": 9726,
+          "best_lap": 4,
+          "best_ms": 84656,
+          "lap_times": [
+            [
+              4,
+              84656
+            ],
+            [
+              5,
+              95875
+            ],
+            [
+              7,
+              92054
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              32304
+            ],
+            [
+              2,
+              127242
+            ],
+            [
+              3,
+              220460
+            ],
+            [
+              4,
+              305117
+            ],
+            [
+              5,
+              400992
+            ],
+            [
+              6,
+              492031
+            ],
+            [
+              7,
+              584085
+            ],
+            [
+              8,
+              671296
+            ]
+          ],
+          "gap_ms": 91305
+        },
+        {
+          "pos": 4,
+          "uid": "15483",
+          "number": "919",
+          "name": "Doug Bauer | GWR",
+          "bike": "fc450(2018)",
+          "laps": 8,
+          "total_ms": 683539,
+          "penalty_ms": 8429,
+          "best_lap": 2,
+          "best_ms": 90109,
+          "lap_times": [
+            [
+              2,
+              90109
+            ],
+            [
+              4,
+              94078
+            ],
+            [
+              5,
+              93281
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              43617
+            ],
+            [
+              2,
+              133726
+            ],
+            [
+              3,
+              223492
+            ],
+            [
+              4,
+              317570
+            ],
+            [
+              5,
+              410851
+            ],
+            [
+              6,
+              493937
+            ],
+            [
+              7,
+              586085
+            ],
+            [
+              8,
+              675109
+            ]
+          ],
+          "gap_ms": 93821
+        },
+        {
+          "pos": 5,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 7,
+          "total_ms": 601765,
+          "penalty_ms": 1046,
+          "best_lap": 7,
+          "best_ms": 91226,
+          "lap_times": [
+            [
+              2,
+              100289
+            ],
+            [
+              4,
+              92382
+            ],
+            [
+              5,
+              93828
+            ],
+            [
+              7,
+              91226
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              38796
+            ],
+            [
+              2,
+              139085
+            ],
+            [
+              3,
+              231453
+            ],
+            [
+              4,
+              323835
+            ],
+            [
+              5,
+              417664
+            ],
+            [
+              6,
+              509492
+            ],
+            [
+              7,
+              600718
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 6,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 7,
+          "total_ms": 632882,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 95453,
+          "lap_times": [
+            [
+              2,
+              96953
+            ],
+            [
+              3,
+              109304
+            ],
+            [
+              4,
+              95453
+            ],
+            [
+              5,
+              98820
+            ],
+            [
+              6,
+              98195
+            ],
+            [
+              7,
+              96562
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              37593
+            ],
+            [
+              2,
+              134546
+            ],
+            [
+              3,
+              243851
+            ],
+            [
+              4,
+              339304
+            ],
+            [
+              5,
+              438125
+            ],
+            [
+              6,
+              536320
+            ],
+            [
+              7,
+              632882
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 7,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 7,
+          "total_ms": 691242,
+          "penalty_ms": 2773,
+          "best_lap": 2,
+          "best_ms": 103640,
+          "lap_times": [
+            [
+              2,
+              103640
+            ],
+            [
+              3,
+              104109
+            ],
+            [
+              4,
+              106226
+            ],
+            [
+              6,
+              106343
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              43742
+            ],
+            [
+              2,
+              147382
+            ],
+            [
+              3,
+              251492
+            ],
+            [
+              4,
+              357718
+            ],
+            [
+              5,
+              470687
+            ],
+            [
+              6,
+              577031
+            ],
+            [
+              7,
+              688468
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 8,
+          "uid": "27634",
+          "number": "343",
+          "name": "TRAPPER NAEF | CROW CO.",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 662773,
+          "penalty_ms": 11171,
+          "best_lap": 3,
+          "best_ms": 120921,
+          "lap_times": [
+            [
+              3,
+              120921
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              72203
+            ],
+            [
+              2,
+              214835
+            ],
+            [
+              3,
+              335757
+            ],
+            [
+              4,
+              450023
+            ],
+            [
+              5,
+              545445
+            ],
+            [
+              6,
+              651601
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 9,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 686906,
+          "penalty_ms": 5960,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              52898
+            ],
+            [
+              2,
+              152398
+            ],
+            [
+              3,
+              291578
+            ],
+            [
+              4,
+              430859
+            ],
+            [
+              5,
+              562992
+            ],
+            [
+              6,
+              680945
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 10,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 615757,
+          "penalty_ms": 2414,
+          "best_lap": 3,
+          "best_ms": 124164,
+          "lap_times": [
+            [
+              2,
+              151109
+            ],
+            [
+              3,
+              124164
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              48921
+            ],
+            [
+              2,
+              200031
+            ],
+            [
+              3,
+              324195
+            ],
+            [
+              4,
+              475593
+            ],
+            [
+              5,
+              613343
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 3
+        },
+        {
+          "pos": 11,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 692414,
+          "penalty_ms": 4187,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              38281
+            ],
+            [
+              2,
+              160632
+            ],
+            [
+              3,
+              297343
+            ],
+            [
+              4,
+              554007
+            ],
+            [
+              5,
+              688226
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 3
+        },
+        {
+          "pos": 12,
+          "uid": "52945",
+          "number": "617",
+          "name": "saunders",
+          "bike": "crf450(2018)",
+          "laps": 0,
+          "total_ms": 0,
+          "penalty_ms": 0,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [],
+          "gap_ms": null
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "CamBam881",
+        "start": [
+          "CamBam881",
+          "Jakob Hubbard | Phil's",
+          "Alice Mosie | Spitfire",
+          "JAMMER | Team HAVOC Racing",
+          "Doug Bauer | GWR",
+          "n8n8 | spitfire!",
+          "saunders",
+          "Zach N x SpitFire",
+          "Josh Vanderhoof",
+          "PizzaChet | Team HAVOC Racing",
+          "TRAPPER NAEF | CROW CO."
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 12359,
+            "ms": 15078,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 14617,
+            "ms": 17000,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR",
+              "saunders"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 19085,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 26242
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 15609,
+            "ms": 19765,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Doug Bauer | GWR",
+              "saunders"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 21257,
+            "ms": 23351,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 20375,
+            "ms": 23648,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Doug Bauer | GWR",
+              "saunders"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 23210,
+            "ms": 25437,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 25687,
+            "rider": "CamBam881",
+            "until_ms": 28546
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 23960,
+            "ms": 26046,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 29414,
+            "ms": 31320,
+            "rider": "saunders",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 31320,
+            "rider": "saunders",
+            "until_ms": 40835
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30226,
+            "ms": 32046,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 35125,
+            "ms": 36093,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 36101,
+            "ms": 37367,
+            "rider": "CamBam881",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 38281,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 42304
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 41234,
+            "ms": 43617,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 44554,
+            "ms": 45929,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 51992,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 59953
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 51804,
+            "ms": 53695,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 53859,
+            "ms": 56804,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 56703,
+            "ms": 58671,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 62554,
+            "ms": 64343,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 64585,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 69968
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 64507,
+            "ms": 66914,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 66921,
+            "ms": 69562,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Zach N x SpitFire",
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 71710,
+            "ms": 74171,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 77937,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 89140
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 82421,
+            "ms": 84156,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 86796,
+            "rider": "CamBam881",
+            "until_ms": 98101
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 91289,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 96265
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 93875,
+            "ms": 95257,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 100257,
+            "ms": 101890,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 109515,
+            "ms": 111335,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 115257,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 119992
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 129265,
+            "ms": 131304,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 130132,
+            "ms": 131429,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 150671,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 154648
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 160632,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 165585
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 170242,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 176398
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 172695,
+            "rider": "CamBam881",
+            "until_ms": 176304
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 171085,
+            "ms": 173367,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 178015,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 181859
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 181117,
+            "ms": 182710,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 194234,
+            "rider": "CamBam881",
+            "until_ms": 205945
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 202835,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 206429
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 215281,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 219914
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 234437,
+            "ms": 236179,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 238070,
+            "ms": 239820,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 258195,
+            "ms": 262070,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 301789,
+            "ms": 303710,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 314093,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 320640
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 326984,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 340726
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 352156,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 358140
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 360414,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 363093
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 404031,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 407781
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 408781,
+            "ms": 410750,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 423281,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 428296
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 428718,
+            "ms": 430585,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 441562,
+            "rider": "Jakob Hubbard | Phil's",
+            "until_ms": 445210
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 447125,
+            "ms": 449085,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 456398,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 460007
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 457468,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 462507
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 483500,
+            "rider": "CamBam881",
+            "until_ms": 487234
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 509031,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 524085
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 509125,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 512492
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 548351,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 552015
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 551820,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 556164
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 566734,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 572796
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 571500,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 575890
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 597382,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 603164
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 601195,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 605109
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 604171,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 608218
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 610421,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 621648
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 615812,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 620812
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 631015,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 634687
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 637539,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 641242
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 663039,
+            "rider": "CamBam881",
+            "until_ms": 666640
+          }
+        ]
+      }
+    },
+    {
+      "label": "Moto 2",
+      "race_id": 35977,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35977.html",
+      "started_utc": "2026-12-18T02:21:43Z",
+      "laps": 8,
+      "entry": 14,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "23971",
+          "number": "78",
+          "name": "Jakob Hubbard | Phil's",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 610523,
+          "penalty_ms": 2117,
+          "best_lap": 4,
+          "best_ms": 78054,
+          "lap_times": [
+            [
+              2,
+              79906
+            ],
+            [
+              3,
+              78484
+            ],
+            [
+              4,
+              78054
+            ],
+            [
+              5,
+              82437
+            ],
+            [
+              6,
+              80023
+            ],
+            [
+              7,
+              78203
+            ],
+            [
+              8,
+              99062
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              32234
+            ],
+            [
+              2,
+              112140
+            ],
+            [
+              3,
+              190625
+            ],
+            [
+              4,
+              268679
+            ],
+            [
+              5,
+              351117
+            ],
+            [
+              6,
+              431140
+            ],
+            [
+              7,
+              509343
+            ],
+            [
+              8,
+              608406
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Mosie | Spitfire",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 656109,
+          "penalty_ms": 0,
+          "best_lap": 3,
+          "best_ms": 85734,
+          "lap_times": [
+            [
+              2,
+              85742
+            ],
+            [
+              3,
+              85734
+            ],
+            [
+              4,
+              86125
+            ],
+            [
+              5,
+              100125
+            ],
+            [
+              6,
+              88406
+            ],
+            [
+              7,
+              87609
+            ],
+            [
+              8,
+              88679
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              33687
+            ],
+            [
+              2,
+              119429
+            ],
+            [
+              3,
+              205164
+            ],
+            [
+              4,
+              291289
+            ],
+            [
+              5,
+              391414
+            ],
+            [
+              6,
+              479820
+            ],
+            [
+              7,
+              567429
+            ],
+            [
+              8,
+              656109
+            ]
+          ],
+          "gap_ms": 45586
+        },
+        {
+          "pos": 3,
+          "uid": "42205",
+          "number": "88",
+          "name": "CamBam881",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 673250,
+          "penalty_ms": 13429,
+          "best_lap": 5,
+          "best_ms": 85648,
+          "lap_times": [
+            [
+              5,
+              85648
+            ],
+            [
+              6,
+              86148
+            ],
+            [
+              7,
+              86234
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              36523
+            ],
+            [
+              2,
+              128601
+            ],
+            [
+              3,
+              212585
+            ],
+            [
+              4,
+              306546
+            ],
+            [
+              5,
+              392195
+            ],
+            [
+              6,
+              478343
+            ],
+            [
+              7,
+              564578
+            ],
+            [
+              8,
+              659820
+            ]
+          ],
+          "gap_ms": 62727
+        },
+        {
+          "pos": 4,
+          "uid": "54412",
+          "number": "69",
+          "name": "cm312",
+          "bike": "fc450(2017)",
+          "laps": 8,
+          "total_ms": 680242,
+          "penalty_ms": 4828,
+          "best_lap": 6,
+          "best_ms": 84351,
+          "lap_times": [
+            [
+              2,
+              85093
+            ],
+            [
+              4,
+              85210
+            ],
+            [
+              6,
+              84351
+            ],
+            [
+              8,
+              86820
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              40554
+            ],
+            [
+              2,
+              125648
+            ],
+            [
+              3,
+              225687
+            ],
+            [
+              4,
+              310898
+            ],
+            [
+              5,
+              403867
+            ],
+            [
+              6,
+              488218
+            ],
+            [
+              7,
+              588593
+            ],
+            [
+              8,
+              675414
+            ]
+          ],
+          "gap_ms": 69719
+        },
+        {
+          "pos": 5,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 693695,
+          "penalty_ms": 2617,
+          "best_lap": 6,
+          "best_ms": 91304,
+          "lap_times": [
+            [
+              2,
+              93984
+            ],
+            [
+              3,
+              93179
+            ],
+            [
+              4,
+              94195
+            ],
+            [
+              6,
+              91304
+            ],
+            [
+              8,
+              92835
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              39460
+            ],
+            [
+              2,
+              133445
+            ],
+            [
+              3,
+              226625
+            ],
+            [
+              4,
+              320820
+            ],
+            [
+              5,
+              413148
+            ],
+            [
+              6,
+              504453
+            ],
+            [
+              7,
+              598242
+            ],
+            [
+              8,
+              691078
+            ]
+          ],
+          "gap_ms": 83172
+        },
+        {
+          "pos": 6,
+          "uid": "25975",
+          "number": "512",
+          "name": "h****** | @Moto.Fails",
+          "bike": "250sxf(2018)",
+          "laps": 7,
+          "total_ms": 606546,
+          "penalty_ms": 5984,
+          "best_lap": 2,
+          "best_ms": 86460,
+          "lap_times": [
+            [
+              2,
+              86460
+            ],
+            [
+              3,
+              95468
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              41093
+            ],
+            [
+              2,
+              127554
+            ],
+            [
+              3,
+              223023
+            ],
+            [
+              4,
+              309992
+            ],
+            [
+              5,
+              411218
+            ],
+            [
+              6,
+              512320
+            ],
+            [
+              7,
+              600562
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 7,
+          "uid": "15483",
+          "number": "919",
+          "name": "Doug Bauer | GWR",
+          "bike": "fc450(2018)",
+          "laps": 7,
+          "total_ms": 619093,
+          "penalty_ms": 4601,
+          "best_lap": 5,
+          "best_ms": 89742,
+          "lap_times": [
+            [
+              2,
+              101117
+            ],
+            [
+              4,
+              94640
+            ],
+            [
+              5,
+              89742
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              39500
+            ],
+            [
+              2,
+              140617
+            ],
+            [
+              3,
+              232921
+            ],
+            [
+              4,
+              327562
+            ],
+            [
+              5,
+              417304
+            ],
+            [
+              6,
+              515820
+            ],
+            [
+              7,
+              614492
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 8,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 7,
+          "total_ms": 642257,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 92726,
+          "lap_times": [
+            [
+              2,
+              114484
+            ],
+            [
+              3,
+              99679
+            ],
+            [
+              4,
+              92726
+            ],
+            [
+              5,
+              98796
+            ],
+            [
+              6,
+              95843
+            ],
+            [
+              7,
+              97382
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              43343
+            ],
+            [
+              2,
+              157828
+            ],
+            [
+              3,
+              257507
+            ],
+            [
+              4,
+              350234
+            ],
+            [
+              5,
+              449031
+            ],
+            [
+              6,
+              544875
+            ],
+            [
+              7,
+              642257
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "27634",
+          "number": "343",
+          "name": "TRAPPER NAEF | CROW CO.",
+          "bike": "250sxf(2016)",
+          "laps": 7,
+          "total_ms": 696421,
+          "penalty_ms": 12359,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              30882
+            ],
+            [
+              2,
+              131789
+            ],
+            [
+              3,
+              241445
+            ],
+            [
+              4,
+              344429
+            ],
+            [
+              5,
+              450437
+            ],
+            [
+              6,
+              556609
+            ],
+            [
+              7,
+              684062
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 10,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 6,
+          "total_ms": 613125,
+          "penalty_ms": 1171,
+          "best_lap": 5,
+          "best_ms": 110859,
+          "lap_times": [
+            [
+              4,
+              113023
+            ],
+            [
+              5,
+              110859
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              41203
+            ],
+            [
+              2,
+              148210
+            ],
+            [
+              3,
+              251289
+            ],
+            [
+              4,
+              364312
+            ],
+            [
+              5,
+              475171
+            ],
+            [
+              6,
+              611953
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 11,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 630632,
+          "penalty_ms": 1531,
+          "best_lap": 3,
+          "best_ms": 92156,
+          "lap_times": [
+            [
+              3,
+              92156
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              33070
+            ],
+            [
+              2,
+              139078
+            ],
+            [
+              3,
+              231234
+            ],
+            [
+              4,
+              358390
+            ],
+            [
+              5,
+              467992
+            ],
+            [
+              6,
+              629101
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 12,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 711085,
+          "penalty_ms": 117,
+          "best_lap": 3,
+          "best_ms": 125625,
+          "lap_times": [
+            [
+              3,
+              125625
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              53445
+            ],
+            [
+              2,
+              193125
+            ],
+            [
+              3,
+              318750
+            ],
+            [
+              4,
+              445156
+            ],
+            [
+              5,
+              574507
+            ],
+            [
+              6,
+              710968
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 13,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 688968,
+          "penalty_ms": 4468,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              63851
+            ],
+            [
+              2,
+              194585
+            ],
+            [
+              3,
+              346351
+            ],
+            [
+              4,
+              518593
+            ],
+            [
+              5,
+              684500
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 3
+        },
+        {
+          "pos": 14,
+          "uid": "54420",
+          "number": "71",
+          "name": "Krypt x Prospect",
+          "bike": "fc450(2018)",
+          "laps": 3,
+          "total_ms": 406609,
+          "penalty_ms": 9031,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              41554
+            ],
+            [
+              2,
+              266562
+            ],
+            [
+              3,
+              397578
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 5
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "Daisy Baker | Spitfire",
+        "start": [
+          "Daisy Baker | Spitfire",
+          "Zach N x SpitFire",
+          "Jakob Hubbard | Phil's",
+          "TRAPPER NAEF | CROW CO.",
+          "Alice Mosie | Spitfire",
+          "Krypt x Prospect",
+          "cm312",
+          "n8n8 | spitfire!",
+          "hentila | @Moto.Fails",
+          "CamBam881",
+          "Josh Vanderhoof",
+          "Doug Bauer | GWR",
+          "PizzaChet | Team HAVOC Racing",
+          "JAMMER | Team HAVOC Racing"
+        ],
+        "events": [
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 8335,
+            "rider": "Jakob Hubbard | Phil's",
+            "until_ms": 14843
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 6937,
+            "ms": 8453,
+            "rider": "Krypt x Prospect",
+            "others": [
+              "TRAPPER NAEF | CROW CO.",
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 6898,
+            "ms": 8531,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8539,
+            "ms": 11046,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Zach N x SpitFire",
+              "Alice Mosie | Spitfire",
+              "Krypt x Prospect"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 12289,
+            "rider": "CamBam881",
+            "until_ms": 18601
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8921,
+            "ms": 12820,
+            "rider": "cm312",
+            "others": [
+              "Zach N x SpitFire",
+              "Alice Mosie | Spitfire",
+              "Krypt x Prospect"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8531,
+            "ms": 14007,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Zach N x SpitFire",
+              "Krypt x Prospect"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 10554,
+            "ms": 15898,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Zach N x SpitFire",
+              "n8n8 | spitfire!",
+              "Krypt x Prospect"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 13742,
+            "ms": 16226,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Zach N x SpitFire",
+              "n8n8 | spitfire!",
+              "Krypt x Prospect"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 15367,
+            "ms": 17226,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire",
+              "n8n8 | spitfire!",
+              "Krypt x Prospect"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16570,
+            "ms": 18617,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16437,
+            "ms": 18718,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "n8n8 | spitfire!",
+              "Krypt x Prospect"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 18367,
+            "ms": 20515,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "cm312"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 9695,
+            "ms": 21640,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 19437,
+            "ms": 21906,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "cm312"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 20515,
+            "ms": 22203,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 20703,
+            "ms": 22593,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 21632,
+            "ms": 23882,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "cm312"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 22000,
+            "ms": 23968,
+            "rider": "Krypt x Prospect",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 22148,
+            "ms": 24148,
+            "rider": "CamBam881",
+            "others": [
+              "cm312"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 22593,
+            "ms": 24453,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "cm312"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 22882,
+            "ms": 25296,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "cm312"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 24195,
+            "ms": 26445,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "cm312"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 24820,
+            "ms": 27476,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "cm312"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 25570,
+            "ms": 27835,
+            "rider": "CamBam881",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 30429,
+            "ms": 32640,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR",
+              "Josh Vanderhoof",
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 28031,
+            "ms": 32875,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 29609,
+            "ms": 33164,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 31414,
+            "ms": 33492,
+            "rider": "cm312",
+            "others": [
+              "PizzaChet | Team HAVOC Racing",
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 33164,
+            "ms": 35203,
+            "rider": "Krypt x Prospect",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 34109,
+            "ms": 36257,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 37296,
+            "ms": 38437,
+            "rider": "cm312",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 38789,
+            "ms": 41093,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 39500,
+            "ms": 42039,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 41539,
+            "ms": 43117,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 45414,
+            "rider": "Krypt x Prospect",
+            "until_ms": 48375
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 44718,
+            "ms": 46218,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 45421,
+            "ms": 46875,
+            "rider": "cm312",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 46101,
+            "ms": 47500,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 47757,
+            "ms": 49828,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 55234,
+            "rider": "Krypt x Prospect",
+            "until_ms": 60031
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 53023,
+            "ms": 55296,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 55296,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 64578
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 53703,
+            "ms": 56062,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 54570,
+            "ms": 56898,
+            "rider": "cm312",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 59148,
+            "ms": 60359,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 65296,
+            "rider": "Krypt x Prospect",
+            "until_ms": 69546
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 64156,
+            "ms": 65593,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 65710,
+            "ms": 67343,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 67375,
+            "ms": 69203,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 69929,
+            "ms": 72093,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 71648,
+            "ms": 73070,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 72289,
+            "ms": 74085,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "TRAPPER NAEF | CROW CO.",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 73359,
+            "ms": 75023,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "JAMMER | Team HAVOC Racing"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 73906,
+            "ms": 75351,
+            "rider": "CamBam881",
+            "others": [
+              "TRAPPER NAEF | CROW CO.",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 75164,
+            "ms": 76914,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 76296,
+            "ms": 77632,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 78468,
+            "ms": 79984,
+            "rider": "cm312",
+            "others": [
+              "TRAPPER NAEF | CROW CO.",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 79218,
+            "ms": 80851,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "TRAPPER NAEF | CROW CO.",
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 72164,
+            "ms": 81515,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 81750,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 93062
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 81398,
+            "ms": 82664,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 88257,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 92039
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 92453,
+            "ms": 94085,
+            "rider": "cm312",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 94218,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 102476
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 92843,
+            "ms": 94625,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 93679,
+            "ms": 95437,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 96062,
+            "rider": "CamBam881",
+            "until_ms": 99765
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 105218,
+            "ms": 106867,
+            "rider": "CamBam881",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 107070,
+            "ms": 108398,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 111515,
+            "rider": "Krypt x Prospect",
+            "until_ms": 117554
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 108554,
+            "ms": 111890,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 111953,
+            "ms": 113937,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 119859,
+            "rider": "CamBam881",
+            "until_ms": 123812
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 119468,
+            "ms": 121187,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 126890,
+            "ms": 129789,
+            "rider": "Krypt x Prospect",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 129718,
+            "ms": 132984,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 136757,
+            "ms": 139078,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 138078,
+            "ms": 140617,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 145664,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 148531
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 144437,
+            "ms": 146070,
+            "rider": "CamBam881",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 145281,
+            "ms": 148210,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 155296,
+            "ms": 157828,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 157281,
+            "ms": 158851,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 157015,
+            "ms": 159007,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 158250,
+            "ms": 159523,
+            "rider": "CamBam881",
+            "others": [
+              "cm312"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 159023,
+            "ms": 160601,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 165976,
+            "rider": "cm312",
+            "until_ms": 172398
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 172734,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 177812
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 174039,
+            "rider": "CamBam881",
+            "until_ms": 177742
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 174898,
+            "ms": 176414,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Zach N x SpitFire",
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 176921,
+            "rider": "cm312",
+            "until_ms": 180781
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 173101,
+            "ms": 178757,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 178273,
+            "ms": 179898,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 184328,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 189632
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 188640,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 192515
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 189632,
+            "ms": 193125,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 12
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 191031,
+            "ms": 194585,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Krypt x Prospect"
+            ],
+            "pos": 13
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 197718,
+            "ms": 199570,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 200835,
+            "ms": 202500,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "cm312"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 201007,
+            "ms": 202781,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 248632,
+            "ms": 250390,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 250484,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 263117
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 269726,
+            "rider": "hentila | @Moto.Fails",
+            "until_ms": 273632
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 270625,
+            "rider": "Krypt x Prospect",
+            "until_ms": 274046
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 291937,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 295718
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 297976,
+            "rider": "CamBam881",
+            "until_ms": 302015
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 298296,
+            "rider": "Krypt x Prospect",
+            "until_ms": 302156
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 299859,
+            "ms": 301562,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 309054,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 316140
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 316140,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 322164
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 320679,
+            "ms": 322257,
+            "rider": "cm312",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 322351,
+            "ms": 324281,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "cm312"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 327468,
+            "ms": 329679,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 329820,
+            "ms": 331132,
+            "rider": "cm312",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 348070,
+            "rider": "cm312",
+            "until_ms": 351929
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 358390,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 362054
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 368828,
+            "rider": "Krypt x Prospect",
+            "until_ms": 376148
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 375812,
+            "rider": "hentila | @Moto.Fails",
+            "until_ms": 382953
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 383156,
+            "ms": 384906,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 389023,
+            "ms": 391875,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 390687,
+            "ms": 393132,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "cm312"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 394976,
+            "ms": 397632,
+            "rider": "cm312",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 400484,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 404429
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 402000,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 407312
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 404093,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 408515
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 410929,
+            "ms": 412804,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 414984,
+            "ms": 417109,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 420117,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 444187
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 430492,
+            "ms": 432078,
+            "rider": "CamBam881",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 435085,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 437859
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 435406,
+            "ms": 437296,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 440929,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 445593
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 445578,
+            "ms": 448132,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 450273,
+            "ms": 452218,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 452218,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 457453
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 461093,
+            "rider": "hentila | @Moto.Fails",
+            "until_ms": 465054
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 459460,
+            "ms": 462312,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 467992,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 480476
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 481335,
+            "ms": 483585,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "hentila | @Moto.Fails"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 489179,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 492898
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 487976,
+            "ms": 490195,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 494031,
+            "ms": 505757,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 517546,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 521382
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 520781,
+            "ms": 523101,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 523390,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 527054
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 526523,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 532953
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 523273,
+            "ms": 529968,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 533187,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 535742
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 537867,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 551328
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 538265,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 543507
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 542468,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 550843
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 549187,
+            "rider": "cm312",
+            "until_ms": 553093
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 559625,
+            "rider": "hentila | @Moto.Fails",
+            "until_ms": 563554
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 559734,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 563914
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 559804,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 572203
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 567007,
+            "rider": "CamBam881",
+            "until_ms": 569265
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 573109,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 579210
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 581343,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 586179
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 599718,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 604773
+          },
+          {
+            "type": "pass",
+            "lap": 7,
+            "from_ms": 605054,
+            "ms": 607398,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 609820,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 624687
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 622070,
+            "rider": "hentila | @Moto.Fails",
+            "until_ms": 625773
+          },
+          {
+            "type": "pass",
+            "lap": 7,
+            "from_ms": 629656,
+            "ms": 631031,
+            "rider": "hentila | @Moto.Fails",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 642406,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 646390
+          }
+        ]
+      }
+    },
+    {
+      "label": "Moto 3",
+      "race_id": 35978,
+      "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35978.html",
+      "started_utc": "2026-12-18T02:35:12Z",
+      "laps": 8,
+      "entry": 12,
+      "results": [
+        {
+          "pos": 1,
+          "uid": "23971",
+          "number": "78",
+          "name": "Jakob Hubbard | Phil's",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 626515,
+          "penalty_ms": 1148,
+          "best_lap": 6,
+          "best_ms": 77750,
+          "lap_times": [
+            [
+              2,
+              78812
+            ],
+            [
+              3,
+              87382
+            ],
+            [
+              5,
+              88976
+            ],
+            [
+              6,
+              77750
+            ],
+            [
+              7,
+              97859
+            ],
+            [
+              8,
+              78687
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              29992
+            ],
+            [
+              2,
+              108804
+            ],
+            [
+              3,
+              196187
+            ],
+            [
+              4,
+              282093
+            ],
+            [
+              5,
+              371070
+            ],
+            [
+              6,
+              448820
+            ],
+            [
+              7,
+              546679
+            ],
+            [
+              8,
+              625367
+            ]
+          ],
+          "gap_ms": 0
+        },
+        {
+          "pos": 2,
+          "uid": "54412",
+          "number": "69",
+          "name": "cm312",
+          "bike": "fc450(2017)",
+          "laps": 8,
+          "total_ms": 639554,
+          "penalty_ms": 2312,
+          "best_lap": 6,
+          "best_ms": 82320,
+          "lap_times": [
+            [
+              2,
+              93000
+            ],
+            [
+              3,
+              84476
+            ],
+            [
+              4,
+              82953
+            ],
+            [
+              5,
+              90906
+            ],
+            [
+              6,
+              82320
+            ],
+            [
+              7,
+              87039
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              34046
+            ],
+            [
+              2,
+              127046
+            ],
+            [
+              3,
+              211523
+            ],
+            [
+              4,
+              294476
+            ],
+            [
+              5,
+              385382
+            ],
+            [
+              6,
+              467703
+            ],
+            [
+              7,
+              554742
+            ],
+            [
+              8,
+              637242
+            ]
+          ],
+          "gap_ms": 13039
+        },
+        {
+          "pos": 3,
+          "uid": "20949",
+          "number": "417",
+          "name": "Alice Mosie | Spitfire",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 663875,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 83875,
+          "lap_times": [
+            [
+              2,
+              90093
+            ],
+            [
+              3,
+              92070
+            ],
+            [
+              4,
+              83968
+            ],
+            [
+              5,
+              83875
+            ],
+            [
+              6,
+              92429
+            ],
+            [
+              7,
+              87132
+            ],
+            [
+              8,
+              103171
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              31132
+            ],
+            [
+              2,
+              121226
+            ],
+            [
+              3,
+              213296
+            ],
+            [
+              4,
+              297265
+            ],
+            [
+              5,
+              381140
+            ],
+            [
+              6,
+              473570
+            ],
+            [
+              7,
+              560703
+            ],
+            [
+              8,
+              663875
+            ]
+          ],
+          "gap_ms": 37360
+        },
+        {
+          "pos": 4,
+          "uid": "2759",
+          "number": "463",
+          "name": "Zach N x SpitFire",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 685062,
+          "penalty_ms": 6328,
+          "best_lap": 2,
+          "best_ms": 89578,
+          "lap_times": [
+            [
+              2,
+              89578
+            ],
+            [
+              3,
+              90812
+            ],
+            [
+              4,
+              91023
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              32867
+            ],
+            [
+              2,
+              122445
+            ],
+            [
+              3,
+              213257
+            ],
+            [
+              4,
+              304281
+            ],
+            [
+              5,
+              396562
+            ],
+            [
+              6,
+              493117
+            ],
+            [
+              7,
+              585062
+            ],
+            [
+              8,
+              678734
+            ]
+          ],
+          "gap_ms": 58547
+        },
+        {
+          "pos": 5,
+          "uid": "27634",
+          "number": "343",
+          "name": "TRAPPER NAEF | CROW CO.",
+          "bike": "250sxf(2016)",
+          "laps": 8,
+          "total_ms": 686789,
+          "penalty_ms": 2093,
+          "best_lap": 4,
+          "best_ms": 87476,
+          "lap_times": [
+            [
+              3,
+              90195
+            ],
+            [
+              4,
+              87476
+            ],
+            [
+              6,
+              88257
+            ],
+            [
+              7,
+              88335
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              29585
+            ],
+            [
+              2,
+              137679
+            ],
+            [
+              3,
+              227875
+            ],
+            [
+              4,
+              315351
+            ],
+            [
+              5,
+              406007
+            ],
+            [
+              6,
+              494265
+            ],
+            [
+              7,
+              582601
+            ],
+            [
+              8,
+              684695
+            ]
+          ],
+          "gap_ms": 60274
+        },
+        {
+          "pos": 6,
+          "uid": "53391",
+          "number": "162",
+          "name": "n8n8 | spitfire!",
+          "bike": "350sxf(2017)",
+          "laps": 8,
+          "total_ms": 702195,
+          "penalty_ms": 0,
+          "best_lap": 4,
+          "best_ms": 90929,
+          "lap_times": [
+            [
+              2,
+              100414
+            ],
+            [
+              3,
+              98007
+            ],
+            [
+              4,
+              90929
+            ],
+            [
+              5,
+              92398
+            ],
+            [
+              6,
+              91523
+            ],
+            [
+              7,
+              92804
+            ],
+            [
+              8,
+              102843
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              33273
+            ],
+            [
+              2,
+              133687
+            ],
+            [
+              3,
+              231695
+            ],
+            [
+              4,
+              322625
+            ],
+            [
+              5,
+              415023
+            ],
+            [
+              6,
+              506546
+            ],
+            [
+              7,
+              599351
+            ],
+            [
+              8,
+              702195
+            ]
+          ],
+          "gap_ms": 75680
+        },
+        {
+          "pos": 7,
+          "uid": "42205",
+          "number": "88",
+          "name": "CamBam881",
+          "bike": "250sxf(2018)",
+          "laps": 8,
+          "total_ms": 707445,
+          "penalty_ms": 19031,
+          "best_lap": 5,
+          "best_ms": 93234,
+          "lap_times": [
+            [
+              5,
+              93234
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              35015
+            ],
+            [
+              2,
+              141101
+            ],
+            [
+              3,
+              233437
+            ],
+            [
+              4,
+              326398
+            ],
+            [
+              5,
+              419632
+            ],
+            [
+              6,
+              502593
+            ],
+            [
+              7,
+              592281
+            ],
+            [
+              8,
+              688414
+            ]
+          ],
+          "gap_ms": 80930
+        },
+        {
+          "pos": 8,
+          "uid": "1",
+          "number": "148",
+          "name": "Josh Vanderhoof",
+          "bike": "rm125",
+          "laps": 7,
+          "total_ms": 687164,
+          "penalty_ms": 2148,
+          "best_lap": 3,
+          "best_ms": 102617,
+          "lap_times": [
+            [
+              3,
+              102617
+            ],
+            [
+              4,
+              104218
+            ],
+            [
+              5,
+              109664
+            ],
+            [
+              6,
+              110148
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              39718
+            ],
+            [
+              2,
+              150367
+            ],
+            [
+              3,
+              252984
+            ],
+            [
+              4,
+              357203
+            ],
+            [
+              5,
+              466867
+            ],
+            [
+              6,
+              577015
+            ],
+            [
+              7,
+              685015
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 1
+        },
+        {
+          "pos": 9,
+          "uid": "15483",
+          "number": "919",
+          "name": "Doug Bauer | GWR",
+          "bike": "fc450(2018)",
+          "laps": 6,
+          "total_ms": 503929,
+          "penalty_ms": 5578,
+          "best_lap": 3,
+          "best_ms": 81085,
+          "lap_times": [
+            [
+              3,
+              81085
+            ],
+            [
+              4,
+              90695
+            ],
+            [
+              5,
+              92664
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              53710
+            ],
+            [
+              2,
+              137164
+            ],
+            [
+              3,
+              218250
+            ],
+            [
+              4,
+              308945
+            ],
+            [
+              5,
+              401609
+            ],
+            [
+              6,
+              498351
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 10,
+          "uid": "1129",
+          "number": "719",
+          "name": "PizzaChet | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 6,
+          "total_ms": 688757,
+          "penalty_ms": 0,
+          "best_lap": 5,
+          "best_ms": 132531,
+          "lap_times": [
+            [
+              3,
+              134007
+            ],
+            [
+              5,
+              132531
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              47234
+            ],
+            [
+              2,
+              167304
+            ],
+            [
+              3,
+              301312
+            ],
+            [
+              4,
+              428539
+            ],
+            [
+              5,
+              561070
+            ],
+            [
+              6,
+              688757
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 2
+        },
+        {
+          "pos": 11,
+          "uid": "2079",
+          "number": "634",
+          "name": "JAMMER | Team HAVOC Racing",
+          "bike": "crf450(2018)",
+          "laps": 5,
+          "total_ms": 639218,
+          "penalty_ms": 3757,
+          "best_lap": 2,
+          "best_ms": 124656,
+          "lap_times": [
+            [
+              2,
+              124656
+            ],
+            [
+              5,
+              140226
+            ]
+          ],
+          "lap_cum": [
+            [
+              1,
+              58203
+            ],
+            [
+              2,
+              182859
+            ],
+            [
+              3,
+              312539
+            ],
+            [
+              4,
+              495234
+            ],
+            [
+              5,
+              635460
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 3
+        },
+        {
+          "pos": 12,
+          "uid": "6529",
+          "number": "51",
+          "name": "Daisy Baker | Spitfire",
+          "bike": "crf450(2018)",
+          "laps": 2,
+          "total_ms": 202882,
+          "penalty_ms": 3382,
+          "best_lap": null,
+          "best_ms": null,
+          "lap_times": [],
+          "lap_cum": [
+            [
+              1,
+              46328
+            ],
+            [
+              2,
+              199500
+            ]
+          ],
+          "gap_ms": null,
+          "laps_down": 6
+        }
+      ],
+      "play_by_play": {
+        "holeshot": "Zach N x SpitFire",
+        "start": [
+          "Zach N x SpitFire",
+          "TRAPPER NAEF | CROW CO.",
+          "Jakob Hubbard | Phil's",
+          "Daisy Baker | Spitfire",
+          "Alice Mosie | Spitfire",
+          "CamBam881",
+          "n8n8 | spitfire!",
+          "Josh Vanderhoof",
+          "cm312",
+          "PizzaChet | Team HAVOC Racing",
+          "JAMMER | Team HAVOC Racing",
+          "Doug Bauer | GWR"
+        ],
+        "events": [
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 6109,
+            "ms": 7937,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 1
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 7789,
+            "ms": 9789,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8250,
+            "ms": 10812,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 8750,
+            "ms": 10835,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 9789,
+            "ms": 12257,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 10835,
+            "ms": 12828,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Jakob Hubbard | Phil's"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 12843,
+            "ms": 14445,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 12500,
+            "ms": 14726,
+            "rider": "CamBam881",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 12867,
+            "ms": 14757,
+            "rider": "cm312",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 14757,
+            "ms": 16710,
+            "rider": "cm312",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16710,
+            "ms": 18453,
+            "rider": "cm312",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 16921,
+            "ms": 18859,
+            "rider": "CamBam881",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 19445,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 24226
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 18210,
+            "ms": 20156,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 20742,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 25218
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 24851,
+            "ms": 26531,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 27765,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 39414
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 23664,
+            "ms": 32101,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 35976,
+            "ms": 37335,
+            "rider": "Jakob Hubbard | Phil's",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 1
+          },
+          {
+            "type": "off",
+            "lap": 0,
+            "ms": 40601,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 51828
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 40304,
+            "ms": 41859,
+            "rider": "cm312",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 42367,
+            "ms": 44039,
+            "rider": "CamBam881",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 0,
+            "from_ms": 43117,
+            "ms": 44101,
+            "rider": "Daisy Baker | Spitfire",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 46328,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 49992
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 48726,
+            "ms": 50859,
+            "rider": "CamBam881",
+            "others": [
+              "cm312"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 48445,
+            "ms": 51085,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 55562,
+            "ms": 57070,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 56273,
+            "ms": 58632,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 59125,
+            "ms": 60625,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 63296,
+            "ms": 65203,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "PizzaChet | Team HAVOC Racing"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 66507,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 72804
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 65882,
+            "ms": 67343,
+            "rider": "cm312",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 71125,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 73695
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 71148,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 77226
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 69867,
+            "ms": 71414,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 74304,
+            "ms": 75789,
+            "rider": "CamBam881",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 76000,
+            "ms": 77796,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 77109,
+            "ms": 79578,
+            "rider": "Josh Vanderhoof",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 89171,
+            "rider": "CamBam881",
+            "until_ms": 101750
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 89867,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 93695
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 95453,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 99421
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 99679,
+            "ms": 101367,
+            "rider": "cm312",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 105109,
+            "ms": 106750,
+            "rider": "CamBam881",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 9
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 108351,
+            "rider": "CamBam881",
+            "until_ms": 111875
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 111687,
+            "ms": 113562,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 120421,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 123539
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 122078,
+            "ms": 124148,
+            "rider": "CamBam881",
+            "others": [
+              "Josh Vanderhoof"
+            ],
+            "pos": 8
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 122445,
+            "ms": 125023,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 131000,
+            "ms": 133687,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 134960,
+            "ms": 137164,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 140757,
+            "ms": 143835,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 10
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 155773,
+            "ms": 157031,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "pass",
+            "lap": 1,
+            "from_ms": 154921,
+            "ms": 157117,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "others": [
+              "Daisy Baker | Spitfire"
+            ],
+            "pos": 11
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 157382,
+            "rider": "CamBam881",
+            "until_ms": 160054
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 160054,
+            "ms": 161734,
+            "rider": "CamBam881",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 161820,
+            "ms": 163875,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 166992,
+            "ms": 169070,
+            "rider": "CamBam881",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 167710,
+            "ms": 169171,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 169359,
+            "ms": 170820,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 171187,
+            "rider": "CamBam881",
+            "until_ms": 177710
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 170820,
+            "ms": 172437,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 6
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 180375,
+            "ms": 182195,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 182210,
+            "ms": 183570,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 186156,
+            "ms": 188632,
+            "rider": "cm312",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 189335,
+            "rider": "CamBam881",
+            "until_ms": 193093
+          },
+          {
+            "type": "off",
+            "lap": 1,
+            "ms": 192320,
+            "rider": "Daisy Baker | Spitfire",
+            "until_ms": 195445
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 192398,
+            "ms": 194335,
+            "rider": "cm312",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 3,
+            "from_ms": 213296,
+            "ms": 215640,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 3
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 215992,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 220093
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 214023,
+            "ms": 216210,
+            "rider": "CamBam881",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 2,
+            "from_ms": 224953,
+            "ms": 227000,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 246906,
+            "rider": "Jakob Hubbard | Phil's",
+            "until_ms": 251023
+          },
+          {
+            "type": "off",
+            "lap": 2,
+            "ms": 256218,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 262773
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 259273,
+            "rider": "CamBam881",
+            "until_ms": 262078
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 286125,
+            "rider": "CamBam881",
+            "until_ms": 289734
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 316218,
+            "rider": "CamBam881",
+            "until_ms": 321937
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 315070,
+            "ms": 316593,
+            "rider": "Alice Mosie | Spitfire",
+            "others": [
+              "cm312"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 327453,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 330835
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 334007,
+            "ms": 335484,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 4,
+            "ms": 340984,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 347804
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 345148,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 351515
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 355312,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 361546
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 355929,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 370007
+          },
+          {
+            "type": "pass",
+            "lap": 4,
+            "from_ms": 355562,
+            "ms": 356820,
+            "rider": "CamBam881",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 407359,
+            "ms": 409109,
+            "rider": "cm312",
+            "others": [
+              "Alice Mosie | Spitfire"
+            ],
+            "pos": 2
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 412429,
+            "ms": 415023,
+            "rider": "n8n8 | spitfire!",
+            "others": [
+              "CamBam881"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 418640,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 421156
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 432585,
+            "rider": "CamBam881",
+            "until_ms": 435648
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 437312,
+            "ms": 438796,
+            "rider": "Doug Bauer | GWR",
+            "others": [
+              "Zach N x SpitFire"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 440054,
+            "ms": 441656,
+            "rider": "CamBam881",
+            "others": [
+              "n8n8 | spitfire!"
+            ],
+            "pos": 7
+          },
+          {
+            "type": "off",
+            "lap": 3,
+            "ms": 458851,
+            "rider": "JAMMER | Team HAVOC Racing",
+            "until_ms": 463210
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 477976,
+            "ms": 480156,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 4
+          },
+          {
+            "type": "pass",
+            "lap": 5,
+            "from_ms": 479656,
+            "ms": 481507,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "others": [
+              "Doug Bauer | GWR"
+            ],
+            "pos": 5
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 481710,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 486148
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 492156,
+            "rider": "Doug Bauer | GWR",
+            "until_ms": 495804
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 494507,
+            "rider": "CamBam881",
+            "until_ms": 498164
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 521078,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 527984
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 550929,
+            "rider": "CamBam881",
+            "until_ms": 554585
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 567851,
+            "rider": "cm312",
+            "until_ms": 571562
+          },
+          {
+            "type": "off",
+            "lap": 6,
+            "ms": 597296,
+            "rider": "Josh Vanderhoof",
+            "until_ms": 603656
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 603117,
+            "rider": "Zach N x SpitFire",
+            "until_ms": 606062
+          },
+          {
+            "type": "pass",
+            "lap": 7,
+            "from_ms": 623789,
+            "ms": 625453,
+            "rider": "Zach N x SpitFire",
+            "others": [
+              "TRAPPER NAEF | CROW CO."
+            ],
+            "pos": 4
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 629328,
+            "rider": "CamBam881",
+            "until_ms": 633515
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 629796,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 637695
+          },
+          {
+            "type": "off",
+            "lap": 7,
+            "ms": 646296,
+            "rider": "TRAPPER NAEF | CROW CO.",
+            "until_ms": 657617
+          },
+          {
+            "type": "off",
+            "lap": 5,
+            "ms": 662070,
+            "rider": "PizzaChet | Team HAVOC Racing",
+            "until_ms": 667328
+          }
+        ]
+      }
+    }
+  ],
+  "overall": [
+    {
+      "uid": "23971",
+      "number": "78",
+      "name": "Jakob Hubbard | Phil's",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        1,
+        1,
+        1
+      ],
+      "total": 3,
+      "best": 1,
+      "last": 1,
+      "pos": 1
+    },
+    {
+      "uid": "20949",
+      "number": "417",
+      "name": "Alice Mosie | Spitfire",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        2,
+        2,
+        3
+      ],
+      "total": 7,
+      "best": 2,
+      "last": 3,
+      "pos": 2
+    },
+    {
+      "uid": "42205",
+      "number": "88",
+      "name": "CamBam881",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        3,
+        3,
+        7
+      ],
+      "total": 13,
+      "best": 3,
+      "last": 7,
+      "pos": 3
+    },
+    {
+      "uid": "2759",
+      "number": "463",
+      "name": "Zach N x SpitFire",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        5,
+        5,
+        4
+      ],
+      "total": 14,
+      "best": 4,
+      "last": 4,
+      "pos": 4
+    },
+    {
+      "uid": "54412",
+      "number": "69",
+      "name": "cm312",
+      "bike": "fc450(2017)",
+      "moto_positions": [
+        13,
+        4,
+        2
+      ],
+      "total": 19,
+      "best": 2,
+      "last": 2,
+      "pos": 5
+    },
+    {
+      "uid": "53391",
+      "number": "162",
+      "name": "n8n8 | spitfire!",
+      "bike": "350sxf(2017)",
+      "moto_positions": [
+        6,
+        8,
+        6
+      ],
+      "total": 20,
+      "best": 6,
+      "last": 6,
+      "pos": 6
+    },
+    {
+      "uid": "15483",
+      "number": "919",
+      "name": "Doug Bauer | GWR",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        4,
+        7,
+        9
+      ],
+      "total": 20,
+      "best": 4,
+      "last": 9,
+      "pos": 7
+    },
+    {
+      "uid": "27634",
+      "number": "343",
+      "name": "TRAPPER NAEF | CROW CO.",
+      "bike": "250sxf(2016)",
+      "moto_positions": [
+        8,
+        9,
+        5
+      ],
+      "total": 22,
+      "best": 5,
+      "last": 5,
+      "pos": 8
+    },
+    {
+      "uid": "1",
+      "number": "148",
+      "name": "Josh Vanderhoof",
+      "bike": "rm125",
+      "moto_positions": [
+        7,
+        10,
+        8
+      ],
+      "total": 25,
+      "best": 7,
+      "last": 8,
+      "pos": 9
+    },
+    {
+      "uid": "1129",
+      "number": "719",
+      "name": "PizzaChet | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        10,
+        12,
+        10
+      ],
+      "total": 32,
+      "best": 10,
+      "last": 10,
+      "pos": 10
+    },
+    {
+      "uid": "6529",
+      "number": "51",
+      "name": "Daisy Baker | Spitfire",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        9,
+        11,
+        12
+      ],
+      "total": 32,
+      "best": 9,
+      "last": 12,
+      "pos": 11
+    },
+    {
+      "uid": "25975",
+      "number": "512",
+      "name": "h****** | @Moto.Fails",
+      "bike": "250sxf(2018)",
+      "moto_positions": [
+        13,
+        6,
+        13
+      ],
+      "total": 32,
+      "best": 6,
+      "last": 13,
+      "pos": 12
+    },
+    {
+      "uid": "2079",
+      "number": "634",
+      "name": "JAMMER | Team HAVOC Racing",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        11,
+        13,
+        11
+      ],
+      "total": 35,
+      "best": 11,
+      "last": 11,
+      "pos": 13
+    },
+    {
+      "uid": "52945",
+      "number": "617",
+      "name": "saunders",
+      "bike": "crf450(2018)",
+      "moto_positions": [
+        12,
+        15,
+        13
+      ],
+      "total": 40,
+      "best": 12,
+      "last": 13,
+      "pos": 14
+    },
+    {
+      "uid": "54420",
+      "number": "71",
+      "name": "Krypt x Prospect",
+      "bike": "fc450(2018)",
+      "moto_positions": [
+        13,
+        14,
+        13
+      ],
+      "total": 40,
+      "best": 13,
+      "last": 13,
+      "pos": 15
+    }
+  ],
+  "fun_race": {
+    "label": "All-125 race",
+    "race_id": 35979,
+    "url": "https://servers.mxsimulator.com/servers/elsinore.mxsimulator.com:19805/races/35979.html",
+    "started_utc": "2026-12-18T02:50:09Z",
+    "laps": 8,
+    "entry": 12,
+    "results": [
+      {
+        "pos": 1,
+        "uid": "23971",
+        "number": "78",
+        "name": "Jakob Hubbard | Phil's",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 626554,
+        "penalty_ms": 789,
+        "best_lap": 4,
+        "best_ms": 81460,
+        "lap_times": [
+          [
+            2,
+            82046
+          ],
+          [
+            3,
+            88257
+          ],
+          [
+            4,
+            81460
+          ],
+          [
+            5,
+            82429
+          ],
+          [
+            7,
+            96523
+          ],
+          [
+            8,
+            86148
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            28406
+          ],
+          [
+            2,
+            110453
+          ],
+          [
+            3,
+            198710
+          ],
+          [
+            4,
+            280171
+          ],
+          [
+            5,
+            362601
+          ],
+          [
+            6,
+            443093
+          ],
+          [
+            7,
+            539617
+          ],
+          [
+            8,
+            625765
+          ]
+        ],
+        "gap_ms": 0
+      },
+      {
+        "pos": 2,
+        "uid": "20949",
+        "number": "417",
+        "name": "Alice Mosie | Spitfire",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 653992,
+        "penalty_ms": 0,
+        "best_lap": 3,
+        "best_ms": 83625,
+        "lap_times": [
+          [
+            2,
+            86093
+          ],
+          [
+            3,
+            83625
+          ],
+          [
+            4,
+            87929
+          ],
+          [
+            5,
+            85953
+          ],
+          [
+            6,
+            89632
+          ],
+          [
+            7,
+            88406
+          ],
+          [
+            8,
+            98367
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            33984
+          ],
+          [
+            2,
+            120078
+          ],
+          [
+            3,
+            203703
+          ],
+          [
+            4,
+            291632
+          ],
+          [
+            5,
+            377585
+          ],
+          [
+            6,
+            467218
+          ],
+          [
+            7,
+            555625
+          ],
+          [
+            8,
+            653992
+          ]
+        ],
+        "gap_ms": 27438
+      },
+      {
+        "pos": 3,
+        "uid": "54412",
+        "number": "69",
+        "name": "cm312",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 682390,
+        "penalty_ms": 12921,
+        "best_lap": 7,
+        "best_ms": 93625,
+        "lap_times": [
+          [
+            7,
+            93625
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            46804
+          ],
+          [
+            2,
+            138546
+          ],
+          [
+            3,
+            229242
+          ],
+          [
+            4,
+            314109
+          ],
+          [
+            5,
+            398648
+          ],
+          [
+            6,
+            491718
+          ],
+          [
+            7,
+            585343
+          ],
+          [
+            8,
+            669468
+          ]
+        ],
+        "gap_ms": 55836
+      },
+      {
+        "pos": 4,
+        "uid": "42205",
+        "number": "88",
+        "name": "CamBam881",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 708726,
+        "penalty_ms": 5132,
+        "best_lap": 7,
+        "best_ms": 83593,
+        "lap_times": [
+          [
+            3,
+            106859
+          ],
+          [
+            4,
+            96335
+          ],
+          [
+            6,
+            85039
+          ],
+          [
+            7,
+            83593
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            45281
+          ],
+          [
+            2,
+            130617
+          ],
+          [
+            3,
+            237476
+          ],
+          [
+            4,
+            333812
+          ],
+          [
+            5,
+            428804
+          ],
+          [
+            6,
+            513843
+          ],
+          [
+            7,
+            597437
+          ],
+          [
+            8,
+            703593
+          ]
+        ],
+        "gap_ms": 82172
+      },
+      {
+        "pos": 5,
+        "uid": "2759",
+        "number": "463",
+        "name": "Zach N x SpitFire",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 718375,
+        "penalty_ms": 6078,
+        "best_lap": 2,
+        "best_ms": 89343,
+        "lap_times": [
+          [
+            2,
+            89343
+          ],
+          [
+            4,
+            90835
+          ],
+          [
+            5,
+            89398
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            30601
+          ],
+          [
+            2,
+            119945
+          ],
+          [
+            3,
+            214992
+          ],
+          [
+            4,
+            305828
+          ],
+          [
+            5,
+            395226
+          ],
+          [
+            6,
+            499601
+          ],
+          [
+            7,
+            608335
+          ],
+          [
+            8,
+            712296
+          ]
+        ],
+        "gap_ms": 91821
+      },
+      {
+        "pos": 6,
+        "uid": "27634",
+        "number": "343",
+        "name": "TRAPPER NAEF | CROW CO.",
+        "bike": "rm125",
+        "laps": 8,
+        "total_ms": 736929,
+        "penalty_ms": 1820,
+        "best_lap": 6,
+        "best_ms": 88453,
+        "lap_times": [
+          [
+            5,
+            112429
+          ],
+          [
+            6,
+            88453
+          ],
+          [
+            8,
+            112500
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            30960
+          ],
+          [
+            2,
+            132882
+          ],
+          [
+            3,
+            228601
+          ],
+          [
+            4,
+            323375
+          ],
+          [
+            5,
+            435804
+          ],
+          [
+            6,
+            524257
+          ],
+          [
+            7,
+            622609
+          ],
+          [
+            8,
+            735109
+          ]
+        ],
+        "gap_ms": 110375
+      },
+      {
+        "pos": 7,
+        "uid": "53391",
+        "number": "162",
+        "name": "n8n8 | spitfire!",
+        "bike": "rm125",
+        "laps": 7,
+        "total_ms": 675578,
+        "penalty_ms": 0,
+        "best_lap": 4,
+        "best_ms": 95007,
+        "lap_times": [
+          [
+            2,
+            98976
+          ],
+          [
+            3,
+            129695
+          ],
+          [
+            4,
+            95007
+          ],
+          [
+            5,
+            101085
+          ],
+          [
+            6,
+            109937
+          ],
+          [
+            7,
+            107445
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            33429
+          ],
+          [
+            2,
+            132406
+          ],
+          [
+            3,
+            262101
+          ],
+          [
+            4,
+            357109
+          ],
+          [
+            5,
+            458195
+          ],
+          [
+            6,
+            568132
+          ],
+          [
+            7,
+            675578
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 8,
+        "uid": "1",
+        "number": "148",
+        "name": "Josh Vanderhoof",
+        "bike": "rm125",
+        "laps": 7,
+        "total_ms": 678687,
+        "penalty_ms": 1046,
+        "best_lap": 3,
+        "best_ms": 101820,
+        "lap_times": [
+          [
+            3,
+            101820
+          ],
+          [
+            4,
+            104460
+          ],
+          [
+            5,
+            112562
+          ],
+          [
+            6,
+            108375
+          ],
+          [
+            7,
+            102710
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            44820
+          ],
+          [
+            2,
+            147710
+          ],
+          [
+            3,
+            249531
+          ],
+          [
+            4,
+            353992
+          ],
+          [
+            5,
+            466554
+          ],
+          [
+            6,
+            574929
+          ],
+          [
+            7,
+            677640
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 1
+      },
+      {
+        "pos": 9,
+        "uid": "2079",
+        "number": "634",
+        "name": "JAMMER | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 6,
+        "total_ms": 745562,
+        "penalty_ms": 2148,
+        "best_lap": 6,
+        "best_ms": 119781,
+        "lap_times": [
+          [
+            5,
+            149835
+          ],
+          [
+            6,
+            119781
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            56242
+          ],
+          [
+            2,
+            191265
+          ],
+          [
+            3,
+            325796
+          ],
+          [
+            4,
+            473796
+          ],
+          [
+            5,
+            623632
+          ],
+          [
+            6,
+            743414
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 2
+      },
+      {
+        "pos": 10,
+        "uid": "35824",
+        "number": "417",
+        "name": "Saucy417",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 460710,
+        "penalty_ms": 2156,
+        "best_lap": 4,
+        "best_ms": 94554,
+        "lap_times": [
+          [
+            4,
+            94554
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            41179
+          ],
+          [
+            2,
+            147351
+          ],
+          [
+            3,
+            259000
+          ],
+          [
+            4,
+            353554
+          ],
+          [
+            5,
+            458554
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 3
+      },
+      {
+        "pos": 11,
+        "uid": "1129",
+        "number": "719",
+        "name": "PizzaChet | Team HAVOC Racing",
+        "bike": "rm125",
+        "laps": 5,
+        "total_ms": 668671,
+        "penalty_ms": 3210,
+        "best_lap": 2,
+        "best_ms": 142484,
+        "lap_times": [
+          [
+            2,
+            142484
+          ]
+        ],
+        "lap_cum": [
+          [
+            1,
+            51632
+          ],
+          [
+            2,
+            194117
+          ],
+          [
+            3,
+            340578
+          ],
+          [
+            4,
+            463562
+          ],
+          [
+            5,
+            665460
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 3
+      },
+      {
+        "pos": 12,
+        "uid": "61590",
+        "number": "9",
+        "name": "cody houghton",
+        "bike": "rm125",
+        "laps": 2,
+        "total_ms": 135171,
+        "penalty_ms": 0,
+        "best_lap": null,
+        "best_ms": null,
+        "lap_times": [],
+        "lap_cum": [
+          [
+            1,
+            34679
+          ],
+          [
+            2,
+            135171
+          ]
+        ],
+        "gap_ms": null,
+        "laps_down": 6
+      }
+    ],
+    "play_by_play": {
+      "holeshot": "Zach N x SpitFire",
+      "start": [
+        "Zach N x SpitFire",
+        "TRAPPER NAEF | CROW CO.",
+        "Jakob Hubbard | Phil's",
+        "n8n8 | spitfire!",
+        "Saucy417",
+        "PizzaChet | Team HAVOC Racing",
+        "Alice Mosie | Spitfire",
+        "cody houghton",
+        "Josh Vanderhoof",
+        "CamBam881",
+        "JAMMER | Team HAVOC Racing",
+        "cm312"
+      ],
+      "events": [
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 8210,
+          "ms": 9796,
+          "rider": "Jakob Hubbard | Phil's",
+          "others": [
+            "Zach N x SpitFire",
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 1
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 8773,
+          "ms": 10539,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 8851,
+          "ms": 11281,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 10539,
+          "ms": 13234,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 11320,
+          "ms": 13476,
+          "rider": "cody houghton",
+          "others": [
+            "PizzaChet | Team HAVOC Racing",
+            "Saucy417"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 11179,
+          "ms": 14468,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 13710,
+          "ms": 15531,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 22390,
+          "ms": 24648,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 20078,
+          "ms": 26367,
+          "rider": "cm312",
+          "others": [
+            "JAMMER | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 27281,
+          "ms": 28843,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Alice Mosie | Spitfire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "off",
+          "lap": 0,
+          "ms": 31945,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 39328
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 31687,
+          "ms": 34609,
+          "rider": "Saucy417",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 34304,
+          "ms": 35546,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 35632,
+          "ms": 37007,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 34328,
+          "ms": 37015,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 35945,
+          "ms": 39312,
+          "rider": "CamBam881",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 0,
+          "from_ms": 37929,
+          "ms": 40187,
+          "rider": "cm312",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 40625,
+          "ms": 42351,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 44046,
+          "ms": 45796,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 53148,
+          "ms": 55046,
+          "rider": "CamBam881",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 56382,
+          "ms": 58101,
+          "rider": "cm312",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 60679,
+          "ms": 63375,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "cm312"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 66437,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 71781
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 67859,
+          "rider": "CamBam881",
+          "until_ms": 71273
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 71781,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 77554
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 74382,
+          "rider": "cody houghton",
+          "until_ms": 80406
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 80382,
+          "rider": "Saucy417",
+          "until_ms": 96492
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 80976,
+          "ms": 82843,
+          "rider": "Zach N x SpitFire",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 82414,
+          "ms": 84156,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 86554,
+          "ms": 89265,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 89976,
+          "ms": 91710,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 96695,
+          "ms": 98273,
+          "rider": "cm312",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 99718,
+          "rider": "cm312",
+          "until_ms": 103570
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 103351,
+          "ms": 104882,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 104882,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "until_ms": 111195
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 97140,
+          "ms": 107273,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "JAMMER | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 121156,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "until_ms": 128382
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 120078,
+          "ms": 122484,
+          "rider": "Alice Mosie | Spitfire",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 2
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 124187,
+          "ms": 126007,
+          "rider": "CamBam881",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 125640,
+          "ms": 128007,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 11
+        },
+        {
+          "type": "off",
+          "lap": 1,
+          "ms": 134515,
+          "rider": "Josh Vanderhoof",
+          "until_ms": 139679
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 132882,
+          "ms": 135242,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 135343,
+          "ms": 136460,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 139015,
+          "ms": 140328,
+          "rider": "cody houghton",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 1,
+          "from_ms": 143507,
+          "ms": 144710,
+          "rider": "Saucy417",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 143554,
+          "ms": 144984,
+          "rider": "cm312",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 147710,
+          "ms": 150523,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 9
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 153203,
+          "ms": 156656,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "n8n8 | spitfire!",
+            "cm312",
+            "CamBam881"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 152718,
+          "ms": 157500,
+          "rider": "cm312",
+          "others": [
+            "n8n8 | spitfire!",
+            "CamBam881"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 159132,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 166664
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 159359,
+          "rider": "Saucy417",
+          "until_ms": 164921
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 159945,
+          "ms": 162328,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "CamBam881"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 166179,
+          "ms": 168468,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "CamBam881"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 171851,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 175804
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 176992,
+          "ms": 178468,
+          "rider": "CamBam881",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 188421,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "until_ms": 192203
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 189570,
+          "rider": "cm312",
+          "until_ms": 193414
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 209054,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 222921
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 211234,
+          "ms": 213132,
+          "rider": "CamBam881",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 6
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 221476,
+          "ms": 223875,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 231773,
+          "rider": "cm312",
+          "until_ms": 234484
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 241132,
+          "ms": 244140,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "JAMMER | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 247351,
+          "rider": "cm312",
+          "until_ms": 250203
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 249859,
+          "ms": 251984,
+          "rider": "Saucy417",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 2,
+          "from_ms": 258835,
+          "ms": 261703,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "others": [
+            "PizzaChet | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "off",
+          "lap": 2,
+          "ms": 274179,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 279617
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 292851,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "until_ms": 306085
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 336226,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 341953
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 341953,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 349000
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 345562,
+          "ms": 348109,
+          "rider": "CamBam881",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 348812,
+          "ms": 351015,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "others": [
+            "CamBam881"
+          ],
+          "pos": 5
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 350632,
+          "ms": 353554,
+          "rider": "Saucy417",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 355843,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 368273
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 356148,
+          "ms": 357875,
+          "rider": "CamBam881",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 357875,
+          "rider": "CamBam881",
+          "until_ms": 369781
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 359429,
+          "rider": "cm312",
+          "until_ms": 363312
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 373656,
+          "ms": 374882,
+          "rider": "CamBam881",
+          "others": [
+            "TRAPPER NAEF | CROW CO."
+          ],
+          "pos": 5
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 382281,
+          "rider": "Saucy417",
+          "until_ms": 386507
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 389585,
+          "rider": "CamBam881",
+          "until_ms": 393492
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 392335,
+          "rider": "Saucy417",
+          "until_ms": 402000
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 391289,
+          "ms": 393242,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 397968,
+          "rider": "Jakob Hubbard | Phil's",
+          "until_ms": 401734
+        },
+        {
+          "type": "pass",
+          "lap": 5,
+          "from_ms": 402328,
+          "ms": 403601,
+          "rider": "cm312",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 3
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 402304,
+          "ms": 404695,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "pass",
+          "lap": 4,
+          "from_ms": 408695,
+          "ms": 410960,
+          "rider": "Saucy417",
+          "others": [
+            "Josh Vanderhoof"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 412562,
+          "rider": "cm312",
+          "until_ms": 416406
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 413984,
+          "rider": "Saucy417",
+          "until_ms": 417843
+        },
+        {
+          "type": "pass",
+          "lap": 3,
+          "from_ms": 427093,
+          "ms": 430515,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "others": [
+            "JAMMER | Team HAVOC Racing"
+          ],
+          "pos": 10
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 438695,
+          "rider": "JAMMER | Team HAVOC Racing",
+          "until_ms": 443953
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 447390,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 451132
+        },
+        {
+          "type": "off",
+          "lap": 3,
+          "ms": 452187,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 457140
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 456226,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 460367
+        },
+        {
+          "type": "pass",
+          "lap": 5,
+          "from_ms": 458554,
+          "ms": 461132,
+          "rider": "Saucy417",
+          "others": [
+            "n8n8 | spitfire!"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "pass",
+          "lap": 5,
+          "from_ms": 467695,
+          "ms": 469937,
+          "rider": "n8n8 | spitfire!",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 7
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 473726,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 535500
+        },
+        {
+          "type": "off",
+          "lap": 5,
+          "ms": 482632,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 486601
+        },
+        {
+          "type": "pass",
+          "lap": 5,
+          "from_ms": 482312,
+          "ms": 484898,
+          "rider": "Josh Vanderhoof",
+          "others": [
+            "Saucy417"
+          ],
+          "pos": 8
+        },
+        {
+          "type": "off",
+          "lap": 6,
+          "ms": 539007,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 542851
+        },
+        {
+          "type": "off",
+          "lap": 6,
+          "ms": 546648,
+          "rider": "TRAPPER NAEF | CROW CO.",
+          "until_ms": 554140
+        },
+        {
+          "type": "pass",
+          "lap": 6,
+          "from_ms": 554031,
+          "ms": 555718,
+          "rider": "CamBam881",
+          "others": [
+            "Zach N x SpitFire"
+          ],
+          "pos": 4
+        },
+        {
+          "type": "off",
+          "lap": 4,
+          "ms": 576078,
+          "rider": "PizzaChet | Team HAVOC Racing",
+          "until_ms": 579359
+        },
+        {
+          "type": "off",
+          "lap": 6,
+          "ms": 582132,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 588585
+        },
+        {
+          "type": "off",
+          "lap": 7,
+          "ms": 630828,
+          "rider": "cm312",
+          "until_ms": 634625
+        },
+        {
+          "type": "off",
+          "lap": 7,
+          "ms": 653484,
+          "rider": "CamBam881",
+          "until_ms": 657164
+        },
+        {
+          "type": "off",
+          "lap": 7,
+          "ms": 685773,
+          "rider": "Zach N x SpitFire",
+          "until_ms": 697445
+        }
+      ]
+    }
+  }
+}
